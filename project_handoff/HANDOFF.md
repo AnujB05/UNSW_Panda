@@ -38,6 +38,6 @@ Container (cloud) used for the LS series: venv /home/claude/ls9/v; env SUITE_CPU
 (a) pre-register and run LS32; (b) temporal layer prototype M1+M3 vs QB; (c) update ISP Part I report; (d) second Perplexity prompt (decision pain points); (e) fetch delta-Adapter body/ELF and per-horizon UEC tables to settle the "how do correctors beat baselines" question.
 
 ## 8. What is NOT in the bundle (be honest with Anuj)
-- All 201 project docs (claude/ folder) are now exported in docs/; DOCS_INDEX.md lists them. The 23 project data files (CSV blobs such as week1_results.csv, panda_benchmark_results.csv) are NOT in the bundle; most are also under code/ results where available, otherwise re-download from the old Project.
+- All 201 project docs (claude/ folder) are now exported in docs/; DOCS_INDEX.md lists them. The 23 project data CSVs are now in data/ (byte-exact copies).
 - transcript/session_d75b6390_raw.jsonl is only the last part of this working session (98 lines, post-compaction); earlier turns were summarised and are lost except via the docs.
 - Excluded on request: startup (stealth-lab) and coursework memory. Also not exported: dro-course-project, adjoint-flow-matching-steering, recent-work (unrelated personal memory).
