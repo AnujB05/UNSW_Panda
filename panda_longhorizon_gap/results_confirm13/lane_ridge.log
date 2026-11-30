@@ -1,0 +1,26 @@
+[26-11-2026  5:14:52.23] ridge start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+  [ridge] RG_S_E on ETTh1
+  [ridge] RG_S_E on ETTh2
+  [ridge] RG_S_E on ETTm1
+  [ridge] RG_S_E on ETTm2
+  [ridge] RG_S_E on weather
+  [ridge] RG_S_W on ETTh1
+  [ridge] RG_S_W on ETTh2
+  [ridge] RG_S_W on ETTm1
+  [ridge] RG_S_W on ETTm2
+  [ridge] RG_S_W on weather
+  [ridge] RG_P on ETTh1
+  [ridge] RG_P on ETTh2
+  [ridge] RG_P on ETTm1
+  [ridge] RG_P on ETTm2
+  [ridge] RG_P on weather
+ridge DONE
+[26-11-2026  5:15:21.20] ridge DONE 

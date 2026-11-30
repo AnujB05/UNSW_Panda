@@ -1,0 +1,147 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 6s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 14s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+  bank S: (360, 4096, 1)
+[train R on S] params 248176 steps 30
+  saved results_confirm13\ck_nctdry\R_S.pt (31s)
+  bank E: (140, 4096, 1)
+[train R on E] params 248176 steps 30
+  saved results_confirm13\ck_nctdry\R_E.pt (13s)
+  bank M: (500, 4096, 1)
+[train R on M] params 248176 steps 30
+  saved results_confirm13\ck_nctdry\R_M.pt (15s)
+nct train done
+-------- cell 4 ok in 65s
+ALL CELLS OK
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 6s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 14s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+ETTh1 scored
+ETTh2 scored
+ETTm1 scored
+ETTm2 scored
+SYN scored
+
+===== ETT MAE (train-standardised), horizon 96 =====
+grp     ETTh1  ETTh2  ETTm1  ETTm2
+arm                               
+R_E     0.698  0.411  0.584  0.315
+R_M     0.698  0.411  0.583  0.315
+R_S     0.697  0.411  0.583  0.315
+ar      0.538  0.358  0.465  0.317
+hold    0.708  0.415  0.592  0.316
+panda   0.437  0.370  0.380  0.330
+smean   0.385  0.345  0.364  0.369
+snaive  0.473  0.361  0.364  0.303
+
+===== ETT MAE (train-standardised), horizon 192 =====
+grp     ETTh1  ETTh2  ETTm1  ETTm2
+arm                               
+R_E     0.701  0.424  0.642  0.357
+R_M     0.700  0.424  0.641  0.357
+R_S     0.700  0.424  0.641  0.356
+ar      0.555  0.364  0.519  0.362
+hold    0.713  0.429  0.652  0.359
+panda   0.461  0.380  0.439  0.357
+smean   0.401  0.355  0.374  0.365
+snaive  0.484  0.370  0.404  0.349
+
+===== ETT MAE (train-standardised), horizon 336 =====
+grp     ETTh1  ETTh2  ETTm1  ETTm2
+arm                               
+R_E     0.699  0.448  0.661  0.392
+R_M     0.699  0.448  0.661  0.392
+R_S     0.698  0.448  0.660  0.392
+ar      0.565  0.386  0.545  0.390
+hold    0.715  0.455  0.674  0.396
+panda   0.487  0.407  0.497  0.377
+smean   0.410  0.380  0.390  0.368
+snaive  0.486  0.408  0.436  0.382
+
+===== ETT MAE (train-standardised), horizon 720 =====
+grp     ETTh1  ETTh2  ETTm1  ETTm2
+arm                               
+R_E     0.711  0.482  0.671  0.448
+R_M     0.710  0.482  0.670  0.448
+R_S     0.709  0.482  0.670  0.447
+ar      0.591  0.439  0.557  0.436
+hold    0.729  0.490  0.688  0.454
+panda   0.559  0.464  0.555  0.420
+smean   0.439  0.430  0.422  0.404
+snaive  0.513  0.447  0.465  0.423
+
+===== T1-T5 read-out (ETT) =====
+  R_S h96: ratio to Panda [1.6, 1.11, 1.53, 0.96] | beats all 4 cheap baselines on 0/4 []
+  R_S h192: ratio to Panda [1.52, 1.12, 1.46, 1.0] | beats all 4 cheap baselines on 0/4 []
+  R_S h336: ratio to Panda [1.43, 1.1, 1.33, 1.04] | beats all 4 cheap baselines on 0/4 []
+  R_S h720: ratio to Panda [1.27, 1.04, 1.21, 1.06] | beats all 4 cheap baselines on 0/4 []
+  R_E h96: ratio to Panda [1.6, 1.11, 1.53, 0.96] | beats all 4 cheap baselines on 0/4 []
+  R_E h192: ratio to Panda [1.52, 1.12, 1.46, 1.0] | beats all 4 cheap baselines on 0/4 []
+  R_E h336: ratio to Panda [1.44, 1.1, 1.33, 1.04] | beats all 4 cheap baselines on 0/4 []
+  R_E h720: ratio to Panda [1.27, 1.04, 1.21, 1.06] | beats all 4 cheap baselines on 0/4 []
+  R_M h96: ratio to Panda [1.6, 1.11, 1.53, 0.96] | beats all 4 cheap baselines on 0/4 []
+  R_M h192: ratio to Panda [1.52, 1.12, 1.46, 1.0] | beats all 4 cheap baselines on 0/4 []
+  R_M h336: ratio to Panda [1.44, 1.1, 1.33, 1.04] | beats all 4 cheap baselines on 0/4 []
+  R_M h720: ratio to Panda [1.27, 1.04, 1.21, 1.06] | beats all 4 cheap baselines on 0/4 []
+
+===== T3 held-out synthetic systems =====
+  R_S h96: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_S h336: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_S h720: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_E h96: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_E h336: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_E h720: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_M h96: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_M h336: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+  R_M h720: <= all cheap baselines + Panda on 0/12; <= Panda on 0/12
+
+  held-out SYN median MAE h336:
+arm    R_E    R_M    R_S     ar   hold  panda  smean  snaive
+mae  1.113  1.112  1.112  0.409  1.139  0.103  0.212   0.186
+
+  held-out SYN median MAE h720:
+arm    R_E    R_M    R_S   ar   hold  panda  smean  snaive
+mae  1.107  1.106  1.105  0.6  1.144  0.253  0.298   0.248
+nct eval done
+-------- cell 4 ok in 18s
+ALL CELLS OK

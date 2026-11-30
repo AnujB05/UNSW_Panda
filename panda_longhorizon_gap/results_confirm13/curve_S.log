@@ -1,0 +1,45 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 12s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 4s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 14s
+
+######## CELL 4 ########
+curve S: d=96 layers=3 params=248176 steps=12000 snaps=(500, 1000, 2000, 3000, 4500, 6000, 9000, 12000) threads=2
+[snapshot S step 500] loss 0.5499 | dev h32: true/surr 0.889 true/shuf 0.891 | dev h128: true/surr 1.066 true/shuf 1.000 | seen h32: true/surr 1.038 true/shuf 0.977 | seen h128: true/surr 1.126 true/shuf 0.988  (eval 571s, elapsed 820s)
+    step 1000/12000 loss 0.4608 (1053s)
+[snapshot S step 1000] loss 0.4608 | dev h32: true/surr 0.896 true/shuf 0.885 | dev h128: true/surr 1.037 true/shuf 0.972 | seen h32: true/surr 1.022 true/shuf 0.971 | seen h128: true/surr 1.116 true/shuf 0.981  (eval 577s, elapsed 1633s)
+    step 2000/12000 loss 0.4003 (2106s)
+[snapshot S step 2000] loss 0.4003 | dev h32: true/surr 0.855 true/shuf 0.868 | dev h128: true/surr 1.032 true/shuf 0.979 | seen h32: true/surr 1.015 true/shuf 0.987 | seen h128: true/surr 1.105 true/shuf 0.977  (eval 579s, elapsed 2688s)
+    step 3000/12000 loss 0.3596 (3174s)
+[snapshot S step 3000] loss 0.3596 | dev h32: true/surr 0.872 true/shuf 0.873 | dev h128: true/surr 1.021 true/shuf 0.963 | seen h32: true/surr 1.006 true/shuf 0.975 | seen h128: true/surr 1.112 true/shuf 0.985  (eval 593s, elapsed 3769s)
+    step 4000/12000 loss 0.3495 (4255s)
+[snapshot S step 4500] loss 0.3422 | dev h32: true/surr 0.883 true/shuf 0.893 | dev h128: true/surr 1.015 true/shuf 0.954 | seen h32: true/surr 0.988 true/shuf 0.940 | seen h128: true/surr 1.101 true/shuf 0.970  (eval 586s, elapsed 5085s)
+    step 5000/12000 loss 0.3342 (5324s)
+    step 6000/12000 loss 0.3303 (5800s)
+[snapshot S step 6000] loss 0.3303 | dev h32: true/surr 0.889 true/shuf 0.913 | dev h128: true/surr 1.006 true/shuf 0.953 | seen h32: true/surr 0.980 true/shuf 0.946 | seen h128: true/surr 1.095 true/shuf 0.963  (eval 580s, elapsed 6382s)
+    step 7000/12000 loss 0.3228 (6864s)
+    step 8000/12000 loss 0.3141 (7345s)
+    step 9000/12000 loss 0.3135 (7823s)
+[snapshot S step 9000] loss 0.3135 | dev h32: true/surr 0.884 true/shuf 0.918 | dev h128: true/surr 1.021 true/shuf 0.962 | seen h32: true/surr 0.982 true/shuf 0.941 | seen h128: true/surr 1.097 true/shuf 0.967  (eval 590s, elapsed 8415s)
+    step 10000/12000 loss 0.3085 (8889s)
+    step 11000/12000 loss 0.3114 (9366s)
+    step 12000/12000 loss 0.3121 (9851s)
+[snapshot S step 12000] loss 0.3121 | dev h32: true/surr 0.891 true/shuf 0.930 | dev h128: true/surr 1.015 true/shuf 0.954 | seen h32: true/surr 0.971 true/shuf 0.944 | seen h128: true/surr 1.095 true/shuf 0.963  (eval 594s, elapsed 10448s)
+curve done
+-------- cell 4 ok in 10468s
+ALL CELLS OK

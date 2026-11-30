@@ -1,0 +1,49 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 13s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 23s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+[pcache] loaded 30000
+[CPs1] windows 30000 (train 25500); held-out Panda L1 0.8637
+    step 500/5000 loss 0.8040 (406s)
+    [CPs1 snapshot step 500] train loss 0.8040 | held-out L1 0.8183 (Panda 0.8637; ratio 0.947) | best step 500
+    step 1000/5000 loss 0.7512 (802s)
+    [CPs1 snapshot step 1000] train loss 0.7512 | held-out L1 0.7575 (Panda 0.8637; ratio 0.877) | best step 1000
+    step 1500/5000 loss 0.7276 (1209s)
+    [CPs1 snapshot step 1500] train loss 0.7276 | held-out L1 0.7362 (Panda 0.8637; ratio 0.852) | best step 1500
+    step 2000/5000 loss 0.7098 (1617s)
+    [CPs1 snapshot step 2000] train loss 0.7098 | held-out L1 0.7288 (Panda 0.8637; ratio 0.844) | best step 2000
+    step 2500/5000 loss 0.7008 (2021s)
+    [CPs1 snapshot step 2500] train loss 0.7008 | held-out L1 0.7259 (Panda 0.8637; ratio 0.840) | best step 2500
+    step 3000/5000 loss 0.6804 (2428s)
+    [CPs1 snapshot step 3000] train loss 0.6804 | held-out L1 0.7238 (Panda 0.8637; ratio 0.838) | best step 3000
+    step 3500/5000 loss 0.6629 (2836s)
+    [CPs1 snapshot step 3500] train loss 0.6629 | held-out L1 0.7237 (Panda 0.8637; ratio 0.838) | best step 3500
+    step 4000/5000 loss 0.6526 (3246s)
+    [CPs1 snapshot step 4000] train loss 0.6526 | held-out L1 0.7244 (Panda 0.8637; ratio 0.839) | best step 3500
+    step 4500/5000 loss 0.6458 (3649s)
+    [CPs1 snapshot step 4500] train loss 0.6458 | held-out L1 0.7261 (Panda 0.8637; ratio 0.841) | best step 3500
+    step 5000/5000 loss 0.6373 (3907s)
+    [CPs1 snapshot step 5000] train loss 0.6373 | held-out L1 0.7275 (Panda 0.8637; ratio 0.842) | best step 3500
+  CPs1 done in 3912s; best held-out L1 0.7237 at step 3500
+ncc3 train done
+-------- cell 4 ok in 3920s
+ALL CELLS OK

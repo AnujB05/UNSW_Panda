@@ -1,0 +1,61 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 6s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0164   |first step - last context| 0.0639
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0154   |first step - last context| 0.0698
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0154; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+[pcache] 30000 Panda forecasts in 1284s
+    ridge alpha 1.0 holdout L1 0.7505
+    ridge alpha 1.0 holdout L1 0.7413
+[CP2] windows 30000 (train 25500); held-out Panda L1 0.8637
+    step 500/5000 loss 0.8218 (168s)
+    [CP2 snapshot step 500] train loss 0.8218 | held-out L1 0.8200 (Panda 0.8637; ratio 0.949) | best so far step 500
+    step 1000/5000 loss 0.7831 (348s)
+    [CP2 snapshot step 1000] train loss 0.7831 | held-out L1 0.7886 (Panda 0.8637; ratio 0.913) | best so far step 1000
+    step 1500/5000 loss 0.7503 (523s)
+    [CP2 snapshot step 1500] train loss 0.7503 | held-out L1 0.7649 (Panda 0.8637; ratio 0.886) | best so far step 1500
+    step 2000/5000 loss 0.7138 (702s)
+    [CP2 snapshot step 2000] train loss 0.7138 | held-out L1 0.7376 (Panda 0.8637; ratio 0.854) | best so far step 2000
+    step 2500/5000 loss 0.7019 (873s)
+    [CP2 snapshot step 2500] train loss 0.7019 | held-out L1 0.7268 (Panda 0.8637; ratio 0.842) | best so far step 2500
+    step 3000/5000 loss 0.6730 (1045s)
+    [CP2 snapshot step 3000] train loss 0.6730 | held-out L1 0.7207 (Panda 0.8637; ratio 0.834) | best so far step 3000
+    step 3500/5000 loss 0.6564 (1216s)
+    [CP2 snapshot step 3500] train loss 0.6564 | held-out L1 0.7200 (Panda 0.8637; ratio 0.834) | best so far step 3500
+    step 4000/5000 loss 0.6371 (1380s)
+    [CP2 snapshot step 4000] train loss 0.6371 | held-out L1 0.7206 (Panda 0.8637; ratio 0.834) | best so far step 3500
+    step 4500/5000 loss 0.6378 (1558s)
+    [CP2 snapshot step 4500] train loss 0.6378 | held-out L1 0.7225 (Panda 0.8637; ratio 0.837) | best so far step 3500
+    step 5000/5000 loss 0.6342 (1732s)
+    [CP2 snapshot step 5000] train loss 0.6342 | held-out L1 0.7241 (Panda 0.8637; ratio 0.838) | best so far step 3500
+  CP2 done in 1736s; best held-out L1 0.7200 at step 3500
+ncc2 train done
+-------- cell 4 ok in 3035s
+ALL CELLS OK

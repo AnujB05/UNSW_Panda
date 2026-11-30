@@ -1,0 +1,25 @@
+[27-11-2026  2:54:40.82] g1p1 start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+  [B chain] 182s
+  [arm] B done 183s
+  [arm] HO_128 done 188s
+  [arm] HO_256 done 191s
+  [arm] HO_384 done 194s
+  [arm] HO_512 done 197s
+  [arm] HO_640 done 200s
+  [arm] P1_Bphase done 203s
+  [arm] P1_randphase done 205s
+g1p1 DONE
+[27-11-2026  2:58:28.30] g1p1 DONE 

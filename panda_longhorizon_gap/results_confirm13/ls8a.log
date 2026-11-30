@@ -1,0 +1,41 @@
+[28-11-2026  8:12:36.18] ls8a start 
+[device] nets on cpu, Panda on cpu
+  [ls8a] 9 entries loaded 1s
+    stop_C DPOPT_g 263s
+    stop_C DPOPT_l256 511s
+    stop_C DPOPT_l128 763s
+  [ls8a] stop_C done (34 arms) 1213s
+    stop_E DPOPT_g 1461s
+    stop_E DPOPT_l256 1717s
+    stop_E DPOPT_l128 1967s
+  [ls8a] stop_E done (34 arms) 2389s
+    stop_W DPOPT_g 2635s
+    stop_W DPOPT_l256 2881s
+    stop_W DPOPT_l128 3124s
+  [ls8a] stop_W done (34 arms) 3546s
+    ETTh1 DPOPT_g 3629s
+    ETTh1 DPOPT_l256 3714s
+    ETTh1 DPOPT_l128 3798s
+  [ls8a] ETTh1 done (40 arms) 3874s
+    ETTh2 DPOPT_g 3957s
+    ETTh2 DPOPT_l256 4040s
+    ETTh2 DPOPT_l128 4124s
+  [ls8a] ETTh2 done (40 arms) 4200s
+    ETTm1 DPOPT_g 4283s
+    ETTm1 DPOPT_l256 4365s
+    ETTm1 DPOPT_l128 4448s
+  [ls8a] ETTm1 done (40 arms) 4523s
+    ETTm2 DPOPT_g 4608s
+    ETTm2 DPOPT_l256 4691s
+    ETTm2 DPOPT_l128 4773s
+  [ls8a] ETTm2 done (40 arms) 4849s
+    T1 DPOPT_g 5065s
+    T1 DPOPT_l256 5285s
+    T1 DPOPT_l128 5502s
+  [ls8a] T1 done (40 arms) 5723s
+    weather DPOPT_g 5849s
+    weather DPOPT_l256 5974s
+    weather DPOPT_l128 6099s
+  [ls8a] weather done (40 arms) 6218s
+ls8a DONE 6218s
+[28-11-2026  9:56:21.46] ls8a DONE 

@@ -1,0 +1,32 @@
+[
+ {
+  "name": "ETTh1",
+  "n_win": 14,
+  "D": 3
+ },
+ {
+  "name": "ETTh2",
+  "n_win": 14,
+  "D": 3
+ },
+ {
+  "name": "ETTm1",
+  "n_win": 17,
+  "D": 3
+ },
+ {
+  "name": "ETTm2",
+  "n_win": 17,
+  "D": 3
+ },
+ {
+  "name": "machine_temp",
+  "n_win": 5,
+  "D": 1
+ },
+ {
+  "name": "nyc_taxi",
+  "n_win": 7,
+  "D": 1
+ }
+]

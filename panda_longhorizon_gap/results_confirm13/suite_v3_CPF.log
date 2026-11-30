@@ -1,0 +1,17 @@
+[device] nets on cpu, Panda on cpu
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0146   |first step - last context| 0.0588
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0152   |first step - last context| 0.0705
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0152; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.27 s per call (D=3)
+  [panda] cache T1_train_30000 does NOT match current windows -> recomputing
+  [panda] T1_train_30000: 30000 windows in 4292s
+  [panda] cache T1_stop_3000 does NOT match current windows -> recomputing
+  [panda] T1_stop_3000: 3000 windows in 524s
+  [panda] cache T1_eval_24192 does NOT match current windows -> recomputing
+^C

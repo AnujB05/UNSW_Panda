@@ -1,0 +1,43 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 9s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 4s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 13s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+resume: arms already complete in csv: []
+[arm A1 seed 0] train on ['Bouali'] | params 248176 steps 4000
+    step 1000/4000 loss 0.3472 (470s)
+[snapshot A1 s0 step 1000] loss 0.3472 | h32 in-system true/surr 1.030 true/shuf 0.903 | cross-system true/surr 1.128 true/shuf 0.985  (eval 26s, elapsed 497s)
+    step 2000/4000 loss 0.2828 (1010s)
+[snapshot A1 s0 step 2000] loss 0.2828 | h32 in-system true/surr 1.010 true/shuf 0.842 | cross-system true/surr 1.128 true/shuf 0.993  (eval 26s, elapsed 1038s)
+    step 3000/4000 loss 0.2492 (1540s)
+    step 4000/4000 loss 0.2433 (2059s)
+[snapshot A1 s0 step 4000] loss 0.2433 | h32 in-system true/surr 0.959 true/shuf 0.772 | cross-system true/surr 1.172 true/shuf 0.984  (eval 29s, elapsed 2090s)
+[arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000
+    step 1000/4000 loss 0.3529 (495s)
+[snapshot A2 s0 step 1000] loss 0.3529 | h32 in-system true/surr 0.895 true/shuf 1.023 | cross-system true/surr 1.253 true/shuf 0.978  (eval 32s, elapsed 2617s)
+    step 2000/4000 loss 0.2973 (1009s)
+[snapshot A2 s0 step 2000] loss 0.2973 | h32 in-system true/surr 0.894 true/shuf 1.004 | cross-system true/surr 1.203 true/shuf 0.937  (eval 24s, elapsed 3123s)
+    step 3000/4000 loss 0.2721 (1522s)
+    step 4000/4000 loss 0.2627 (2009s)
+[snapshot A2 s0 step 4000] loss 0.2627 | h32 in-system true/surr 0.904 true/shuf 1.023 | cross-system true/surr 1.197 true/shuf 0.952  (eval 24s, elapsed 4123s)
+single2 done
+-------- cell 4 ok in 4125s
+ALL CELLS OK

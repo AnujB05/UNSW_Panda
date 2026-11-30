@@ -1,0 +1,107 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 7s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0183   |first step - last context| 0.0583
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0163   |first step - last context| 0.0674
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0163; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.13 s per call (D=3)
+[pcache] 300 Panda forecasts in 25s
+[NPs0] windows 300 (train 255); held-out Panda L1 1.0977
+    step 500/500 loss 0.5269 (244s)
+    [NPs0 snapshot step 500] train loss 0.5269 | held-out L1 1.2274 (Panda 1.0977; ratio 1.118) | best step 500
+  NPs0 done in 248s; best held-out L1 1.2274 at step 500
+ncc3 train done
+-------- cell 4 ok in 277s
+ALL CELLS OK
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 7s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+  skip hold on ETTh1: shape mismatch
+  skip smean on ETTh1: shape mismatch
+  skip panda on ETTh1: shape mismatch
+  skip R_E on ETTh1: shape mismatch
+  skip LIN on ETTh1: shape mismatch
+  skip BL30 on ETTh1: shape mismatch
+  skip CPs0 on ETTh1: shape mismatch
+  skip CPs1 on ETTh1: KeyError('CPs1')
+  skip NPs1 on ETTh1: KeyError('NPs1')
+ETTh1 scored (0s)
+
+===== ETT MAE, horizon 96 =====
+set   ETTh1
+arm        
+NPs0  0.839
+
+===== ETT MAE, horizon 192 =====
+set   ETTh1
+arm        
+NPs0  0.885
+
+===== ETT MAE, horizon 336 =====
+set   ETTh1
+arm        
+NPs0  0.835
+
+===== ETT MAE, horizon 720 =====
+set   ETTh1
+arm        
+NPs0  0.765
+
+===== A1-A3 read-out (NP / CP2, mean of seeds 0,1) =====
+cell4:352: RuntimeWarning: Mean of empty slice
+cell4:353: RuntimeWarning: Mean of empty slice
+  h336 NP/CP ratio per set ['ETTh1']: [nan] | seed spread NP [nan] CP [nan]
+  h720 NP/CP ratio per set ['ETTh1']: [nan] | seed spread NP [nan] CP [nan]
+  h336: A1 sets met [] | A2 sets met []
+  h720: A1 sets met [] | A2 sets met []
+  A3 h336: NP/E [nan] | CP/E [nan] | NP/Panda [nan]
+  A3 h720: NP/E [nan] | CP/E [nan] | NP/Panda [nan]
+ncc3 eval done
+-------- cell 4 ok in 5s
+ALL CELLS OK

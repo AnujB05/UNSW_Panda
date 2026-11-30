@@ -1,0 +1,53 @@
+[26-11-2026 14:10:31.38] diag start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+  [triples] train: n 6000 | mean|B-Panda| 0.0752 | mean|Y-Panda| 0.6792 | mean|Y-B| 0.6657 | ratio |B-F|/|Y-F| 0.1107
+  [triples] stop: n 1200 | mean|B-Panda| 0.0667 | mean|Y-Panda| 0.6870 | mean|Y-B| 0.6849 | ratio |B-F|/|Y-F| 0.0971
+  [ck] loaded D s0
+  [ck] loaded D s1
+  [P2] s0 sigma 0.02-0.1: held-out Wiener 0.965 D1 0.652 (improve 32.4%) | train improve 32.7%
+  [P2] s0 sigma 0.1-0.3: held-out Wiener 0.806 D1 0.556 (improve 31.1%) | train improve 53.1%
+  [P2] s0 sigma 0.3-1.0: held-out Wiener 0.675 D1 0.619 (improve 8.3%) | train improve 60.9%
+  [P2] s0 sigma 1.0-3.0: held-out Wiener 0.672 D1 0.744 (improve -10.7%) | train improve 60.3%
+  [P2] s0 sigma 3.0-10.0: held-out Wiener 0.677 D1 0.755 (improve -11.6%) | train improve 55.3%
+  [P2] s1 sigma 0.02-0.1: held-out Wiener 0.965 D1 0.648 (improve 32.9%) | train improve 32.7%
+  [P2] s1 sigma 0.1-0.3: held-out Wiener 0.806 D1 0.554 (improve 31.3%) | train improve 53.1%
+  [P2] s1 sigma 0.3-1.0: held-out Wiener 0.675 D1 0.610 (improve 9.6%) | train improve 61.2%
+  [P2] s1 sigma 1.0-3.0: held-out Wiener 0.672 D1 0.740 (improve -10.1%) | train improve 60.6%
+  [P2] s1 sigma 3.0-10.0: held-out Wiener 0.677 D1 0.760 (improve -12.4%) | train improve 54.9%
+
+[P1] teacher-forced chunks 3-6 (marg, mae, spread):
+                 marg    mae  spread
+arm       seed                      
+D1_A      0.0   0.875  1.253   1.176
+          1.0   0.859  1.246   1.175
+D1_A0     0.0   0.301  0.576   0.993
+          1.0   0.299  0.576   0.990
+D1_RF     0.0   0.262  0.419   0.827
+          1.0   0.261  0.419   0.827
+Wiener_A  0.0   0.957  1.400   1.270
+          1.0   0.943  1.394   1.272
+Wiener_A0 0.0   0.307  0.625   1.026
+          1.0   0.307  0.626   1.027
+
+[P3] continuity (first-step offset from last context value, step roughness):
+                      first  rough
+test arm       chunk              
+P1   D1_A      1.0    0.751  0.296
+               3.0    0.736  0.296
+     D1_A0     1.0    0.485  0.249
+               3.0    0.447  0.248
+     D1_RF     1.0    0.277  0.199
+               3.0    0.231  0.199
+     Wiener_A  1.0    1.079  0.392
+               3.0    1.067  0.392
+     Wiener_A0 1.0    0.630  0.348
+               3.0    0.590  0.348
+P3   B         1.0    0.256  0.174
+               3.0    0.212  0.174
+     truth     1.0    0.248  0.215
+               3.0    0.197  0.216
+diag DONE
+[26-11-2026 14:12:19.87] diag DONE 

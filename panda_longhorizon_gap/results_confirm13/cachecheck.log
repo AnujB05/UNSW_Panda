@@ -1,0 +1,22 @@
+[25-11-2026  9:37:12.40] cachecheck start 
+[device] nets on cpu, Panda on cpu
+T1 train windows (30000, 512)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0565
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0147   |first step - last context| 0.0716
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0147; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.29 s per call (D=3)
+batch16 vs OLD   max 0.2536 mean 0.0369
+batch16 vs NEW   max 0.2007 mean 0.03224
+batch250 vs OLD  max 0.7571 mean 0.04128
+batch250 vs NEW  max 0.7747 mean 0.03436
+batch16 vs batch250 (same windows) max 0 mean 0
+batch1 vs batch250 (8 windows) max 0 mean 0
+OLD vs NEW first 250 max 0.8462 mean 0.04323
+READ: b16~b250 & matches NEW not OLD => windows/env changed since OLD; b16 differs from b250 => batch-size numerics; matches OLD => NEW run differed
+[25-11-2026  9:39:03.07] cachecheck DONE 

@@ -1,0 +1,21 @@
+[28-11-2026  6:11:52.16] ls6 start 
+[device] nets on cpu, Panda on cpu
+  [ls6] 16 sets, loaded 9s
+  [ls6] ETTh1 done 19s
+  [ls6] ETTh2 done 24s
+  [ls6] ETTm1 done 28s
+  [ls6] ETTm2 done 33s
+  [ls6] T1 done 71s
+  [ls6] weather done 84s
+  [ls6] exchange_rate done 89s
+  [ls6] solar_AL done 99s
+  [ls6] electricity done 109s
+  [ls6] traffic done 119s
+  [ls6] RW done 125s
+  [ls6] TREND done 132s
+  [ls6] REGIME done 138s
+  [ls6] CHPER done 144s
+  [ls6] STATSEAS done 151s
+  [ls6] SPIKY done 157s
+ls6 DONE 157s
+[28-11-2026  6:28:36.71] ls6 DONE 

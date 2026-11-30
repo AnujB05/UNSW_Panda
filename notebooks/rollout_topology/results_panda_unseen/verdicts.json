@@ -1,0 +1,29 @@
+{
+ "P0": {
+  "halvorsen": true,
+  "thomas": false
+ },
+ "P2": {
+  "halvorsen": true,
+  "thomas": false
+ },
+ "P3": {
+  "halvorsen": true,
+  "thomas": true
+ },
+ "P5": {
+  "halvorsen": {
+   "auroc": 1.0,
+   "kept": 1.0,
+   "frac": 1.0,
+   "mae_ratio": 0.09984037280082703
+  },
+  "thomas": {
+   "auroc": 0.9513599537037036,
+   "kept": 1.0381437540054321,
+   "frac": 0.5208333134651184,
+   "mae_ratio": 0.9927980303764343
+  }
+ },
+ "P6": "2/2 systems with NND ratio >= 1.25"
+}

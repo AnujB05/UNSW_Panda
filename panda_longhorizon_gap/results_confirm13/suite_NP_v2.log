@@ -1,0 +1,200 @@
+[data] T1: train 30000 stop 3000 eval 24192 windows, 42 eval series
+[data] T2: train 30000 stop 3000 eval 8640 windows, 12 eval series
+[data] T3: train 30000 stop 3000 eval 1176 windows, 49 eval series
+
+=== NP S_T1 seed 0: params 248176 types ['T1'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\suite.py:140: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = (arm.run(arm.net, ctx, fc, has, tid) - yt).abs().mean(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [NP:S_T1:s0] step 500 train 0.7115 | held-out L1 0.8168 per-type [0.8168] | best 500 | 126s
+    [NP:S_T1:s0] step 1000 train 0.6928 | held-out L1 0.8021 per-type [0.8021] | best 1000 | 250s
+    [NP:S_T1:s0] step 1500 train 0.6647 | held-out L1 0.7990 per-type [0.799] | best 1500 | 378s
+    [NP:S_T1:s0] step 2000 train 0.6462 | held-out L1 0.7993 per-type [0.7993] | best 1500 | 502s
+    [NP:S_T1:s0] step 2500 train 0.6304 | held-out L1 0.7994 per-type [0.7994] | best 1500 | 627s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP S_T1 seed 1: params 248176 types ['T1'] ===
+    [NP:S_T1:s1] step 500 train 0.7142 | held-out L1 0.8171 per-type [0.8171] | best 500 | 126s
+    [NP:S_T1:s1] step 1000 train 0.6945 | held-out L1 0.8093 per-type [0.8093] | best 1000 | 256s
+    [NP:S_T1:s1] step 1500 train 0.6680 | held-out L1 0.8023 per-type [0.8023] | best 1500 | 390s
+    [NP:S_T1:s1] step 2000 train 0.6550 | held-out L1 0.8031 per-type [0.8031] | best 1500 | 520s
+    [NP:S_T1:s1] step 2500 train 0.6373 | held-out L1 0.8037 per-type [0.8037] | best 1500 | 652s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP S_T2 seed 0: params 248176 types ['T2'] ===
+    [NP:S_T2:s0] step 500 train 0.0778 | held-out L1 0.0798 per-type [0.0798] | best 500 | 137s
+    [NP:S_T2:s0] step 1000 train 0.0751 | held-out L1 0.0785 per-type [0.0785] | best 1000 | 267s
+    [NP:S_T2:s0] step 1500 train 0.0742 | held-out L1 0.0771 per-type [0.0771] | best 1500 | 402s
+    [NP:S_T2:s0] step 2000 train 0.0731 | held-out L1 0.0763 per-type [0.0763] | best 2000 | 536s
+    [NP:S_T2:s0] step 2500 train 0.0724 | held-out L1 0.0759 per-type [0.0759] | best 2500 | 673s
+    [NP:S_T2:s0] step 3000 train 0.0718 | held-out L1 0.0756 per-type [0.0756] | best 3000 | 828s
+    [NP:S_T2:s0] step 3500 train 0.0714 | held-out L1 0.0754 per-type [0.0754] | best 3500 | 982s
+    [NP:S_T2:s0] step 4000 train 0.0720 | held-out L1 0.0753 per-type [0.0753] | best 4000 | 1150s
+    [NP:S_T2:s0] step 4500 train 0.0708 | held-out L1 0.0753 per-type [0.0753] | best 4000 | 1286s
+    [NP:S_T2:s0] step 5000 train 0.0713 | held-out L1 0.0754 per-type [0.0754] | best 4000 | 1423s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP S_T2 seed 1: params 248176 types ['T2'] ===
+    [NP:S_T2:s1] step 500 train 0.0763 | held-out L1 0.0798 per-type [0.0798] | best 500 | 133s
+    [NP:S_T2:s1] step 1000 train 0.0756 | held-out L1 0.0781 per-type [0.0781] | best 1000 | 270s
+    [NP:S_T2:s1] step 1500 train 0.0735 | held-out L1 0.0769 per-type [0.0769] | best 1500 | 408s
+    [NP:S_T2:s1] step 2000 train 0.0742 | held-out L1 0.0762 per-type [0.0762] | best 2000 | 532s
+    [NP:S_T2:s1] step 2500 train 0.0724 | held-out L1 0.0758 per-type [0.0758] | best 2500 | 666s
+    [NP:S_T2:s1] step 3000 train 0.0713 | held-out L1 0.0756 per-type [0.0756] | best 3000 | 800s
+    [NP:S_T2:s1] step 3500 train 0.0711 | held-out L1 0.0755 per-type [0.0755] | best 3500 | 926s
+    [NP:S_T2:s1] step 4000 train 0.0716 | held-out L1 0.0754 per-type [0.0754] | best 4000 | 1059s
+    [NP:S_T2:s1] step 4500 train 0.0708 | held-out L1 0.0754 per-type [0.0754] | best 4500 | 1192s
+    [NP:S_T2:s1] step 5000 train 0.0717 | held-out L1 0.0754 per-type [0.0754] | best 4500 | 1325s
+    [NP:S_T2:s1] step 5500 train 0.0707 | held-out L1 0.0755 per-type [0.0755] | best 4500 | 1459s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP S_T3 seed 0: params 248176 types ['T3'] ===
+    [NP:S_T3:s0] step 500 train 0.7422 | held-out L1 0.7098 per-type [0.7098] | best 500 | 132s
+    [NP:S_T3:s0] step 1000 train 0.7285 | held-out L1 0.7062 per-type [0.7062] | best 1000 | 275s
+    [NP:S_T3:s0] step 1500 train 0.7221 | held-out L1 0.7046 per-type [0.7046] | best 1500 | 427s
+    [NP:S_T3:s0] step 2000 train 0.7186 | held-out L1 0.7042 per-type [0.7042] | best 2000 | 587s
+    [NP:S_T3:s0] step 2500 train 0.7197 | held-out L1 0.7026 per-type [0.7026] | best 2500 | 7603s
+    [NP:S_T3:s0] step 3000 train 0.7046 | held-out L1 0.7027 per-type [0.7027] | best 2500 | 7778s
+    [NP:S_T3:s0] step 3500 train 0.6996 | held-out L1 0.7046 per-type [0.7046] | best 2500 | 7930s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP S_T3 seed 1: params 248176 types ['T3'] ===
+    [NP:S_T3:s1] step 500 train 0.7467 | held-out L1 0.7118 per-type [0.7118] | best 500 | 155s
+    [NP:S_T3:s1] step 1000 train 0.7263 | held-out L1 0.7081 per-type [0.7081] | best 1000 | 297s
+    [NP:S_T3:s1] step 1500 train 0.7336 | held-out L1 0.7061 per-type [0.7061] | best 1500 | 439s
+    [NP:S_T3:s1] step 2000 train 0.7120 | held-out L1 0.7048 per-type [0.7048] | best 2000 | 738s
+    [NP:S_T3:s1] step 2500 train 0.7169 | held-out L1 0.7038 per-type [0.7038] | best 2500 | 993s
+    [NP:S_T3:s1] step 3000 train 0.7176 | held-out L1 0.7029 per-type [0.7029] | best 3000 | 1247s
+    [NP:S_T3:s1] step 3500 train 0.7166 | held-out L1 0.7027 per-type [0.7027] | best 3500 | 1500s
+    [NP:S_T3:s1] step 4000 train 0.7050 | held-out L1 0.7037 per-type [0.7037] | best 3500 | 1756s
+    [NP:S_T3:s1] step 4500 train 0.6959 | held-out L1 0.7046 per-type [0.7046] | best 3500 | 2008s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP P seed 0: params 248176 types ['T1', 'T2', 'T3'] ===
+    [NP:P:s0] step 500 train 0.6061 | held-out L1 0.6366 per-type [0.9105, 0.2438, 0.7555] | best 500 | 258s
+    [NP:P:s0] step 1000 train 0.5787 | held-out L1 0.6054 per-type [0.9057, 0.1621, 0.7485] | best 1000 | 518s
+    [NP:P:s0] step 1500 train 0.5538 | held-out L1 0.5894 per-type [0.8991, 0.1246, 0.7444] | best 1500 | 796s
+    [NP:P:s0] step 2000 train 0.5430 | held-out L1 0.5821 per-type [0.8961, 0.1081, 0.742] | best 2000 | 1059s
+    [NP:P:s0] step 2500 train 0.5362 | held-out L1 0.5790 per-type [0.8962, 0.1016, 0.7393] | best 2500 | 1369s
+    [NP:P:s0] step 3000 train 0.5240 | held-out L1 0.5769 per-type [0.8955, 0.0979, 0.7374] | best 3000 | 1676s
+    [NP:P:s0] step 3500 train 0.5162 | held-out L1 0.5753 per-type [0.8943, 0.0956, 0.7359] | best 3500 | 1976s
+    [NP:P:s0] step 4000 train 0.5138 | held-out L1 0.5747 per-type [0.8944, 0.0939, 0.7359] | best 4000 | 2286s
+    [NP:P:s0] step 4500 train 0.5126 | held-out L1 0.5744 per-type [0.8941, 0.0927, 0.7366] | best 4500 | 2618s
+    [NP:P:s0] step 5000 train 0.5045 | held-out L1 0.5745 per-type [0.8942, 0.0918, 0.7376] | best 4500 | 2923s
+    [NP:P:s0] step 5500 train 0.4975 | held-out L1 0.5749 per-type [0.8945, 0.0912, 0.7389] | best 4500 | 3225s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP P seed 1: params 248176 types ['T1', 'T2', 'T3'] ===
+    [NP:P:s1] step 500 train 0.6147 | held-out L1 0.6408 per-type [0.909, 0.2599, 0.7536] | best 500 | 337s
+    [NP:P:s1] step 1000 train 0.5822 | held-out L1 0.6133 per-type [0.9072, 0.1842, 0.7485] | best 1000 | 681s
+    [NP:P:s1] step 1500 train 0.5620 | held-out L1 0.5939 per-type [0.9047, 0.1323, 0.7447] | best 1500 | 1025s
+    [NP:P:s1] step 2000 train 0.5436 | held-out L1 0.5846 per-type [0.8999, 0.1119, 0.7419] | best 2000 | 1337s
+    [NP:P:s1] step 2500 train 0.5329 | held-out L1 0.5795 per-type [0.8967, 0.1029, 0.7388] | best 2500 | 1663s
+    [NP:P:s1] step 3000 train 0.5250 | held-out L1 0.5771 per-type [0.8947, 0.0987, 0.7377] | best 3000 | 1980s
+    [NP:P:s1] step 3500 train 0.5261 | held-out L1 0.5759 per-type [0.8941, 0.0962, 0.7373] | best 3500 | 2283s
+    [NP:P:s1] step 4000 train 0.5228 | held-out L1 0.5752 per-type [0.8936, 0.0945, 0.7375] | best 4000 | 2594s
+    [NP:P:s1] step 4500 train 0.5094 | held-out L1 0.5750 per-type [0.8933, 0.0933, 0.7384] | best 4500 | 2899s
+    [NP:P:s1] step 5000 train 0.5153 | held-out L1 0.5753 per-type [0.8941, 0.0922, 0.7396] | best 4500 | 3209s
+    [NP:P:s1] step 5500 train 0.4984 | held-out L1 0.5760 per-type [0.8952, 0.0914, 0.7414] | best 4500 | 3521s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP PID seed 0: params 267088 types ['T1', 'T2', 'T3'] ===
+    [NP:PID:s0] step 500 train 0.5933 | held-out L1 0.6234 per-type [0.9044, 0.2109, 0.7548] | best 500 | 332s
+    [NP:PID:s0] step 1000 train 0.5546 | held-out L1 0.5832 per-type [0.891, 0.1136, 0.7451] | best 1000 | 674s
+    [NP:PID:s0] step 1500 train 0.5351 | held-out L1 0.5722 per-type [0.8819, 0.0959, 0.7388] | best 1500 | 1027s
+    [NP:PID:s0] step 2000 train 0.5296 | held-out L1 0.5696 per-type [0.8832, 0.0906, 0.7352] | best 2000 | 1396s
+    [NP:PID:s0] step 2500 train 0.5229 | held-out L1 0.5678 per-type [0.8837, 0.0876, 0.7322] | best 2500 | 1819s
+    [NP:PID:s0] step 3000 train 0.5110 | held-out L1 0.5666 per-type [0.8841, 0.0857, 0.7301] | best 3000 | 5078s
+    [NP:PID:s0] step 3500 train 0.5030 | held-out L1 0.5654 per-type [0.8832, 0.0843, 0.7287] | best 3500 | 5425s
+    [NP:PID:s0] step 4000 train 0.4999 | held-out L1 0.5655 per-type [0.8845, 0.0834, 0.7284] | best 3500 | 5762s
+    [NP:PID:s0] step 4500 train 0.4991 | held-out L1 0.5653 per-type [0.885, 0.0827, 0.7281] | best 4500 | 6117s
+    [NP:PID:s0] step 5000 train 0.4935 | held-out L1 0.5655 per-type [0.8859, 0.0822, 0.7283] | best 4500 | 6441s
+    [NP:PID:s0] step 5500 train 0.4881 | held-out L1 0.5656 per-type [0.8868, 0.0819, 0.728] | best 4500 | 6764s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP PID seed 1: params 267088 types ['T1', 'T2', 'T3'] ===
+    [NP:PID:s1] step 500 train 0.5984 | held-out L1 0.6239 per-type [0.9051, 0.2137, 0.7531] | best 500 | 278s
+    [NP:PID:s1] step 1000 train 0.5523 | held-out L1 0.5848 per-type [0.8932, 0.1184, 0.7429] | best 1000 | 568s
+    [NP:PID:s1] step 1500 train 0.5395 | held-out L1 0.5756 per-type [0.8919, 0.0978, 0.7371] | best 1500 | 834s
+    [NP:PID:s1] step 2000 train 0.5257 | held-out L1 0.5720 per-type [0.8911, 0.0916, 0.7333] | best 2000 | 1098s
+    [NP:PID:s1] step 2500 train 0.5158 | held-out L1 0.5684 per-type [0.8873, 0.0884, 0.7297] | best 2500 | 1360s
+    [NP:PID:s1] step 3000 train 0.5071 | held-out L1 0.5678 per-type [0.8888, 0.0865, 0.7281] | best 3000 | 1626s
+    [NP:PID:s1] step 3500 train 0.5083 | held-out L1 0.5669 per-type [0.8884, 0.0851, 0.7271] | best 3500 | 1894s
+    [NP:PID:s1] step 4000 train 0.5049 | held-out L1 0.5672 per-type [0.8905, 0.0843, 0.7267] | best 3500 | 2149s
+    [NP:PID:s1] step 4500 train 0.4922 | held-out L1 0.5665 per-type [0.8904, 0.0837, 0.7253] | best 4500 | 2410s
+    [NP:PID:s1] step 5000 train 0.5000 | held-out L1 0.5663 per-type [0.891, 0.0832, 0.7246] | best 5000 | 2673s
+    [NP:PID:s1] step 5500 train 0.4826 | held-out L1 0.5669 per-type [0.8923, 0.0828, 0.7257] | best 5000 | 2936s
+    [NP:PID:s1] step 6000 train 0.4812 | held-out L1 0.5670 per-type [0.892, 0.0825, 0.7266] | best 5000 | 3198s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP SH seed 0: params 252832 types ['T1', 'T2', 'T3'] ===
+    [NP:SH:s0] step 500 train 0.5955 | held-out L1 0.6252 per-type [0.9096, 0.2113, 0.7548] | best 500 | 328s
+    [NP:SH:s0] step 1000 train 0.5653 | held-out L1 0.5962 per-type [0.9063, 0.1341, 0.7481] | best 1000 | 663s
+    [NP:SH:s0] step 1500 train 0.5426 | held-out L1 0.5829 per-type [0.8976, 0.1102, 0.7408] | best 1500 | 982s
+    [NP:SH:s0] step 2000 train 0.5347 | held-out L1 0.5768 per-type [0.8941, 0.1008, 0.7355] | best 2000 | 1319s
+    [NP:SH:s0] step 2500 train 0.5283 | held-out L1 0.5740 per-type [0.893, 0.0964, 0.7326] | best 2500 | 1652s
+    [NP:SH:s0] step 3000 train 0.5168 | held-out L1 0.5731 per-type [0.8942, 0.0936, 0.7316] | best 3000 | 1984s
+    [NP:SH:s0] step 3500 train 0.5074 | held-out L1 0.5721 per-type [0.8943, 0.0918, 0.7303] | best 3500 | 2320s
+    [NP:SH:s0] step 4000 train 0.5040 | held-out L1 0.5722 per-type [0.8964, 0.0905, 0.7297] | best 3500 | 2648s
+    [NP:SH:s0] step 4500 train 0.5029 | held-out L1 0.5724 per-type [0.8975, 0.0893, 0.7303] | best 3500 | 2976s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP SH seed 1: params 252832 types ['T1', 'T2', 'T3'] ===
+    [NP:SH:s1] step 500 train 0.5985 | held-out L1 0.6239 per-type [0.9077, 0.209, 0.7548] | best 500 | 340s
+    [NP:SH:s1] step 1000 train 0.5627 | held-out L1 0.5945 per-type [0.9027, 0.1367, 0.7443] | best 1000 | 552s
+    [NP:SH:s1] step 1500 train 0.5458 | held-out L1 0.5824 per-type [0.8992, 0.1103, 0.7378] | best 1500 | 804s
+    [NP:SH:s1] step 2000 train 0.5323 | held-out L1 0.5781 per-type [0.8987, 0.1011, 0.7344] | best 2000 | 1007s
+    [NP:SH:s1] step 2500 train 0.5206 | held-out L1 0.5741 per-type [0.8953, 0.0967, 0.7302] | best 2500 | 1214s
+    [NP:SH:s1] step 3000 train 0.5122 | held-out L1 0.5725 per-type [0.8946, 0.094, 0.729] | best 3000 | 1401s
+    [NP:SH:s1] step 3500 train 0.5131 | held-out L1 0.5721 per-type [0.8963, 0.0919, 0.7281] | best 3500 | 1595s
+    [NP:SH:s1] step 4000 train 0.5083 | held-out L1 0.5712 per-type [0.8958, 0.0905, 0.7272] | best 4000 | 1785s
+    [NP:SH:s1] step 4500 train 0.4963 | held-out L1 0.5707 per-type [0.8949, 0.0895, 0.7278] | best 4500 | 2002s
+    [NP:SH:s1] step 5000 train 0.5025 | held-out L1 0.5711 per-type [0.8953, 0.0887, 0.7294] | best 4500 | 2213s
+    [NP:SH:s1] step 5500 train 0.4845 | held-out L1 0.5717 per-type [0.8959, 0.088, 0.7312] | best 4500 | 2414s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP PBIG seed 0: params 565776 types ['T1', 'T2', 'T3'] ===
+    [NP:PBIG:s0] step 500 train 0.6104 | held-out L1 0.6418 per-type [0.9111, 0.2566, 0.7575] | best 500 | 322s
+    [NP:PBIG:s0] step 1000 train 0.5906 | held-out L1 0.6161 per-type [0.909, 0.1905, 0.7489] | best 1000 | 648s
+    [NP:PBIG:s0] step 1500 train 0.5551 | held-out L1 0.5913 per-type [0.9018, 0.128, 0.744] | best 1500 | 1063s
+    [NP:PBIG:s0] step 2000 train 0.5428 | held-out L1 0.5813 per-type [0.8974, 0.1065, 0.7402] | best 2000 | 1438s
+    [NP:PBIG:s0] step 2500 train 0.5333 | held-out L1 0.5780 per-type [0.8976, 0.0979, 0.7385] | best 2500 | 1720s
+    [NP:PBIG:s0] step 3000 train 0.5200 | held-out L1 0.5756 per-type [0.8972, 0.0935, 0.7361] | best 3000 | 2014s
+    [NP:PBIG:s0] step 3500 train 0.5121 | held-out L1 0.5749 per-type [0.897, 0.0909, 0.7366] | best 3500 | 2299s
+    [NP:PBIG:s0] step 4000 train 0.5072 | held-out L1 0.5744 per-type [0.8973, 0.0889, 0.7369] | best 4000 | 2595s
+    [NP:PBIG:s0] step 4500 train 0.5038 | held-out L1 0.5746 per-type [0.898, 0.0876, 0.7381] | best 4000 | 2878s
+    [NP:PBIG:s0] step 5000 train 0.4954 | held-out L1 0.5754 per-type [0.8991, 0.0866, 0.7407] | best 4000 | 3160s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+=== NP PBIG seed 1: params 565776 types ['T1', 'T2', 'T3'] ===
+    [NP:PBIG:s1] step 500 train 0.6156 | held-out L1 0.6419 per-type [0.9126, 0.2571, 0.756] | best 500 | 283s
+    [NP:PBIG:s1] step 1000 train 0.5846 | held-out L1 0.6149 per-type [0.9106, 0.1816, 0.7525] | best 1000 | 574s
+    [NP:PBIG:s1] step 1500 train 0.5622 | held-out L1 0.5930 per-type [0.9055, 0.1291, 0.7443] | best 1500 | 877s
+    [NP:PBIG:s1] step 2000 train 0.5436 | held-out L1 0.5815 per-type [0.8988, 0.106, 0.7396] | best 2000 | 1259s
+    [NP:PBIG:s1] step 2500 train 0.5295 | held-out L1 0.5767 per-type [0.8951, 0.0978, 0.7373] | best 2500 | 1550s
+    [NP:PBIG:s1] step 3000 train 0.5191 | held-out L1 0.5743 per-type [0.8933, 0.0935, 0.736] | best 3000 | 1836s
+    [NP:PBIG:s1] step 3500 train 0.5198 | held-out L1 0.5727 per-type [0.8928, 0.0906, 0.7347] | best 3500 | 2127s
+    [NP:PBIG:s1] step 4000 train 0.5134 | held-out L1 0.5720 per-type [0.8918, 0.0888, 0.7353] | best 4000 | 2551s
+    [NP:PBIG:s1] step 4500 train 0.5003 | held-out L1 0.5717 per-type [0.8918, 0.0876, 0.7358] | best 4500 | 2898s
+    [NP:PBIG:s1] step 5000 train 0.5046 | held-out L1 0.5723 per-type [0.8931, 0.0866, 0.7372] | best 4500 | 3205s
+    [NP:PBIG:s1] step 5500 train 0.4851 | held-out L1 0.5739 per-type [0.8964, 0.0858, 0.7395] | best 4500 | 3667s
+  saved results_confirm13\suite\rows_NP_v2.csv
+
+eval_type               T1      T2      T3
+arm           seed                        
+P              0    0.8283  0.8247  0.8120
+               1    0.8277  0.8200  0.8146
+PBIG           0    0.8324  0.8106  0.8052
+               1    0.8296  0.8278  0.8102
+PID            0    0.8340  0.8514  0.8045
+               1    0.8378  0.8554  0.8042
+SH             0    0.8370  0.8499  0.8084
+               1    0.8393  0.8469  0.8072
+S_T1           0    0.7867  0.7855  0.8937
+               1    0.7832  0.7914  0.8964
+S_T2           0    0.9938  1.1294  1.1463
+               1    0.9940  1.1297  1.1464
+S_T3           0    0.8595  0.8849  0.7759
+               1    0.8580  0.8883  0.7730
+hold          -1    1.0564  1.0749  0.9671
+ridgeG_pooled -1    0.8454  0.8622  0.8543

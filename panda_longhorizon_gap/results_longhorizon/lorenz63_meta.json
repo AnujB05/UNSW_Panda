@@ -1,0 +1,65 @@
+{
+ "system": "lorenz63",
+ "dt": 0.01,
+ "lam": 0.9052572350002916,
+ "D": 3,
+ "cfg": {
+  "L": 128,
+  "H": 32,
+  "K_LONG": 28,
+  "N_TRAIN": 150,
+  "N_VAL": 8,
+  "N_TEST": 32,
+  "N_REF": 12,
+  "N_CAL": 8,
+  "EDM_STEPS": 10000,
+  "THER_STEPS": 4000,
+  "N_COR_SEEDS": 3,
+  "SIGMA_GRID": [
+   0.6,
+   1.0
+  ],
+  "THER_STOPS": [
+   0,
+   10
+  ],
+  "H0": 4,
+  "TAIL_STEPS": 2048,
+  "KL_SIGMA": 0.3,
+  "PARROT_E": 5,
+  "DYNABASE_ALPHA": 1.006,
+  "PARROT_E_GRID": [
+   3,
+   5,
+   8,
+   12
+  ],
+  "DYNABASE_GRID": [
+   1.0,
+   1.003,
+   1.006,
+   1.012
+  ],
+  "NOISE_GRID": [
+   0.05,
+   0.15,
+   0.3
+  ]
+ },
+ "selected": {
+  "sigma0": 1.0,
+  "parrot_E": 12,
+  "dynabase_alpha": 1.0,
+  "noise": 0.3,
+  "ther": [
+   27,
+   0
+  ]
+ },
+ "tau_res": 0.017392520420253275,
+ "tau_nnd": 2.083629146768803,
+ "ther_real_trigger_rate": 0.04296875,
+ "wall_s": 5327.457873106003,
+ "panda_calls": 8863,
+ "sec_per_call": 0.08418201719626446
+}

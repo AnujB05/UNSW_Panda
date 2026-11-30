@@ -1,0 +1,76 @@
+[27-11-2026  5:59:54.37] ls1 start 
+[device] nets on cpu, Panda on cpu
+[data RO] C: train 12000 (sha bb8dc3bd94) stop 2000 (sha 82c980b6af)
+  [ck] loaded RP_S_C_s0
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 0e2c0337-b0f2-4084-b0d4-92935c29ece9)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/GilpinLab/panda/0ede89c96f555749781978c5dea7f62e813a5ff6/generation_config.json
+Retrying in 1s [Retry 1/5].
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.13 s per call (D=3)
+  [pool] C stop 500/2000 262s
+  [pool] C stop 1000/2000 475s
+  [pool] C stop 1500/2000 737s
+  [pool] C stop 2000/2000 1027s
+  [pool] C train 500/8000 1257s
+  [pool] C train 1000/8000 1452s
+  [pool] C train 1500/8000 1647s
+  [pool] C train 2000/8000 1841s
+  [pool] C train 2500/8000 2036s
+  [pool] C train 3000/8000 2228s
+  [pool] C train 3500/8000 2421s
+  [pool] C train 4000/8000 2614s
+  [pool] C train 4500/8000 2806s
+  [pool] C train 5000/8000 2998s
+  [pool] C train 5500/8000 3189s
+  [pool] C train 6000/8000 3381s
+  [pool] C train 6500/8000 3573s
+  [pool] C train 7000/8000 3765s
+  [pool] C train 7500/8000 3956s
+  [pool] C train 8000/8000 4148s
+ls1 C DONE 4148s
+[device] nets on cpu, Panda on cpu
+[data RO] W: train 12000 (sha 8ce9bed260) stop 2000 (sha f66871caab)
+  [ck] loaded RP_S_W_s0
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.14 s per call (D=3)
+  [pool] W stop 500/2000 199s
+  [pool] W stop 1000/2000 385s
+  [pool] W stop 1500/2000 569s
+  [pool] W stop 2000/2000 759s
+  [pool] W train 500/8000 948s
+  [pool] W train 1000/8000 1138s
+  [pool] W train 1500/8000 1327s
+  [pool] W train 2000/8000 1525s
+  [pool] W train 2500/8000 1713s
+  [pool] W train 3000/8000 1903s
+  [pool] W train 3500/8000 2087s
+  [pool] W train 4000/8000 2278s
+  [pool] W train 4500/8000 2463s
+  [pool] W train 5000/8000 2649s
+  [pool] W train 5500/8000 2836s
+  [pool] W train 6000/8000 3021s
+  [pool] W train 6500/8000 3208s
+  [pool] W train 7000/8000 3393s
+  [pool] W train 7500/8000 3577s
+  [pool] W train 8000/8000 3765s
+[data RO] E: train 12000 (sha d1cb5bfd97) stop 2000 (sha 873a93f394)
+  [ck] loaded RP_S_E_s0
+  [pool] E stop exists
+  [pool] E train exists
+ls1b DONE 3767s
+[27-11-2026  8:12:34.23] ls1 DONE 

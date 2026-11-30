@@ -1,0 +1,181 @@
+
+######## CELL 1 ########
+config ok | seeds (0,) | steps 12000 | ctx lens (32, 512) | out results_confirm12 | L,K,H,TAIL = 128 28 32 2048
+-------- cell 1 ok in 9s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 4s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 5 ########
+===== B: fingerprints (z-scored over the D=3 pretraining systems), Ward clusters =====
+46 D=3 pretraining systems, K=4
+  cluster 0: 6 pretrain | centre {'perm_entropy': -0.29, 'spec_entropy': -0.66, 'log_dom_period': 0.09, 'log_acf_time': 0.5, 'spec_slope': -0.52, 'log_roughness': -0.64, 'cross_corr': 2.02}
+     pretrain: ['CaTwoPlus', 'GeneRegulatoryMotif', 'KeynesianGrowthCycle', 'SprottP', 'Thomas', 'WienBridge']
+     dev (0): []
+  cluster 1: 21 pretrain | centre {'perm_entropy': -0.6, 'spec_entropy': -0.5, 'log_dom_period': 0.52, 'log_acf_time': 0.71, 'spec_slope': -0.75, 'log_roughness': -0.7, 'cross_corr': -0.22}
+     pretrain: ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'ChuaCubic', 'Colpitts', 'ConsecutiveAutocatalator', 'DoubleScrollJerk', 'Gissinger', 'HideSkeldonAcheson', 'JafariSprott', 'Lorenz', 'ParallelReactionCSTR', 'Rabinovich', 'Rossler', 'SaltonSea', 'SanUmSrisuchinwong', 'SprottB', 'SprottC', 'SprottJ', 'WattGovernor', 'ZhouChen']
+     dev (2): [('Bouali2', 3), ('Chua', 3)]
+  cluster 2: 10 pretrain | centre {'perm_entropy': 0.41, 'spec_entropy': 0.01, 'log_dom_period': -0.22, 'log_acf_time': -0.33, 'spec_slope': 0.6, 'log_roughness': 0.33, 'cross_corr': -0.21}
+     pretrain: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+     dev (5): [('BateHilker', 3), ('CarrollRossler', 3), ('CellCycle', 6), ('CoevolvingPredatorPrey', 3), ('Lorenz96', 4)]
+  cluster 3: 9 pretrain | centre {'perm_entropy': 1.14, 'spec_entropy': 1.59, 'log_dom_period': -1.03, 'log_acf_time': -1.62, 'spec_slope': 1.42, 'log_roughness': 1.7, 'cross_corr': -0.61}
+     pretrain: ['Bouali', 'ChenLee', 'LiuChen', 'LuChenCheng', 'MooreSpiegel', 'NaPKKMBurster', 'NoseHoover', 'QIFAdaptation', 'Tsucs2']
+     dev (5): [('AnishchenkoAstakhov', 3), ('AtmosphericRegime', 3), ('BeerRNN', 3), ('CaTwoPlusQuasiperiodic', 3), ('ConsecutiveReactionCSTR', 3)]
+
+nearest pretraining system in fingerprint space (small distance + same stem = inspect for near-duplicate parameter sets):
+  AnishchenkoAstakhov          -> NoseHoover (1.44), MooreSpiegel (1.64)
+  AtmosphericRegime            -> MooreSpiegel (1.74), Tsucs2 (2.28)
+  BateHilker                   -> HaimNickel (0.91), SprottR (0.92)
+  BeerRNN                      -> MooreSpiegel (2.26), Bouali (2.85)
+  Bouali2                      -> AzizAlaouiLeslieGower (3.15), HideSkeldonAcheson (3.84)
+  CaTwoPlusQuasiperiodic       -> NaPKKMBurster (2.78), LuChenCheng (2.80)
+  CarrollRossler               -> SprottL (2.00), ParallelAutocatalator (2.10)
+  CellCycle                    -> HaimNickel (1.53), SprottH (1.55)
+  Chua                         -> Lorenz (1.38), SprottB (1.46)
+  CoevolvingPredatorPrey       -> LuChen (1.76), Gissinger (1.87)
+  ConsecutiveReactionCSTR      -> NaPKKMBurster (2.58), LuChenCheng (2.83)
+  Lorenz96                     -> LuChen (1.53), SprottB (1.54)
+
+===== frozen families =====
+fam1: train systems 10: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+   dev in-family (5): ['BateHilker', 'CarrollRossler', 'CellCycle', 'CoevolvingPredatorPrey', 'Lorenz96']
+   matched random group (rand1): ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'Colpitts', 'DoubleScrollJerk', 'GeneRegulatoryMotif', 'LiuChen', 'NaPKKMBurster', 'SaltonSea', 'SprottL']  (shares 1 systems with the family)
+
+Dev systems outside every family (used for the cross-family / transfer-failure reading): ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'Chua', 'ConsecutiveReactionCSTR']
+-------- cell 5 ok in 3s
+
+######## CELL 7 ########
+zoo: 8 model types x 1 seed(s) = 8 trainings (~10 min each at 12000 steps => ~1.3 h; lower STEPS in cell 1 for a quick first pass)
+
+===== D: held-out denoising loss on dev windows (lower = better in-distribution; history_gain = relative loss drop from seeing the history = how much it USES it) =====
+            model  dev_loss  dev_loss_no_history  history_gain
+ pooled-h32-ci-s0    0.8704               0.8753        0.0056
+pooled-h512-ci-s0    0.9302               0.9147       -0.0169
+   fam1-h32-ci-s0    1.3499               1.3569        0.0052
+  fam1-h512-ci-s0    1.3886               1.2275       -0.1313
+  rand1-h32-ci-s0    0.9422               0.9468        0.0048
+ rand1-h512-ci-s0    0.9747               0.9982        0.0235
+pooled-h512-mv-s0    1.0292               1.0303        0.0011
+  fam1-h512-mv-s0    2.4671               2.4409       -0.0107
+-------- cell 7 ok in 4s
+
+######## CELL 8 ########
+135 rollouts to evaluate (each = 28 chunks closed loop + the standard metrics; roughly 0.5-1 min each on a CPU) -- already-cached arms are skipped
+evaluation done
+-------- cell 8 ok in 0s
+
+######## CELL 11 ########
+
+===== H1: does the denoiser use its history?  shuf_over_true = loss with ANOTHER window's history / loss with the true one (1.00 = history ignored); none_over_true = loss with history masked; sens = relative change of the denoised output when the history is shuffled (0 = disconnected) =====
+-- train windows
+sigma               0.02   0.10   0.40   1.50   6.00
+model                                               
+fam1-h32-ci-s0     1.006  1.057  1.075  1.147  1.100
+fam1-h512-ci-s0    1.017  1.123  1.189  1.303  1.264
+fam1-h512-mv-s0    1.029  1.095  1.156  1.200  1.268
+pooled-h32-ci-s0   1.038  1.035  1.033  1.079  1.029
+pooled-h512-ci-s0  1.027  1.055  1.052  1.119  1.096
+pooled-h512-mv-s0  1.008  1.065  1.073  1.123  1.117
+rand1-h32-ci-s0    1.039  1.045  1.047  1.111  1.096
+rand1-h512-ci-s0   1.067  1.171  1.219  1.265  1.221
+   sens:
+sigma                0.02    0.10    0.40    1.50    6.00
+model                                                    
+fam1-h32-ci-s0     0.1270  0.2526  0.3482  0.5010  0.3616
+fam1-h512-ci-s0    0.1933  0.3717  0.5543  0.7917  0.7494
+fam1-h512-mv-s0    0.2406  0.3529  0.5488  0.7736  0.7570
+pooled-h32-ci-s0   0.2076  0.1983  0.2306  0.3153  0.2329
+pooled-h512-ci-s0  0.1478  0.2511  0.2938  0.4038  0.3817
+pooled-h512-mv-s0  0.1345  0.2722  0.3421  0.4061  0.3267
+rand1-h32-ci-s0    0.2222  0.2283  0.2788  0.3837  0.3128
+rand1-h512-ci-s0   0.2708  0.4428  0.5922  0.6289  0.5301
+-- dev windows
+sigma               0.02   0.10   0.40   1.50   6.00
+model                                               
+fam1-h32-ci-s0     0.999  1.009  1.012  1.011  1.002
+fam1-h512-ci-s0    0.962  0.983  0.990  0.998  0.995
+fam1-h512-mv-s0    1.005  1.003  1.003  1.002  1.003
+pooled-h32-ci-s0   1.027  1.025  1.017  1.007  0.996
+pooled-h512-ci-s0  1.028  1.042  1.039  1.030  1.013
+pooled-h512-mv-s0  1.001  1.022  1.018  1.029  1.033
+rand1-h32-ci-s0    1.033  1.028  1.015  1.001  0.995
+rand1-h512-ci-s0   1.015  1.023  1.009  0.999  0.988
+   sens:
+sigma                0.02    0.10    0.40    1.50    6.00
+model                                                    
+fam1-h32-ci-s0     0.1170  0.1857  0.1793  0.1685  0.1159
+fam1-h512-ci-s0    0.2980  0.3512  0.3422  0.3074  0.2805
+fam1-h512-mv-s0    0.1992  0.1996  0.2686  0.3868  0.4430
+pooled-h32-ci-s0   0.1903  0.1851  0.2065  0.1547  0.0953
+pooled-h512-ci-s0  0.2085  0.2716  0.2758  0.2044  0.1597
+pooled-h512-mv-s0  0.1025  0.1894  0.2218  0.2684  0.2667
+rand1-h32-ci-s0    0.1993  0.2021  0.2196  0.1649  0.1161
+rand1-h512-ci-s0   0.2171  0.2823  0.2814  0.2096  0.1494
+
+H1 reading: h32 models on TRAINING windows, max shuf_over_true over sigma 0.02/0.1 = {'fam1-h32-ci-s0': 1.057, 'pooled-h32-ci-s0': 1.038, 'rand1-h32-ci-s0': 1.045};  smallest sensitivity anywhere = 9.53e-02
+  -> history used weakly/partially (2-10%): inspect the table
+AnishchenkoAstakhov             91s  nullF_flatcal: D_stsp 8.00 D_H 0.664 pooledh32_nocal: D_stsp 10.20 D_H 0.605 pooledh32_nohist_flatcal: D_stsp 7.79 D_H 0.642
+AtmosphericRegime               78s  nullF_flatcal: D_stsp 10.48 D_H 0.658 pooledh32_nocal: D_stsp 11.70 D_H 0.609 pooledh32_nohist_flatcal: D_stsp 10.32 D_H 0.591
+BateHilker                      57s  nullF_flatcal: D_stsp 5.29 D_H 0.497 pooledh32_nocal: D_stsp 11.29 D_H 0.458 pooledh32_nohist_flatcal: D_stsp 5.29 D_H 0.420
+BeerRNN                         95s  nullF_flatcal: D_stsp 11.13 D_H 0.694 pooledh32_nocal: D_stsp 11.70 D_H 0.648 pooledh32_nohist_flatcal: D_stsp 10.99 D_H 0.654
+Bouali2                         58s  nullF_flatcal: D_stsp 6.35 D_H 0.411 pooledh32_nocal: D_stsp 8.26 D_H 0.434 pooledh32_nohist_flatcal: D_stsp 6.09 D_H 0.458
+CaTwoPlusQuasiperiodic          91s  nullF_flatcal: D_stsp 9.81 D_H 0.682 pooledh32_nocal: D_stsp 10.95 D_H 0.635 pooledh32_nohist_flatcal: D_stsp 9.70 D_H 0.673
+CarrollRossler                  74s  nullF_flatcal: D_stsp 11.38 D_H 0.700 pooledh32_nocal: D_stsp 11.57 D_H 0.668 pooledh32_nohist_flatcal: D_stsp 11.36 D_H 0.650
+CellCycle                      126s  nullF_flatcal: D_stsp 3.55 D_H 0.387 pooledh32_nocal: D_stsp 8.78 D_H 0.354 pooledh32_nohist_flatcal: D_stsp 3.25 D_H 0.321
+Chua                            66s  nullF_flatcal: D_stsp 10.24 D_H 0.465 pooledh32_nocal: D_stsp 11.02 D_H 0.456 pooledh32_nohist_flatcal: D_stsp 10.42 D_H 0.420
+CoevolvingPredatorPrey          57s  nullF_flatcal: D_stsp 7.67 D_H 0.308 pooledh32_nocal: D_stsp 10.74 D_H 0.301 pooledh32_nohist_flatcal: D_stsp 7.53 D_H 0.280
+ConsecutiveReactionCSTR         87s  nullF_flatcal: D_stsp 9.25 D_H 0.720 pooledh32_nocal: D_stsp 10.79 D_H 0.648 pooledh32_nohist_flatcal: D_stsp 9.21 D_H 0.686
+Lorenz96                        76s  nullF_flatcal: D_stsp 9.41 D_H 0.331 pooledh32_nocal: D_stsp 10.18 D_H 0.316 pooledh32_nohist_flatcal: D_stsp 9.16 D_H 0.273
+
+===== H2-H4: rollout-level controls vs pooled-h32-ci-s0_flatcal (positive diff = the control is WORSE than the trained pooled-h32 generator) =====
+  H2 null network (F = 0) + calibration                        D_stsp: median diff +0.07 | |diff|<0.5 on 100% | worse by >=0.5 on 0% | better by >=0.5 on 0%   (n=12)
+  H2 null network (F = 0) + calibration                        D_H: median diff +0.07 | |diff|<0.5 on 100% | worse by >=0.5 on 0% | better by >=0.5 on 0%   (n=12)
+  H3 no in-loop calibration                                    D_stsp: median diff +1.43 | |diff|<0.5 on 8% | worse by >=0.5 on 92% | better by >=0.5 on 0%   (n=12)
+  H4 history masked at every chunk                             D_stsp: median diff -0.02 | |diff|<0.5 on 100% | worse by >=0.5 on 0% | better by >=0.5 on 0%   (n=12)
+H2 reading: the trained network adds NOTHING measurable beyond skip + noise + calibration (>= 70% within 0.5 nat): R1/R2 cannot be read, the wrapper dominates
+
+===== H7: spectral post-filter on the cached pooled-h32 flatcal rollouts (diagnostic) =====
+  D_H     median: before 0.516 | after spectral filter 0.169 | h4_iaaft bar 0.065
+  D_stsp  median: before 9.203 | after spectral filter 10.467 | h4_iaaft bar 7.132
+  kl_rg   median: before 2.048 | after spectral filter 2.599 | h4_iaaft bar 1.131
+  cd_err  median: before 0.646 | after spectral filter 0.775 | h4_iaaft bar 0.487
+H7 reading: mixed: read the medians above
+
+===== H5: are the four channel-independent flatcal arms actually different rollouts?  (mean |difference| / series std, averaged over systems; 0.000 = identical) =====
+                           pooled-h32-ci-s0_flatcal  pooled-h512-ci-s0_flatcal  fam1-h32-ci-s0_flatcal  fam1-h512-ci-s0_flatcal
+pooled-h32-ci-s0_flatcal                      0.000                      0.194                   0.429                    0.507
+pooled-h512-ci-s0_flatcal                     0.196                      0.000                   0.412                    0.459
+fam1-h32-ci-s0_flatcal                        0.438                      0.417                   0.000                    0.426
+fam1-h512-ci-s0_flatcal                       0.517                      0.463                   0.426                    0.000
+
+===== H6: pooled-h32 flatcal (this notebook, 46 D=3 systems, one seed) vs the stored earlier acal reference (52 systems), per dev system =====
+                         earlier_acal  confirm12_pooled_h32  diff
+AnishchenkoAstakhov              7.95                  7.67 -0.28
+AtmosphericRegime               10.19                 10.40  0.21
+BateHilker                       5.35                  5.34 -0.02
+BeerRNN                         11.12                 10.99 -0.13
+Bouali2                          6.07                  6.07 -0.00
+CaTwoPlusQuasiperiodic           9.82                  9.77 -0.05
+CarrollRossler                  11.36                 11.59  0.23
+CellCycle                        2.91                  3.25  0.34
+Chua                            10.33                 10.29 -0.05
+CoevolvingPredatorPrey           7.45                  7.61  0.15
+ConsecutiveReactionCSTR           NaN                  9.23   NaN
+Lorenz96                          NaN                  9.18   NaN
+median diff -0.01 nat (D_stsp seed spread 0.21; the pretraining sets differ, so a few tenths are expected)
+
+audit done
+-------- cell 11 ok in 1235s
+ALL CELLS OK

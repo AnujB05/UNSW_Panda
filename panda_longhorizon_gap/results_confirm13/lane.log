@@ -1,0 +1,595 @@
+[25-11-2026 10:05:47.64] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0170   |first step - last context| 0.0644
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0151   |first step - last context| 0.0701
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0151; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.51 s per call (D=3)
+  [panda chain] ETTh1: computed in 78s
+  [ref] ETTh1 done
+  [panda chain] ETTh2: computed in 55s
+  [ref] ETTh2 done
+  [panda chain] ETTm1: computed in 55s
+  [ref] ETTm1 done
+  [panda chain] ETTm2: computed in 59s
+  [ref] ETTm2 done
+  [panda chain] weather: computed in 163s
+  [ref] weather done
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[25-11-2026 10:17:07.41] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0168   |first step - last context| 0.0601
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0678
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.51 s per call (D=3)
+[stopped old-plan lane at Wed Nov 25 04:51:00 UTC 2026]
+[25-11-2026 10:21:05.55] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+
+=== RO_S_E_s0: params 248176 types ['E'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\lane.py:134: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = ro_forward(arm, g, xb, yb, tb, arm.net); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [RO_S_E_s0] step 500 train 0.8691 | held-out chained L1 0.9516 | best 500 | 470s
+    [RO_S_E_s0] step 1000 train 0.8596 | held-out chained L1 0.9553 | best 500 | 866s
+    [RO_S_E_s0] step 1500 train 0.8443 | held-out chained L1 0.9665 | best 500 | 1262s
+  [roll] RO_S_E s0 on ETTh1: 0s
+  [roll] RO_S_E s0 on ETTh2: 0s
+  [roll] RO_S_E s0 on ETTm1: 0s
+  [roll] RO_S_E s0 on ETTm2: 0s
+  [roll] RO_S_E s0 on weather: 1s
+
+=== RO_S_E_s1: params 248176 types ['E'] ===
+    [RO_S_E_s1] step 500 train 0.8757 | held-out chained L1 0.9493 | best 500 | 389s
+    [RO_S_E_s1] step 1000 train 0.8449 | held-out chained L1 0.9506 | best 500 | 763s
+[swap to seed-major Wed Nov 25 05:30:40 UTC 2026]
+[25-11-2026 11:00:44.70] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+
+=== RO_S_W_s0: params 248176 types ['W'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\lane.py:134: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = ro_forward(arm, g, xb, yb, tb, arm.net); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [RO_S_W_s0] step 500 train 0.8730 | held-out chained L1 0.8332 | best 500 | 422s
+    [RO_S_W_s0] step 1000 train 0.8669 | held-out chained L1 0.8288 | best 1000 | 828s
+    [RO_S_W_s0] step 1500 train 0.8563 | held-out chained L1 0.8265 | best 1500 | 1217s
+    [RO_S_W_s0] step 2000 train 0.8565 | held-out chained L1 0.8258 | best 2000 | 1616s
+    [RO_S_W_s0] step 2500 train 0.8285 | held-out chained L1 0.8284 | best 2000 | 2005s
+    [RO_S_W_s0] step 3000 train 0.8192 | held-out chained L1 0.8381 | best 2000 | 2397s
+  [roll] RO_S_W s0 on ETTh1: 0s
+  [roll] RO_S_W s0 on ETTh2: 0s
+  [roll] RO_S_W s0 on ETTm1: 0s
+  [roll] RO_S_W s0 on ETTm2: 0s
+  [roll] RO_S_W s0 on weather: 1s
+
+=== RO_P_s0: params 248176 types ['E', 'W'] ===
+    [RO_P_s0] step 500 train 0.9019 | held-out chained L1 0.9084 | best 500 | 388s
+    [RO_P_s0] step 1000 train 0.8966 | held-out chained L1 0.9035 | best 1000 | 767s
+    [RO_P_s0] step 1500 train 0.8961 | held-out chained L1 0.9008 | best 1500 | 1150s
+    [RO_P_s0] step 2000 train 0.8947 | held-out chained L1 0.8989 | best 2000 | 1565s
+    [RO_P_s0] step 2500 train 0.8760 | held-out chained L1 0.8994 | best 2000 | 1967s
+    [RO_P_s0] step 3000 train 0.8682 | held-out chained L1 0.9023 | best 2000 | 2391s
+  [roll] RO_P s0 on ETTh1: 0s
+  [roll] RO_P s0 on ETTh2: 0s
+  [roll] RO_P s0 on ETTm1: 0s
+  [roll] RO_P s0 on ETTm2: 0s
+  [roll] RO_P s0 on weather: 1s
+
+=== RO_S_E_s1: params 248176 types ['E'] ===
+[swap to RP/RPG plan Wed Nov 25 06:55:25 UTC 2026]
+[25-11-2026 12:25:30.68] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 2d6cc716-0e68-4f4b-8529-c772c180c09d)')' thrown while requesting HEAD https://huggingface.co/GilpinLab/panda/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+  D=1 time_first   : MAE vs true continuation 0.0150   |first step - last context| 0.0590
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0151   |first step - last context| 0.0710
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0151; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.09 s per call (D=3)
+  [panda RP] E train: 4000 windows x 3 chunks in 5254s
+  [panda RP] E stop: 800 windows x 3 chunks in 109s
+  [panda RP] W train: 4000 windows x 3 chunks in 508s
+  [panda RP] W stop: 800 windows x 3 chunks in 102s
+
+=== RP_S_E_s0: params 248176 types ['E'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\suite.py:142: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = (arm.run(arm.net, ctx, fc, has, tid) - yt.to(DEV)).abs().mean(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [RP_S_E_s0] step 500 train 0.9502 | held-out L1 1.0625 per-type [1.0625] | best 500 | 125s
+    [RP_S_E_s0] step 1000 train 0.9282 | held-out L1 1.0534 per-type [1.0534] | best 1000 | 255s
+    [RP_S_E_s0] step 1500 train 0.8775 | held-out L1 1.0535 per-type [1.0535] | best 1000 | 395s
+    [RP_S_E_s0] step 2000 train 0.8016 | held-out L1 1.0448 per-type [1.0448] | best 2000 | 547s
+    [RP_S_E_s0] step 2500 train 0.7320 | held-out L1 1.0554 per-type [1.0554] | best 2000 | 699s
+    [RP_S_E_s0] step 3000 train 0.6894 | held-out L1 1.0612 per-type [1.0612] | best 2000 | 863s
+  [roll] RP_S_E s0 on ETTh1: 18s
+  [roll] RP_S_E s0 on ETTh2: 18s
+  [roll] RP_S_E s0 on ETTm1: 18s
+  [roll] RP_S_E s0 on ETTm2: 18s
+  [roll] RP_S_E s0 on weather: 51s
+
+=== RP_S_W_s0: params 248176 types ['W'] ===
+    [RP_S_W_s0] step 500 train 0.9702 | held-out L1 0.9627 per-type [0.9627] | best 500 | 4057s
+    [RP_S_W_s0] step 1000 train 0.9185 | held-out L1 0.9169 per-type [0.9169] | best 1000 | 4201s
+    [RP_S_W_s0] step 1500 train 0.8973 | held-out L1 0.9062 per-type [0.9062] | best 1500 | 4450s
+    [RP_S_W_s0] step 2000 train 0.8622 | held-out L1 0.9116 per-type [0.9116] | best 1500 | 4671s
+    [RP_S_W_s0] step 2500 train 0.8137 | held-out L1 0.9251 per-type [0.9251] | best 1500 | 4891s
+  [roll] RP_S_W s0 on ETTh1: 28s
+  [roll] RP_S_W s0 on ETTh2: 28s
+  [roll] RP_S_W s0 on ETTm1: 28s
+  [roll] RP_S_W s0 on ETTm2: 28s
+  [roll] RP_S_W s0 on weather: 81s
+
+=== RP_P_s0: params 248176 types ['E', 'W'] ===
+    [RP_P_s0] step 500 train 0.9777 | held-out L1 1.0197 per-type [1.0668, 0.9725] | best 500 | 227s
+    [RP_P_s0] step 1000 train 0.9576 | held-out L1 0.9911 per-type [1.0524, 0.9297] | best 1000 | 451s
+    [RP_P_s0] step 1500 train 0.9368 | held-out L1 0.9733 per-type [1.0361, 0.9105] | best 1500 | 690s
+    [RP_P_s0] step 2000 train 0.9161 | held-out L1 0.9618 per-type [1.0197, 0.9039] | best 2000 | 922s
+    [RP_P_s0] step 2500 train 0.8823 | held-out L1 0.9601 per-type [1.0148, 0.9054] | best 2500 | 1154s
+    [RP_P_s0] step 3000 train 0.8703 | held-out L1 0.9624 per-type [1.0197, 0.9051] | best 2500 | 1380s
+    [RP_P_s0] step 3500 train 0.8395 | held-out L1 0.9678 per-type [1.0289, 0.9066] | best 2500 | 1606s
+  [roll] RP_P s0 on ETTh1: 28s
+  [roll] RP_P s0 on ETTh2: 28s
+  [roll] RP_P s0 on ETTm1: 28s
+  [roll] RP_P s0 on ETTm2: 28s
+  [roll] RP_P s0 on weather: 81s
+
+=== RPG_S_E_s0: params 248176 types ['E'] ===
+    [RPG_S_E_s0] step 500 train 0.8748 | held-out L1 0.9956 per-type [0.9956] | best 500 | 238s
+    [RPG_S_E_s0] step 1000 train 0.8679 | held-out L1 0.9900 per-type [0.99] | best 1000 | 462s
+    [RPG_S_E_s0] step 1500 train 0.8580 | held-out L1 0.9966 per-type [0.9966] | best 1000 | 641s
+    [RPG_S_E_s0] step 2000 train 0.8427 | held-out L1 1.0052 per-type [1.0052] | best 1000 | 783s
+  [roll] RPG_S_E s0 on ETTh1: 14s
+  [roll] RPG_S_E s0 on ETTh2: 13s
+  [roll] RPG_S_E s0 on ETTm1: 13s
+  [roll] RPG_S_E s0 on ETTm2: 12s
+  [roll] RPG_S_E s0 on weather: 37s
+
+=== RPG_S_W_s0: params 248176 types ['W'] ===
+    [RPG_S_W_s0] step 500 train 0.9013 | held-out L1 0.8973 per-type [0.8973] | best 500 | 130s
+    [RPG_S_W_s0] step 1000 train 0.9111 | held-out L1 0.8973 per-type [0.8973] | best 500 | 265s
+    [RPG_S_W_s0] step 1500 train 0.9090 | held-out L1 0.8954 per-type [0.8954] | best 1500 | 386s
+    [RPG_S_W_s0] step 2000 train 0.8992 | held-out L1 0.8986 per-type [0.8986] | best 1500 | 507s
+    [RPG_S_W_s0] step 2500 train 0.8735 | held-out L1 0.8988 per-type [0.8988] | best 1500 | 627s
+  [roll] RPG_S_W s0 on ETTh1: 12s
+  [roll] RPG_S_W s0 on ETTh2: 12s
+  [roll] RPG_S_W s0 on ETTm1: 12s
+  [roll] RPG_S_W s0 on ETTm2: 12s
+  [roll] RPG_S_W s0 on weather: 36s
+
+=== RPG_P_s0: params 248176 types ['E', 'W'] ===
+    [RPG_P_s0] step 500 train 0.9154 | held-out L1 0.9607 per-type [1.0104, 0.911] | best 500 | 126s
+    [RPG_P_s0] step 1000 train 0.9202 | held-out L1 0.9577 per-type [1.0076, 0.9078] | best 1000 | 248s
+    [RPG_P_s0] step 1500 train 0.9197 | held-out L1 0.9560 per-type [1.0049, 0.907] | best 1500 | 372s
+    [RPG_P_s0] step 2000 train 0.9172 | held-out L1 0.9549 per-type [1.0021, 0.9077] | best 2000 | 495s
+    [RPG_P_s0] step 2500 train 0.8958 | held-out L1 0.9552 per-type [1.0002, 0.9101] | best 2000 | 621s
+    [RPG_P_s0] step 3000 train 0.8988 | held-out L1 0.9541 per-type [0.9991, 0.909] | best 3000 | 751s
+    [RPG_P_s0] step 3500 train 0.8824 | held-out L1 0.9552 per-type [1.0017, 0.9087] | best 3000 | 874s
+    [RPG_P_s0] step 4000 train 0.8795 | held-out L1 0.9573 per-type [1.0033, 0.9113] | best 3000 | 996s
+  [roll] RPG_P s0 on ETTh1: 12s
+  [roll] RPG_P s0 on ETTh2: 12s
+  [roll] RPG_P s0 on ETTm1: 12s
+  [roll] RPG_P s0 on ETTm2: 12s
+  [roll] RPG_P s0 on weather: 36s
+
+=== RO_S_E_s1: params 248176 types ['E'] ===
+    [RO_S_E_s1] step 500 train 0.8757 | held-out chained L1 0.9493 | best 500 | 381s
+    [RO_S_E_s1] step 1000 train 0.8449 | held-out chained L1 0.9506 | best 500 | 759s
+    [RO_S_E_s1] step 1500 train 0.8414 | held-out chained L1 0.9635 | best 500 | 1134s
+  [roll] RO_S_E s1 on ETTh1: 0s
+  [roll] RO_S_E s1 on ETTh2: 0s
+  [roll] RO_S_E s1 on ETTm1: 0s
+  [roll] RO_S_E s1 on ETTm2: 0s
+  [roll] RO_S_E s1 on weather: 1s
+
+=== RO_S_W_s1: params 248176 types ['W'] ===
+    [RO_S_W_s1] step 500 train 0.8875 | held-out chained L1 0.8355 | best 500 | 371s
+    [RO_S_W_s1] step 1000 train 0.8694 | held-out chained L1 0.8290 | best 1000 | 748s
+    [RO_S_W_s1] step 1500 train 0.8679 | held-out chained L1 0.8256 | best 1500 | 1129s
+    [RO_S_W_s1] step 2000 train 0.8552 | held-out chained L1 0.8252 | best 2000 | 1507s
+    [RO_S_W_s1] step 2500 train 0.8543 | held-out chained L1 0.8258 | best 2000 | 1882s
+    [RO_S_W_s1] step 3000 train 0.8472 | held-out chained L1 0.8299 | best 2000 | 2267s
+  [roll] RO_S_W s1 on ETTh1: 0s
+  [roll] RO_S_W s1 on ETTh2: 0s
+  [roll] RO_S_W s1 on ETTm1: 0s
+  [roll] RO_S_W s1 on ETTm2: 0s
+  [roll] RO_S_W s1 on weather: 1s
+
+=== RO_P_s1: params 248176 types ['E', 'W'] ===
+    [RO_P_s1] step 500 train 0.9135 | held-out chained L1 0.9088 | best 500 | 385s
+    [RO_P_s1] step 1000 train 0.8939 | held-out chained L1 0.9068 | best 1000 | 850s
+[25-11-2026 18:40:10.54] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+
+=== RO_P_s1: params 248176 types ['E', 'W'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\lane.py:184: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = ro_forward(arm, g, xb, yb, tb, arm.net); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [RO_P_s1] step 500 train 0.9135 | held-out chained L1 0.9088 | best 500 | 477s
+    [RO_P_s1] step 1000 train 0.8939 | held-out chained L1 0.9068 | best 1000 | 873s
+    [RO_P_s1] step 1500 train 0.9086 | held-out chained L1 0.9047 | best 1500 | 1268s
+    [RO_P_s1] step 2000 train 0.8857 | held-out chained L1 0.9032 | best 2000 | 1675s
+    [RO_P_s1] step 2500 train 0.8792 | held-out chained L1 0.9026 | best 2500 | 2080s
+    [RO_P_s1] step 3000 train 0.8687 | held-out chained L1 0.9042 | best 2500 | 2476s
+    [RO_P_s1] step 3500 train 0.8694 | held-out chained L1 0.9051 | best 2500 | 2889s
+  [roll] RO_P s1 on ETTh1: 0s
+  [roll] RO_P s1 on ETTh2: 0s
+  [roll] RO_P s1 on ETTm1: 0s
+  [roll] RO_P s1 on ETTm2: 0s
+  [roll] RO_P s1 on weather: 1s
+
+=== RO_S_E_s2: params 248176 types ['E'] ===
+    [RO_S_E_s2] step 500 train 0.8709 | held-out chained L1 0.9480 | best 500 | 430s
+    [RO_S_E_s2] step 1000 train 0.8580 | held-out chained L1 0.9501 | best 500 | 823s
+    [RO_S_E_s2] step 1500 train 0.8414 | held-out chained L1 0.9586 | best 500 | 1219s
+  [roll] RO_S_E s2 on ETTh1: 0s
+  [roll] RO_S_E s2 on ETTh2: 0s
+  [roll] RO_S_E s2 on ETTm1: 0s
+  [roll] RO_S_E s2 on ETTm2: 0s
+  [roll] RO_S_E s2 on weather: 1s
+
+=== RO_S_W_s2: params 248176 types ['W'] ===
+    [RO_S_W_s2] step 500 train 0.8654 | held-out chained L1 0.8284 | best 500 | 385s
+    [RO_S_W_s2] step 1000 train 0.8654 | held-out chained L1 0.8212 | best 1000 | 769s
+    [RO_S_W_s2] step 1500 train 0.8594 | held-out chained L1 0.8223 | best 1000 | 1144s
+    [RO_S_W_s2] step 2000 train 0.8391 | held-out chained L1 0.8292 | best 1000 | 1517s
+  [roll] RO_S_W s2 on ETTh1: 0s
+  [roll] RO_S_W s2 on ETTh2: 0s
+  [roll] RO_S_W s2 on ETTm1: 0s
+  [roll] RO_S_W s2 on ETTm2: 0s
+  [roll] RO_S_W s2 on weather: 1s
+
+=== RO_P_s2: params 248176 types ['E', 'W'] ===
+    [RO_P_s2] step 500 train 0.9043 | held-out chained L1 0.9084 | best 500 | 382s
+    [RO_P_s2] step 1000 train 0.9002 | held-out chained L1 0.9050 | best 1000 | 760s
+    [RO_P_s2] step 1500 train 0.8886 | held-out chained L1 0.9025 | best 1500 | 1149s
+    [RO_P_s2] step 2000 train 0.8839 | held-out chained L1 0.9009 | best 2000 | 1628s
+    [RO_P_s2] step 2500 train 0.8793 | held-out chained L1 0.9009 | best 2500 | 2128s
+    [RO_P_s2] step 3000 train 0.8725 | held-out chained L1 0.9048 | best 2500 | 2514s
+    [RO_P_s2] step 3500 train 0.8573 | held-out chained L1 0.9096 | best 2500 | 2893s
+  [roll] RO_P s2 on ETTh1: 0s
+  [roll] RO_P s2 on ETTh2: 0s
+  [roll] RO_P s2 on ETTm1: 0s
+  [roll] RO_P s2 on ETTm2: 0s
+  [roll] RO_P s2 on weather: 1s
+
+=== RP_S_E_s1: params 248176 types ['E'] ===
+    [RP_S_E_s1] step 500 train 0.9562 | held-out L1 1.0654 per-type [1.0654] | best 500 | 154s
+    [RP_S_E_s1] step 1000 train 0.9152 | held-out L1 1.0582 per-type [1.0582] | best 1000 | 304s
+    [RP_S_E_s1] step 1500 train 0.8776 | held-out L1 1.0620 per-type [1.062] | best 1000 | 494s
+    [RP_S_E_s1] step 2000 train 0.8138 | held-out L1 1.0575 per-type [1.0575] | best 2000 | 629s
+    [RP_S_E_s1] step 2500 train 0.7453 | held-out L1 1.0615 per-type [1.0615] | best 2000 | 766s
+    [RP_S_E_s1] step 3000 train 0.6852 | held-out L1 1.0655 per-type [1.0655] | best 2000 | 902s
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0158   |first step - last context| 0.0636
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0150   |first step - last context| 0.0717
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0150; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.08 s per call (D=3)
+  [roll] RP_S_E s1 on ETTh1: 21s
+  [roll] RP_S_E s1 on ETTh2: 15s
+  [roll] RP_S_E s1 on ETTm1: 15s
+  [roll] RP_S_E s1 on ETTm2: 15s
+  [roll] RP_S_E s1 on weather: 43s
+
+=== RP_S_W_s1: params 248176 types ['W'] ===
+    [RP_S_W_s1] step 500 train 1.0019 | held-out L1 0.9774 per-type [0.9774] | best 500 | 134s
+    [RP_S_W_s1] step 1000 train 0.9355 | held-out L1 0.9391 per-type [0.9391] | best 1000 | 257s
+    [RP_S_W_s1] step 1500 train 0.9218 | held-out L1 0.9206 per-type [0.9206] | best 1500 | 395s
+    [RP_S_W_s1] step 2000 train 0.8866 | held-out L1 0.9175 per-type [0.9175] | best 2000 | 541s
+    [RP_S_W_s1] step 2500 train 0.8707 | held-out L1 0.9219 per-type [0.9219] | best 2000 | 693s
+    [RP_S_W_s1] step 3000 train 0.8201 | held-out L1 0.9334 per-type [0.9334] | best 2000 | 849s
+  [roll] RP_S_W s1 on ETTh1: 310s
+  [roll] RP_S_W s1 on ETTh2: 15s
+  [roll] RP_S_W s1 on ETTm1: 14s
+  [roll] RP_S_W s1 on ETTm2: 13s
+  [roll] RP_S_W s1 on weather: 50s
+
+=== RP_P_s1: params 248176 types ['E', 'W'] ===
+    [RP_P_s1] step 500 train 0.9876 | held-out L1 1.0239 per-type [1.0724, 0.9754] | best 500 | 143s
+    [RP_P_s1] step 1000 train 0.9482 | held-out L1 1.0004 per-type [1.0562, 0.9447] | best 1000 | 281s
+    [RP_P_s1] step 1500 train 0.9445 | held-out L1 0.9824 per-type [1.0436, 0.9213] | best 1500 | 412s
+    [RP_P_s1] step 2000 train 0.9166 | held-out L1 0.9780 per-type [1.0383, 0.9176] | best 2000 | 543s
+    [RP_P_s1] step 2500 train 0.9072 | held-out L1 0.9750 per-type [1.0344, 0.9155] | best 2500 | 671s
+    [RP_P_s1] step 3000 train 0.8925 | held-out L1 0.9740 per-type [1.0308, 0.9172] | best 3000 | 794s
+    [RP_P_s1] step 3500 train 0.8506 | held-out L1 0.9773 per-type [1.0345, 0.9202] | best 3000 | 938s
+    [RP_P_s1] step 4000 train 0.8299 | held-out L1 0.9843 per-type [1.0411, 0.9276] | best 3000 | 1092s
+  [roll] RP_P s1 on ETTh1: 16s
+  [roll] RP_P s1 on ETTh2: 15s
+  [roll] RP_P s1 on ETTm1: 15s
+  [roll] RP_P s1 on ETTm2: 15s
+  [roll] RP_P s1 on weather: 44s
+
+=== RPG_S_E_s1: params 248176 types ['E'] ===
+    [RPG_S_E_s1] step 500 train 0.8830 | held-out L1 0.9971 per-type [0.9971] | best 500 | 240s
+    [RPG_S_E_s1] step 1000 train 0.8628 | held-out L1 0.9950 per-type [0.995] | best 1000 | 369s
+    [RPG_S_E_s1] step 1500 train 0.8578 | held-out L1 0.9980 per-type [0.998] | best 1000 | 500s
+    [RPG_S_E_s1] step 2000 train 0.8358 | held-out L1 1.0003 per-type [1.0003] | best 1000 | 635s
+  [roll] RPG_S_E s1 on ETTh1: 15s
+  [roll] RPG_S_E s1 on ETTh2: 15s
+  [roll] RPG_S_E s1 on ETTm1: 15s
+  [roll] RPG_S_E s1 on ETTm2: 15s
+  [roll] RPG_S_E s1 on weather: 42s
+
+=== RPG_S_W_s1: params 248176 types ['W'] ===
+    [RPG_S_W_s1] step 500 train 0.9230 | held-out L1 0.8987 per-type [0.8987] | best 500 | 564s
+    [RPG_S_W_s1] step 1000 train 0.9057 | held-out L1 0.9023 per-type [0.9023] | best 500 | 712s
+    [RPG_S_W_s1] step 1500 train 0.9119 | held-out L1 0.9051 per-type [0.9051] | best 500 | 846s
+  [roll] RPG_S_W s1 on ETTh1: 14s
+  [roll] RPG_S_W s1 on ETTh2: 14s
+  [roll] RPG_S_W s1 on ETTm1: 14s
+  [roll] RPG_S_W s1 on ETTm2: 14s
+  [roll] RPG_S_W s1 on weather: 42s
+
+=== RPG_P_s1: params 248176 types ['E', 'W'] ===
+    [RPG_P_s1] step 500 train 0.9251 | held-out L1 0.9610 per-type [1.0109, 0.9111] | best 500 | 160s
+    [RPG_P_s1] step 1000 train 0.9098 | held-out L1 0.9621 per-type [1.011, 0.9132] | best 500 | 319s
+    [RPG_P_s1] step 1500 train 0.9231 | held-out L1 0.9618 per-type [1.0106, 0.913] | best 500 | 479s
+  [roll] RPG_P s1 on ETTh1: 14s
+  [roll] RPG_P s1 on ETTh2: 14s
+  [roll] RPG_P s1 on ETTm1: 14s
+  [roll] RPG_P s1 on ETTm2: 14s
+  [roll] RPG_P s1 on weather: 45s
+
+=== RP_S_E_s2: params 248176 types ['E'] ===
+    [RP_S_E_s2] step 500 train 0.9420 | held-out L1 1.0645 per-type [1.0645] | best 500 | 157s
+    [RP_S_E_s2] step 1000 train 0.9248 | held-out L1 1.0541 per-type [1.0541] | best 1000 | 310s
+    [RP_S_E_s2] step 1500 train 0.8960 | held-out L1 1.0607 per-type [1.0607] | best 1000 | 457s
+    [RP_S_E_s2] step 2000 train 0.8404 | held-out L1 1.0780 per-type [1.078] | best 1000 | 604s
+  [roll] RP_S_E s2 on ETTh1: 14s
+  [roll] RP_S_E s2 on ETTh2: 15s
+  [roll] RP_S_E s2 on ETTm1: 14s
+  [roll] RP_S_E s2 on ETTm2: 15s
+  [roll] RP_S_E s2 on weather: 41s
+
+=== RP_S_W_s2: params 248176 types ['W'] ===
+    [RP_S_W_s2] step 500 train 0.9892 | held-out L1 0.9663 per-type [0.9663] | best 500 | 156s
+    [RP_S_W_s2] step 1000 train 0.9362 | held-out L1 0.9206 per-type [0.9206] | best 1000 | 307s
+    [RP_S_W_s2] step 1500 train 0.8906 | held-out L1 0.9079 per-type [0.9079] | best 1500 | 453s
+    [RP_S_W_s2] step 2000 train 0.8639 | held-out L1 0.9081 per-type [0.9081] | best 1500 | 587s
+    [RP_S_W_s2] step 2500 train 0.8505 | held-out L1 0.9122 per-type [0.9122] | best 1500 | 722s
+  [roll] RP_S_W s2 on ETTh1: 15s
+  [roll] RP_S_W s2 on ETTh2: 14s
+  [roll] RP_S_W s2 on ETTm1: 20s
+  [roll] RP_S_W s2 on ETTm2: 15s
+  [roll] RP_S_W s2 on weather: 41s
+
+=== RP_P_s2: params 248176 types ['E', 'W'] ===
+    [RP_P_s2] step 500 train 0.9750 | held-out L1 1.0224 per-type [1.0701, 0.9746] | best 500 | 145s
+    [RP_P_s2] step 1000 train 0.9545 | held-out L1 0.9929 per-type [1.0506, 0.9352] | best 1000 | 1154s
+    [RP_P_s2] step 1500 train 0.9293 | held-out L1 0.9792 per-type [1.042, 0.9164] | best 1500 | 1283s
+    [RP_P_s2] step 2000 train 0.9183 | held-out L1 0.9751 per-type [1.0382, 0.912] | best 2000 | 1410s
+    [RP_P_s2] step 2500 train 0.9216 | held-out L1 0.9739 per-type [1.0383, 0.9094] | best 2500 | 1543s
+    [RP_P_s2] step 3000 train 0.8826 | held-out L1 0.9780 per-type [1.0436, 0.9124] | best 2500 | 1670s
+    [RP_P_s2] step 3500 train 0.8676 | held-out L1 0.9859 per-type [1.0546, 0.9172] | best 2500 | 1797s
+  [roll] RP_P s2 on ETTh1: 13s
+  [roll] RP_P s2 on ETTh2: 12s
+  [roll] RP_P s2 on ETTm1: 13s
+  [roll] RP_P s2 on ETTm2: 12s
+  [roll] RP_P s2 on weather: 38s
+
+=== RPG_S_E_s2: params 248176 types ['E'] ===
+    [RPG_S_E_s2] step 500 train 0.8668 | held-out L1 0.9978 per-type [0.9978] | best 500 | 145s
+    [RPG_S_E_s2] step 1000 train 0.8638 | held-out L1 1.0030 per-type [1.003] | best 500 | 279s
+    [RPG_S_E_s2] step 1500 train 0.8597 | held-out L1 1.0060 per-type [1.006] | best 500 | 416s
+  [roll] RPG_S_E s2 on ETTh1: 12s
+  [roll] RPG_S_E s2 on ETTh2: 12s
+  [roll] RPG_S_E s2 on ETTm1: 12s
+  [roll] RPG_S_E s2 on ETTm2: 13s
+  [roll] RPG_S_E s2 on weather: 35s
+
+=== RPG_S_W_s2: params 248176 types ['W'] ===
+    [RPG_S_W_s2] step 500 train 0.9101 | held-out L1 0.8984 per-type [0.8984] | best 500 | 138s
+    [RPG_S_W_s2] step 1000 train 0.9154 | held-out L1 0.8990 per-type [0.899] | best 500 | 273s
+    [RPG_S_W_s2] step 1500 train 0.8929 | held-out L1 0.9021 per-type [0.9021] | best 500 | 410s
+  [roll] RPG_S_W s2 on ETTh1: 14s
+  [roll] RPG_S_W s2 on ETTh2: 14s
+  [roll] RPG_S_W s2 on ETTm1: 13s
+  [roll] RPG_S_W s2 on ETTm2: 14s
+  [roll] RPG_S_W s2 on weather: 36s
+
+=== RPG_P_s2: params 248176 types ['E', 'W'] ===
+    [RPG_P_s2] step 500 train 0.9123 | held-out L1 0.9609 per-type [1.0104, 0.9113] | best 500 | 142s
+    [RPG_P_s2] step 1000 train 0.9174 | held-out L1 0.9599 per-type [1.0103, 0.9095] | best 1000 | 275s
+    [RPG_P_s2] step 1500 train 0.9048 | held-out L1 0.9559 per-type [1.0038, 0.908] | best 1500 | 409s
+    [RPG_P_s2] step 2000 train 0.9072 | held-out L1 0.9528 per-type [0.999, 0.9067] | best 2000 | 549s
+    [RPG_P_s2] step 2500 train 0.9181 | held-out L1 0.9532 per-type [0.9983, 0.908] | best 2000 | 704s
+    [RPG_P_s2] step 3000 train 0.8919 | held-out L1 0.9550 per-type [0.9994, 0.9106] | best 2000 | 866s
+  [roll] RPG_P s2 on ETTh1: 14s
+  [roll] RPG_P s2 on ETTh2: 14s
+  [roll] RPG_P s2 on ETTm1: 14s
+  [roll] RPG_P s2 on ETTm2: 14s
+  [roll] RPG_P s2 on weather: 42s
+
+=== NP_S_E_s0: params 248176 types ['E'] ===
+[26-11-2026  0:39:05.37] lane start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data] E: train 12000 (sha b1105357ea) stop 2000 (sha d57944f8bf)
+[data] W: train 12000 (sha ea1c21f29b) stop 2000 (sha b70200828f)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+
+=== NP_S_E_s0: params 248176 types ['E'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\suite.py:142: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = (arm.run(arm.net, ctx, fc, has, tid) - yt.to(DEV)).abs().mean(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [NP_S_E_s0] step 500 train 0.7302 | held-out L1 0.7192 per-type [0.7192] | best 500 | 132s
+    [NP_S_E_s0] step 1000 train 0.7239 | held-out L1 0.7216 per-type [0.7216] | best 500 | 261s
+    [NP_S_E_s0] step 1500 train 0.7159 | held-out L1 0.7256 per-type [0.7256] | best 500 | 387s
+  [roll] NP_S_E s0 on ETTh1: 0s
+  [roll] NP_S_E s0 on ETTh2: 0s
+  [roll] NP_S_E s0 on ETTm1: 0s
+  [roll] NP_S_E s0 on ETTm2: 0s
+  [roll] NP_S_E s0 on weather: 1s
+
+=== NP_S_W_s0: params 248176 types ['W'] ===
+    [NP_S_W_s0] step 500 train 0.6561 | held-out L1 0.6410 per-type [0.641] | best 500 | 122s
+    [NP_S_W_s0] step 1000 train 0.6320 | held-out L1 0.6386 per-type [0.6386] | best 1000 | 246s
+    [NP_S_W_s0] step 1500 train 0.6308 | held-out L1 0.6351 per-type [0.6351] | best 1500 | 372s
+    [NP_S_W_s0] step 2000 train 0.6104 | held-out L1 0.6362 per-type [0.6362] | best 1500 | 498s
+    [NP_S_W_s0] step 2500 train 0.5981 | held-out L1 0.6390 per-type [0.639] | best 1500 | 620s
+  [roll] NP_S_W s0 on ETTh1: 0s
+  [roll] NP_S_W s0 on ETTh2: 0s
+  [roll] NP_S_W s0 on ETTm1: 0s
+  [roll] NP_S_W s0 on ETTm2: 0s
+  [roll] NP_S_W s0 on weather: 1s
+
+=== type E: mean over series of series-mean metrics (seed-mean) ===
+                 mae96  mae192  mae336  mae720  spread     psd    marg      vpt  r336_panda  r720_panda  r336_seas  r720_seas
+arm                                                                                                                          
+NP_S_E          0.6497  0.7004  0.7595  0.8852  0.4234  2.1122  0.8948  29.3839      0.8928      0.9014     0.9504     0.9713
+NP_S_W          0.9078  0.9170  0.9355  1.0304  0.2500  2.7993  1.0110  11.5402      1.0999      1.0492     1.1708     1.1306
+RO_P            0.6850  0.7257  0.7741  0.8956  0.3811  2.2214  0.9072  23.7946      0.9101      0.9120     0.9688     0.9827
+RO_S_E          0.6484  0.6976  0.7541  0.8738  0.4086  2.1431  0.8782  28.2961      0.8865      0.8898     0.9437     0.9588
+RO_S_W          0.9083  0.9246  0.9407  1.0291  0.2509  2.6686  1.0051  15.3661      1.1059      1.0479     1.1773     1.1291
+RPG_P           0.6928  0.7348  0.7856  0.8963  0.4131  2.3060  0.8819  18.5938      0.9235      0.9126     0.9831     0.9834
+RPG_S_E         0.6828  0.7177  0.7673  0.8821  0.4872  2.0199  0.8540  18.8884      0.9021      0.8982     0.9602     0.9679
+RPG_S_W         0.8656  0.8974  0.9346  1.0270  0.2485  2.6442  1.0037  11.3988      1.0988      1.0457     1.1696     1.1268
+RP_P            0.7171  0.7635  0.8175  0.9357  0.4970  1.7296  0.8893  21.9211      0.9611      0.9528     1.0231     1.0267
+RP_S_E          0.7464  0.7947  0.8546  0.9803  0.4851  1.7616  0.9439  20.7009      1.0047      0.9982     1.0695     1.0756
+RP_S_W          0.8239  0.8912  0.9578  1.0852  0.3507  2.0352  1.0616  17.7232      1.1260      1.1050     1.1986     1.1907
+ar16            0.8082  0.8422  0.8818  0.9951  0.0010  3.9272  1.1131  14.8170      1.0367      1.0133     1.1035     1.0919
+hold            1.0191  1.0861  1.1448  1.2308  0.0000  3.9274  1.3313  21.4911      1.3458      1.2532     1.4326     1.3504
+panda           0.7404  0.7894  0.8506  0.9821  0.1845  3.2076  1.0249  21.2277      1.0000      1.0000     1.0645     1.0776
+seasonal_mean   0.6957  0.7366  0.7991  0.9114  0.7505  1.1025  0.8224  24.5536      0.9394      0.9280     1.0000     1.0000
+seasonal_naive  0.7605  0.8206  0.8940  0.9945  0.9004  1.0546  0.8264  22.8080      1.0511      1.0126     1.1188     1.0912
+zero            0.8952  0.8878  0.9072  1.0070  0.0000  3.9274  1.1134   8.4330      1.0666      1.0254     1.1353     1.1049
+  NP_S_E         h336: vs panda ratio 0.883 CI[0.848,0.919] better 93% | vs seasonal ratio 0.958 CI[0.933,0.985] better 71% | spread 2.30x panda
+  NP_S_E         h720: vs panda ratio 0.886 CI[0.841,0.931] better 82% | vs seasonal ratio 0.972 CI[0.953,0.992] better 75% | spread 2.30x panda
+  NP_S_W         h336: vs panda ratio 1.113 CI[1.061,1.174] better 25% | vs seasonal ratio 1.208 CI[1.119,1.318] better 14% | spread 1.35x panda
+  NP_S_W         h720: vs panda ratio 1.056 CI[1.034,1.081] better 21% | vs seasonal ratio 1.159 CI[1.105,1.221] better 14% | spread 1.35x panda
+  RO_P           h336: vs panda ratio 0.903 CI[0.871,0.935] better 89% | vs seasonal ratio 0.979 CI[0.953,1.007] better 64% | spread 2.07x panda
+  RO_P           h720: vs panda ratio 0.899 CI[0.856,0.939] better 82% | vs seasonal ratio 0.986 CI[0.967,1.005] better 61% | spread 2.07x panda
+  RO_S_E         h336: vs panda ratio 0.877 CI[0.842,0.913] better 93% | vs seasonal ratio 0.951 CI[0.926,0.979] better 71% | spread 2.22x panda
+  RO_S_E         h720: vs panda ratio 0.875 CI[0.832,0.918] better 93% | vs seasonal ratio 0.959 CI[0.939,0.979] better 82% | spread 2.22x panda
+  RO_S_W         h336: vs panda ratio 1.116 CI[1.062,1.181] better 18% | vs seasonal ratio 1.210 CI[1.120,1.327] better 14% | spread 1.36x panda
+  RO_S_W         h720: vs panda ratio 1.051 CI[1.027,1.077] better 18% | vs seasonal ratio 1.153 CI[1.097,1.218] better 18% | spread 1.36x panda
+  RPG_P          h336: vs panda ratio 0.917 CI[0.884,0.950] better 86% | vs seasonal ratio 0.994 CI[0.961,1.030] better 54% | spread 2.24x panda
+  RPG_P          h720: vs panda ratio 0.900 CI[0.862,0.937] better 89% | vs seasonal ratio 0.987 CI[0.962,1.013] better 61% | spread 2.24x panda
+  RPG_S_E        h336: vs panda ratio 0.893 CI[0.858,0.932] better 89% | vs seasonal ratio 0.969 CI[0.937,1.002] better 68% | spread 2.64x panda
+  RPG_S_E        h720: vs panda ratio 0.884 CI[0.841,0.928] better 86% | vs seasonal ratio 0.969 CI[0.945,0.994] better 71% | spread 2.64x panda
+  RPG_S_W        h336: vs panda ratio 1.108 CI[1.052,1.171] better 29% | vs seasonal ratio 1.202 CI[1.110,1.310] better 21% | spread 1.35x panda
+  RPG_S_W        h720: vs panda ratio 1.048 CI[1.009,1.091] better 36% | vs seasonal ratio 1.150 CI[1.080,1.229] better 18% | spread 1.35x panda
+  RP_P           h336: vs panda ratio 0.955 CI[0.924,0.987] better 71% | vs seasonal ratio 1.036 CI[1.005,1.069] better 32% | spread 2.69x panda
+  RP_P           h720: vs panda ratio 0.944 CI[0.908,0.978] better 68% | vs seasonal ratio 1.035 CI[1.012,1.058] better 21% | spread 2.69x panda
+  RP_S_E         h336: vs panda ratio 1.001 CI[0.966,1.040] better 57% | vs seasonal ratio 1.086 CI[1.050,1.124] better 21% | spread 2.63x panda
+  RP_S_E         h720: vs panda ratio 0.992 CI[0.949,1.037] better 46% | vs seasonal ratio 1.088 CI[1.056,1.121] better 18% | spread 2.63x panda
+  RP_S_W         h336: vs panda ratio 1.132 CI[1.080,1.193] better 21% | vs seasonal ratio 1.228 CI[1.144,1.334] better 14% | spread 1.90x panda
+  RP_S_W         h720: vs panda ratio 1.106 CI[1.060,1.160] better 18% | vs seasonal ratio 1.213 CI[1.134,1.311] better 11% | spread 1.90x panda
+
+=== type W: mean over series of series-mean metrics (seed-mean) ===
+                 mae96  mae192  mae336  mae720  spread     psd    marg      vpt  r336_panda  r720_panda  r336_seas  r720_seas
+arm                                                                                                                          
+NP_S_E          0.8471  1.0609  1.1180  1.2371  0.3268  1.6299  1.3057  49.5417      0.9756      0.9894     0.9989     1.0473
+NP_S_W          0.7522  0.9348  0.9796  1.0983  0.6137  1.9568  1.1314  58.4702      0.8548      0.8785     0.8752     0.9299
+RO_P            0.7560  0.9518  1.0155  1.1444  0.5905  1.4644  1.1989  48.7321      0.8861      0.9153     0.9073     0.9689
+RO_S_E          0.8666  1.0638  1.1087  1.2051  0.3224  1.6695  1.2611  45.4484      0.9674      0.9639     0.9906     1.0203
+RO_S_W          0.7635  0.9482  1.0024  1.1259  0.6281  1.7244  1.1710  56.3075      0.8747      0.9005     0.8956     0.9532
+RPG_P           0.7880  0.9605  1.0311  1.1603  0.5662  1.6702  1.2130  48.4563      0.8997      0.9280     0.9213     0.9823
+RPG_S_E         0.8857  1.0525  1.1024  1.2026  0.3487  1.4938  1.2490  36.9821      0.9620      0.9618     0.9850     1.0181
+RPG_S_W         0.8064  0.9606  1.0155  1.1353  0.6730  1.7198  1.1535  40.4246      0.8861      0.9081     0.9073     0.9612
+RP_P            0.8152  0.9911  1.0562  1.1824  0.7307  1.0777  1.1841  51.2480      0.9217      0.9457     0.9437     1.0010
+RP_S_E          0.8424  1.0607  1.1282  1.2465  0.4149  1.1915  1.2708  52.0556      0.9844      0.9969     1.0079     1.0553
+RP_S_W          0.8058  0.9782  1.0446  1.1845  0.7756  1.1074  1.1875  48.1925      0.9115      0.9473     0.9333     1.0028
+ar16            0.8888  1.1559  1.2001  1.2852  0.0837  3.3983  1.3981  54.4107      1.0472      1.0279     1.0723     1.0881
+hold            0.7508  0.9508  1.0715  1.2592  0.0003  3.4123  1.4465  70.6250      0.9349      1.0071     0.9573     1.0660
+panda           0.8160  1.1092  1.1460  1.2503  0.4749  2.2451  1.2777  53.5060      1.0000      1.0000     1.0239     1.0585
+seasonal_mean   1.0386  1.1254  1.1193  1.1812  0.8206  0.7376  1.1100  27.1429      0.9766      0.9447     1.0000     1.0000
+seasonal_naive  1.0365  1.1395  1.1696  1.2494  0.8266  0.8213  1.1325  45.4226      1.0206      0.9993     1.0450     1.0577
+zero            1.0724  1.2444  1.2260  1.2583  0.0000  3.4123  1.3237  37.2202      1.0698      1.0064     1.0954     1.0653
+  NP_S_E         h336: vs panda ratio 1.008 CI[0.927,1.119] better 71% | vs seasonal ratio 1.115 CI[0.954,1.342] better 57% | spread 0.69x panda
+  NP_S_E         h720: vs panda ratio 1.007 CI[0.951,1.079] better 76% | vs seasonal ratio 1.165 CI[0.999,1.393] better 57% | spread 0.69x panda
+  NP_S_W         h336: vs panda ratio 0.850 CI[0.805,0.896] better 90% | vs seasonal ratio 0.941 CI[0.867,1.031] better 76% | spread 1.29x panda
+  NP_S_W         h720: vs panda ratio 0.860 CI[0.814,0.908] better 86% | vs seasonal ratio 0.996 CI[0.922,1.088] better 71% | spread 1.29x panda
+  RO_P           h336: vs panda ratio 0.880 CI[0.841,0.921] better 86% | vs seasonal ratio 0.974 CI[0.903,1.065] better 71% | spread 1.24x panda
+  RO_P           h720: vs panda ratio 0.888 CI[0.846,0.932] better 81% | vs seasonal ratio 1.028 CI[0.957,1.122] better 76% | spread 1.24x panda
+  RO_S_E         h336: vs panda ratio 0.997 CI[0.913,1.111] better 71% | vs seasonal ratio 1.103 CI[0.939,1.338] better 67% | spread 0.68x panda
+  RO_S_E         h720: vs panda ratio 0.975 CI[0.922,1.046] better 76% | vs seasonal ratio 1.129 CI[0.968,1.348] better 62% | spread 0.68x panda
+  RO_S_W         h336: vs panda ratio 0.861 CI[0.818,0.907] better 95% | vs seasonal ratio 0.953 CI[0.892,1.025] better 76% | spread 1.32x panda
+  RO_S_W         h720: vs panda ratio 0.868 CI[0.815,0.920] better 90% | vs seasonal ratio 1.004 CI[0.945,1.081] better 81% | spread 1.32x panda
+  RPG_P          h336: vs panda ratio 0.901 CI[0.861,0.940] better 90% | vs seasonal ratio 0.997 CI[0.912,1.107] better 76% | spread 1.19x panda
+  RPG_P          h720: vs panda ratio 0.913 CI[0.876,0.949] better 90% | vs seasonal ratio 1.057 CI[0.968,1.177] better 71% | spread 1.19x panda
+  RPG_S_E        h336: vs panda ratio 0.996 CI[0.910,1.114] better 71% | vs seasonal ratio 1.102 CI[0.936,1.335] better 67% | spread 0.73x panda
+  RPG_S_E        h720: vs panda ratio 0.984 CI[0.924,1.063] better 76% | vs seasonal ratio 1.139 CI[0.971,1.375] better 62% | spread 0.73x panda
+  RPG_S_W        h336: vs panda ratio 0.878 CI[0.835,0.923] better 90% | vs seasonal ratio 0.972 CI[0.901,1.065] better 76% | spread 1.42x panda
+  RPG_S_W        h720: vs panda ratio 0.885 CI[0.841,0.929] better 90% | vs seasonal ratio 1.024 CI[0.949,1.127] better 71% | spread 1.42x panda
+  RP_P           h336: vs panda ratio 0.897 CI[0.850,0.945] better 76% | vs seasonal ratio 0.993 CI[0.939,1.061] better 71% | spread 1.54x panda
+  RP_P           h720: vs panda ratio 0.895 CI[0.833,0.957] better 71% | vs seasonal ratio 1.036 CI[0.980,1.109] better 48% | spread 1.54x panda
+  RP_S_E         h336: vs panda ratio 1.006 CI[0.933,1.098] better 67% | vs seasonal ratio 1.113 CI[0.970,1.315] better 57% | spread 0.87x panda
+  RP_S_E         h720: vs panda ratio 1.015 CI[0.952,1.095] better 62% | vs seasonal ratio 1.174 CI[1.007,1.413] better 48% | spread 0.87x panda
+  RP_S_W         h336: vs panda ratio 0.894 CI[0.847,0.945] better 76% | vs seasonal ratio 0.990 CI[0.927,1.070] better 71% | spread 1.63x panda
+  RP_S_W         h720: vs panda ratio 0.907 CI[0.850,0.967] better 67% | vs seasonal ratio 1.051 CI[0.990,1.131] better 33% | spread 1.63x panda
+[26-11-2026  0:57:17.96] lane DONE 

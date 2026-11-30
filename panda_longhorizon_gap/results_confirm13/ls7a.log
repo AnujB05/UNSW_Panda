@@ -1,0 +1,17 @@
+[28-11-2026  7:28:18.14] ls7a start 
+[device] nets on cpu, Panda on cpu
+  [ls7a] 9 entries loaded 3s
+  [check] C: stop windows 1999 unique-context hashes, exact overlap with eval contexts: 0 (series-level disjointness is by construction in the LS2 pool definition, not verified here)
+  [check] E: stop windows 1978 unique-context hashes, exact overlap with eval contexts: 0 (series-level disjointness is by construction in the LS2 pool definition, not verified here)
+  [check] W: stop windows 1894 unique-context hashes, exact overlap with eval contexts: 1 (series-level disjointness is by construction in the LS2 pool definition, not verified here)
+  [ls7a] stop_C done (63 arms) 281s
+  [ls7a] stop_E done (63 arms) 556s
+  [ls7a] stop_W done (63 arms) 848s
+  [ls7a] ETTh1 done (63 arms) 865s
+  [ls7a] ETTh2 done (63 arms) 882s
+  [ls7a] ETTm1 done (63 arms) 899s
+  [ls7a] ETTm2 done (63 arms) 916s
+  [ls7a] T1 done (63 arms) 983s
+  [ls7a] weather done (63 arms) 1013s
+ls7a DONE 1013s
+[28-11-2026  7:46:14.38] ls7a DONE 

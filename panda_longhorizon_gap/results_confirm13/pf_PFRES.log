@@ -1,0 +1,73 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 8s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 20s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+pf PFRES | resume: arms complete: []
+[pfcache Rabinovich] loaded 6000 windows
+[PFRES arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000 | Panda-forecast share 0.5
+    step 1000/4000 loss 0.5300 (4755s)
+[PFRES snapshot A2 s0 step 1000] loss 0.5300 | h32 MAE / Panda MAE: none/mean 7.050 | none/samp 8.232 | ar/mean 6.558 | ar/samp 7.202 | ar_shuf/mean 8.400 | ar_shuf/samp 8.469 | panda/mean 1.786 | panda/samp 3.034 | panda_shuf/mean 10.967 | panda_shuf/samp 10.893  (eval 45s, elapsed 4804s)
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 12s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 21s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+pf PFRES | resume: arms complete: []
+[pfcache Rabinovich] loaded 6000 windows
+[PFRES arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000 | Panda-forecast share 0.5
+    step 1000/4000 loss 0.5300 (596s)
+[PFRES snapshot A2 s0 step 1000] loss 0.5300 | h32 MAE / Panda MAE: none/mean 7.050 | none/samp 8.232 | ar/mean 6.558 | ar/samp 7.202 | ar_shuf/mean 8.400 | ar_shuf/samp 8.469 | panda/mean 1.786 | panda/samp 3.034 | panda_shuf/mean 10.967 | panda_shuf/samp 10.893  (eval 23s, elapsed 622s)
+    step 2000/4000 loss 0.4891 (1203s)
+[PFRES snapshot A2 s0 step 2000] loss 0.4891 | h32 MAE / Panda MAE: none/mean 6.932 | none/samp 7.789 | ar/mean 6.367 | ar/samp 7.040 | ar_shuf/mean 8.192 | ar_shuf/samp 8.358 | panda/mean 1.200 | panda/samp 2.727 | panda_shuf/mean 11.200 | panda_shuf/samp 11.000  (eval 22s, elapsed 1229s)
+    step 3000/4000 loss 0.4705 (1792s)
+    step 4000/4000 loss 0.4598 (2356s)
+[PFRES snapshot A2 s0 step 4000] loss 0.4598 | h32 MAE / Panda MAE: none/mean 6.807 | none/samp 7.223 | ar/mean 6.542 | ar/samp 6.778 | ar_shuf/mean 8.251 | ar_shuf/samp 8.028 | panda/mean 1.174 | panda/samp 2.679 | panda_shuf/mean 10.953 | panda_shuf/samp 11.011  (eval 22s, elapsed 2382s)
+[pfcache SprottH] loaded 6000 windows
+[PFRES arm A3 seed 0] train on ['SprottH'] | params 248176 steps 4000 | Panda-forecast share 0.5
+    step 1000/4000 loss 0.5133 (572s)
+[PFRES snapshot A3 s0 step 1000] loss 0.5133 | h32 MAE / Panda MAE: none/mean 5.179 | none/samp 6.198 | ar/mean 4.878 | ar/samp 5.772 | ar_shuf/mean 5.569 | ar_shuf/samp 6.345 | panda/mean 1.152 | panda/samp 3.354 | panda_shuf/mean 6.584 | panda_shuf/samp 7.843  (eval 22s, elapsed 2977s)
+    step 2000/4000 loss 0.4875 (1156s)
+[PFRES snapshot A3 s0 step 2000] loss 0.4875 | h32 MAE / Panda MAE: none/mean 5.057 | none/samp 6.112 | ar/mean 4.837 | ar/samp 5.662 | ar_shuf/mean 5.549 | ar_shuf/samp 6.420 | panda/mean 1.137 | panda/samp 3.267 | panda_shuf/mean 6.527 | panda_shuf/samp 7.894  (eval 22s, elapsed 3560s)
+    step 3000/4000 loss 0.4781 (1735s)
+    step 4000/4000 loss 0.4678 (2238s)
+[PFRES snapshot A3 s0 step 4000] loss 0.4678 | h32 MAE / Panda MAE: none/mean 4.849 | none/samp 5.620 | ar/mean 4.785 | ar/samp 5.531 | ar_shuf/mean 5.591 | ar_shuf/samp 6.497 | panda/mean 1.145 | panda/samp 3.082 | panda_shuf/mean 6.542 | panda_shuf/samp 7.930  (eval 22s, elapsed 4643s)
+pf done
+-------- cell 4 ok in 4648s
+ALL CELLS OK

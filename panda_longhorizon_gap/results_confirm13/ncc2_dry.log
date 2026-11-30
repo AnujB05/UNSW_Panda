@@ -1,0 +1,143 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 9s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0172   |first step - last context| 0.0607
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0161   |first step - last context| 0.0697
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0161; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+[pcache] 300 Panda forecasts in 28s
+    ridge alpha 10.0 holdout L1 1.0718
+    ridge alpha 10.0 holdout L1 1.0695
+[CP2] windows 300 (train 255); held-out Panda L1 1.0936
+    step 500/500 loss 0.4861 (269s)
+    [CP2 snapshot step 500] train loss 0.4861 | held-out L1 1.2069 (Panda 1.0936; ratio 1.104) | best so far step 500
+  CP2 done in 273s; best held-out L1 1.2069 at step 500
+ncc2 train done
+-------- cell 4 ok in 307s
+ALL CELLS OK
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 6s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+  skip hold on ETTh1: shape mismatch (dry run)
+  skip ar on ETTh1: shape mismatch (dry run)
+  skip snaive on ETTh1: shape mismatch (dry run)
+  skip smean on ETTh1: shape mismatch (dry run)
+  skip panda on ETTh1: shape mismatch (dry run)
+  skip R_E on ETTh1: shape mismatch (dry run)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.13 s per call (D=3)
+  skip CP_old on ETTh1: shape mismatch (dry run)
+ETTh1 scored (16s)
+
+===== ETT MAE (train-standardised), horizon 96 =====
+set    ETTh1
+arm         
+BL30   0.458
+CP2    0.568
+LIN    0.365
+LIN30  0.455
+
+===== ETT MAE (train-standardised), horizon 192 =====
+set    ETTh1
+arm         
+BL30   0.510
+CP2    0.675
+LIN    0.446
+LIN30  0.507
+
+===== ETT MAE (train-standardised), horizon 336 =====
+set    ETTh1
+arm         
+BL30   0.537
+CP2    0.718
+LIN    0.452
+LIN30  0.536
+
+===== ETT MAE (train-standardised), horizon 720 =====
+set    ETTh1
+arm         
+BL30   0.580
+CP2    0.744
+LIN    0.476
+LIN30  0.583
+
+===== K1-K4 read-out =====
+  K1 CP2 <= 1.03x Panda: {96: [], 192: [], 336: [], 720: []}
+  K2 CP2 <= 0.97x BL30: {336: [], 720: []}
+  K3 CP2 <= 0.97x E: {336: [], 720: []}
+  K4 BL30 <= 0.97x LIN30: {336: [], 720: []}
+  ratio to Panda R_E     h96: [nan]
+  ratio to Panda R_E     h336: [nan]
+  ratio to Panda R_E     h720: [nan]
+  ratio to Panda LIN30   h96: [nan]
+  ratio to Panda LIN30   h336: [nan]
+  ratio to Panda LIN30   h720: [nan]
+  ratio to Panda BL30    h96: [nan]
+  ratio to Panda BL30    h336: [nan]
+  ratio to Panda BL30    h720: [nan]
+  ratio to Panda CP2     h96: [nan]
+  ratio to Panda CP2     h336: [nan]
+  ratio to Panda CP2     h720: [nan]
+  ratio to Panda CP_old  h96: [nan]
+  ratio to Panda CP_old  h336: [nan]
+  ratio to Panda CP_old  h720: [nan]
+  ratio to Panda smean   h96: [nan]
+  ratio to Panda smean   h336: [nan]
+  ratio to Panda smean   h720: [nan]
+ncc2 eval done
+-------- cell 4 ok in 20s
+ALL CELLS OK

@@ -1,0 +1,43 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 7s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 17s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+combo F3 | resume: arms complete: []
+[F3 arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000
+    step 1000/4000 loss 0.5746 (527s)
+[F3 snapshot A2 s0 step 1000] loss 0.5746 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 7.576 1.160 | ar 7.611 1.165 | ar_shuf 7.633 1.168 | panda 7.462 1.142 | panda_shuf 7.659 1.172 | (Panda/AR 0.153)  (eval 20s, elapsed 550s)
+    step 2000/4000 loss 0.4987 (1062s)
+[F3 snapshot A2 s0 step 2000] loss 0.4987 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 7.383 1.130 | ar 7.394 1.132 | ar_shuf 7.393 1.132 | panda 7.357 1.126 | panda_shuf 7.340 1.124 | (Panda/AR 0.153)  (eval 19s, elapsed 1084s)
+    step 3000/4000 loss 0.4741 (1591s)
+    step 4000/4000 loss 0.4646 (2112s)
+[F3 snapshot A2 s0 step 4000] loss 0.4646 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 6.389 0.978 | ar 6.287 0.962 | ar_shuf 6.296 0.964 | panda 6.271 0.960 | panda_shuf 6.276 0.961 | (Panda/AR 0.153)  (eval 20s, elapsed 2134s)
+[F3 arm A3 seed 0] train on ['SprottH'] | params 248176 steps 4000
+    step 1000/4000 loss 0.5519 (526s)
+[F3 snapshot A3 s0 step 1000] loss 0.5519 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 5.836 1.189 | ar 5.790 1.180 | ar_shuf 5.797 1.181 | panda 5.790 1.180 | panda_shuf 5.797 1.181 | (Panda/AR 0.204)  (eval 20s, elapsed 2680s)
+    step 2000/4000 loss 0.4967 (1078s)
+[F3 snapshot A3 s0 step 2000] loss 0.4967 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 5.421 1.104 | ar 5.378 1.096 | ar_shuf 5.386 1.097 | panda 5.381 1.096 | panda_shuf 5.406 1.101 | (Panda/AR 0.204)  (eval 20s, elapsed 3232s)
+    step 3000/4000 loss 0.4748 (1623s)
+    step 4000/4000 loss 0.4690 (2227s)
+[F3 snapshot A3 s0 step 4000] loss 0.4690 | h32 MAE-of-mean / Panda MAE, / AR MAE: none 5.173 1.054 | ar 5.031 1.025 | ar_shuf 5.062 1.031 | panda 5.052 1.029 | panda_shuf 5.051 1.029 | (Panda/AR 0.204)  (eval 39s, elapsed 4401s)
+combo done
+-------- cell 4 ok in 4405s
+ALL CELLS OK

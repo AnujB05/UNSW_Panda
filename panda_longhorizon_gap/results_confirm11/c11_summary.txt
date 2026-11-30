@@ -1,0 +1,55 @@
+===== c11 SUMMARY: medians over the dev systems where the arm exists (lower is better except vpt, copy; stdr ~ 1) =====
+                   n  D_stsp    D_H   kl_rg  cd_err  MASE10  nrmse128  nrmse512    vpt   stdr    copy
+arm                                                                                                  
+panda (ref)       12  11.691  0.219  59.650   1.598   0.484     0.514     0.844  28.25  0.072   6.793
+iaaft (ref)       12   7.199  0.067   1.134   0.492   6.070     1.406     1.403   0.00  1.001   6.571
+h4_iaaft (ref)    12   7.132  0.065   1.131   0.487   0.511     0.514     0.844  28.25  1.001   6.588
+acal_ref (ref)    10   8.883  0.492   1.694   0.626   1.362     0.581     1.195  10.75  1.009  12.409
+v2_ref (ref)      10  10.855  0.497   2.634   1.161   5.184     1.431     1.487   1.00  1.101  14.154
+parrot (ref)      12   8.990  0.049   0.345   0.067   0.775     0.813     1.241  18.75  1.001   0.000
+dynamix (ref)     12   9.153  0.256   4.874   0.274   0.762     1.291     1.319   9.75  0.860   3.838
+aug_flat_cal      12   9.064  0.515   1.955   0.650   5.376     1.567     1.518   1.25  0.954  11.977
+aug_flat_v2       12  10.975  0.530   2.798   1.233   5.376     1.567     1.670   1.25  1.266  14.975
+base_flat_cal     12   9.111  0.517   2.096   0.650   5.508     1.569     1.527   1.50  0.961  11.835
+base_flat_v2      12  11.017  0.530   2.965   1.215   5.508     1.569     1.689   1.50  1.271  14.933
+base_h4cor        12  10.059  0.516   2.945   1.226   0.511     0.514     0.844  28.25  1.291  15.052
+base_lvl_k0.5     12  10.418  0.497   2.711   1.214   5.505     1.481     1.498   1.50  1.100  13.216
+base_lvl_k1.0     12  10.403  0.491   2.707   1.213   5.505     1.493     1.499   1.50  1.102  13.231
+base_lvl_k2.0     12  10.371  0.485   2.748   1.213   5.506     1.508     1.508   1.50  1.110  13.216
+bs1_flat_cal      12   9.227  0.521   2.279   0.631   5.693     1.610     1.559   1.50  0.956  11.291
+bs1_flat_v2       12  11.017  0.555   3.371   1.217   5.693     1.610     1.809   1.50  1.371  16.276
+clft0.1_flat_cal  12   9.303  0.492   1.653   0.674   4.861     1.393     1.420   1.50  1.014  12.739
+clft0.1_flat_v2   12  10.962  0.526   2.783   1.248   4.861     1.393     1.453   1.50  1.517  16.552
+clft1.0_flat_cal  12   9.312  0.482   1.702   0.664   5.328     1.398     1.425   2.00  1.020  12.851
+clft1.0_flat_v2   12  11.040  0.502   2.896   1.247   5.328     1.398     1.477   2.00  1.519  16.910
+crop_flat_cal     12   9.104  0.517   2.117   0.640   5.581     1.574     1.527   1.50  0.960  11.781
+crop_flat_v2      12  11.052  0.529   3.013   1.211   5.581     1.574     1.693   1.50  1.278  14.981
+h4_nvar            8   6.856  0.174   1.333   0.509   0.471     0.635     0.935  40.50  1.004   3.420
+nvar              12   9.654  0.259   5.753   0.364   0.919     1.122     1.318   9.00  0.940   4.770
+nvar_noisy        12   8.074  0.216   2.085   0.752   1.484     1.193     1.354   8.25  0.853   5.971
+
+BAR (pre-stated): an arm clears the bar if it is lower than h4_iaaft on D_stsp, D_H, kl_rg AND cd_err on >= 70% of the systems and copy >= 0.5.
+                 wins_D_stsp wins_D_H wins_kl_rg wins_cd_err  clears_bar
+arm                                                                     
+aug_flat_cal            0/12     0/12       0/12        2/12       False
+aug_flat_v2             0/12     0/12       0/12        0/12       False
+base_flat_cal           0/12     0/12       0/12        2/12       False
+base_flat_v2            0/12     0/12       0/12        0/12       False
+base_h4cor              0/12     0/12       0/12        0/12       False
+base_lvl_k0.5           0/12     0/12       0/12        0/12       False
+base_lvl_k1.0           0/12     0/12       0/12        0/12       False
+base_lvl_k2.0           0/12     0/12       0/12        0/12       False
+bs1_flat_cal            1/12     0/12       0/12        2/12       False
+bs1_flat_v2             0/12     0/12       0/12        0/12       False
+clft0.1_flat_cal        0/12     0/12       1/12        1/12       False
+clft0.1_flat_v2         0/12     0/12       0/12        0/12       False
+clft1.0_flat_cal        0/12     0/12       2/12        2/12       False
+clft1.0_flat_v2         0/12     0/12       1/12        0/12       False
+crop_flat_cal           0/12     0/12       0/12        2/12       False
+crop_flat_v2            0/12     0/12       0/12        0/12       False
+h4_nvar                  5/8      0/8        3/8         3/8       False
+nvar                    3/12     1/12       3/12        6/12       False
+nvar_noisy              4/12     0/12       4/12        3/12       False
+
+ARMS THAT CLEAR THE BAR: none
+Reminder: n = 12 dev systems, one run per deterministic arm, test split untouched; the bar is a free hybrid (Panda prefix + IAAFT tail), so clearing it is the minimum for a method claim, not a result.  Any positive arm must still be repeated with a second training seed and then run once on the test split.

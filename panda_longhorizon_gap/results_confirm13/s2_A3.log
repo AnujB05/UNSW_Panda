@@ -1,0 +1,98 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 26s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 8s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 23s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+  [A3 SprottH] iaaft_ctx  D_stsp   0.06 D_H 0.068 kl_rg   0.81 cd_err 0.51 vpt     0 nrmse128 1.40 (17s)
+  [A3 SprottH] ar         D_stsp   9.07 D_H 0.257 kl_rg  63.15 cd_err 2.00 vpt     3 nrmse128 0.99 (41s)
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\DynaMix-python/src/dynamix/metrics/metrics.py:74: RuntimeWarning: invalid value encountered in divide
+  x_ =  (x - x.mean()) / x.std()
+  [A3 SprottH] hold       D_stsp  15.78 D_H 0.701 kl_rg 112.68 cd_err 2.00 vpt     5 nrmse128 1.10 (57s)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.19 s per call (D=3)
+  [A3 SprottH] panda      D_stsp   3.29 D_H 0.206 kl_rg  61.60 cd_err 2.00 vpt    70 nrmse128 0.87 (147s)
+  [A3 SprottH] R          D_stsp   1.09 D_H 0.232 kl_rg  14.02 cd_err 0.36 vpt    63 nrmse128 0.70 (165s)
+  [A3 SprottH] R_proj     D_stsp   0.05 D_H 0.058 kl_rg   0.76 cd_err 0.40 vpt     0 nrmse128 1.18 (188s)
+  [A3 SprottH] W2         D_stsp   0.06 D_H 0.202 kl_rg   1.05 cd_err 0.42 vpt     2 nrmse128 1.32 (233s)
+  [A3 SprottH] W2_proj    D_stsp   0.05 D_H 0.058 kl_rg   0.73 cd_err 0.44 vpt     0 nrmse128 1.39 (252s)
+  [A3 SprottH] W2s0.25    D_stsp   0.02 D_H 0.076 kl_rg   0.71 cd_err 0.48 vpt     0 nrmse128 1.38 (309s)
+  [A3 SprottH] W2s0.5     D_stsp   0.03 D_H 0.088 kl_rg   0.70 cd_err 0.44 vpt     0 nrmse128 1.38 (357s)
+  [A3 SprottH] W2s1.0     D_stsp   0.03 D_H 0.106 kl_rg   0.78 cd_err 0.39 vpt     0 nrmse128 1.40 (413s)
+  [A3 SprottH] RC         D_stsp   0.12 D_H 0.181 kl_rg   1.65 cd_err 0.48 vpt    45 nrmse128 0.83 (442s)
+  [A3 SprottH] RC_proj    D_stsp   0.05 D_H 0.058 kl_rg   0.69 cd_err 0.42 vpt     0 nrmse128 1.15 (453s)
+  [A3 SprottH] RCmean     D_stsp   0.95 D_H 0.273 kl_rg  18.80 cd_err 0.44 vpt    63 nrmse128 0.70 (465s)
+  [A3 SprottH] h4R_iaaft  D_stsp   0.05 D_H 0.067 kl_rg   0.81 cd_err 0.51 vpt    63 nrmse128 0.70 (476s)
+  [A3 SprottH] h4R_W2     D_stsp   0.13 D_H 0.198 kl_rg   1.51 cd_err 0.38 vpt    63 nrmse128 0.70 (499s)
+
+===== MAE on EV windows (median over 24 windows; ratio to Panda in brackets) =====
+  SprottH      h32: panda 0.127 (1.00x)  R 0.095 (0.75x)  ar 0.622 (4.91x)  hold 0.916 (7.23x)  W2mean 0.664 (5.24x)  RCmean 0.091 (0.72x)  RCsamp5 0.098 (0.77x)
+  SprottH      h128: panda 0.622 (1.00x)  R 0.478 (0.77x)  ar 0.774 (1.24x)  hold 1.060 (1.71x)  W2mean 0.792 (1.27x)  RCmean 0.471 (0.76x)  RCsamp5 0.467 (0.75x)
+
+===== medians per arm per system =====
+           arm   system  D_stsp    D_H    kl_rg  psd_hel2  cd_err   vpt  nrmse128  mae128   copy
+0   iaaft_ctx  SprottH   0.059  0.068    0.815     0.016   0.508   0.0     1.395   1.063  4.204
+1          ar  SprottH   9.072  0.257   63.150     0.319   2.001   3.0     0.992   0.840  3.091
+2        hold  SprottH  15.778  0.701  112.683     1.000   2.001   5.0     1.097   1.102  4.772
+3       panda  SprottH   3.289  0.206   61.602     0.551   2.001  70.0     0.874   0.592  3.082
+4           R  SprottH   1.090  0.232   14.023     0.060   0.360  63.0     0.702   0.503  2.715
+5      R_proj  SprottH   0.046  0.058    0.763     0.030   0.403   0.0     1.177   1.004  3.758
+6          W2  SprottH   0.060  0.202    1.045     0.059   0.416   2.0     1.316   1.006  4.556
+7     W2_proj  SprottH   0.046  0.058    0.730     0.022   0.444   0.0     1.392   1.111  4.035
+8     W2s0.25  SprottH   0.021  0.076    0.709     0.016   0.484   0.0     1.379   1.073  3.869
+9      W2s0.5  SprottH   0.028  0.088    0.703     0.020   0.443   0.0     1.380   1.085  3.825
+10     W2s1.0  SprottH   0.031  0.106    0.779     0.026   0.389   0.0     1.399   1.111  3.709
+11         RC  SprottH   0.121  0.181    1.655     0.043   0.477  45.0     0.833   0.627  3.899
+12    RC_proj  SprottH   0.046  0.058    0.693     0.020   0.419   0.0     1.147   0.866  3.845
+13     RCmean  SprottH   0.948  0.273   18.803     0.071   0.438  63.0     0.701   0.501  4.642
+14  h4R_iaaft  SprottH   0.047  0.067    0.815     0.016   0.508  63.0     0.702   0.503  4.204
+15     h4R_W2  SprottH   0.133  0.198    1.506     0.061   0.379  63.0     0.702   0.503  4.539
+
+----- L1: arm beats iaaft_ctx on D_stsp AND D_H AND kl_rg (system medians) -----
+  R          beats the bar on 0 of 1: []
+  R_proj     beats the bar on 1 of 1: ['SprottH']
+  W2         beats the bar on 0 of 1: []
+  W2_proj    beats the bar on 1 of 1: ['SprottH']
+  W2s0.25    beats the bar on 0 of 1: []
+  W2s0.5     beats the bar on 0 of 1: []
+  W2s1.0     beats the bar on 0 of 1: []
+  RC         beats the bar on 0 of 1: []
+  RC_proj    beats the bar on 1 of 1: ['SprottH']
+  RCmean     beats the bar on 0 of 1: []
+  h4R_iaaft  beats the bar on 0 of 1: []
+  h4R_W2     beats the bar on 0 of 1: []
+----- L3: denoiser arms vs R_proj (D_stsp lower by >= 0.5 nat on how many systems) -----
+  W2         lower by >= 0.5 on 0 of 1  (diffs [-0.01])
+  W2s0.25    lower by >= 0.5 on 0 of 1  (diffs [0.02])
+  W2s0.5     lower by >= 0.5 on 0 of 1  (diffs [0.02])
+  W2s1.0     lower by >= 0.5 on 0 of 1  (diffs [0.01])
+  RC         lower by >= 0.5 on 0 of 1  (diffs [-0.08])
+  RCmean     lower by >= 0.5 on 0 of 1  (diffs [-0.9])
+s2 done
+-------- cell 4 ok in 514s
+ALL CELLS OK

@@ -1,0 +1,34 @@
+{
+ "config": "thomas",
+ "dt": 0.5,
+ "r": null,
+ "D": 3,
+ "cfg": {
+  "N_TEST": 16,
+  "N_VAL": 8,
+  "N_PAIR": 48,
+  "N_TRAIN": 150,
+  "EDM_STEPS": 10000,
+  "SIGMA_GRID": [
+   0.3,
+   0.6,
+   1.0
+  ],
+  "SIGMA_BIG": 2.0,
+  "LP_GRID": [
+   12,
+   24
+  ]
+ },
+ "selected": {
+  "tweedie": 0.3,
+  "ode": 0.3,
+  "sde": 0.3,
+  "lowpass": 24
+ },
+ "tau_res": 0.046957219578325764,
+ "tau_nnd": 1.646683334743909,
+ "wall_s": 822.2701408863068,
+ "panda_calls": 1642,
+ "sec_per_call": 0.08708442419077679
+}

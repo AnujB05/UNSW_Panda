@@ -1,0 +1,60 @@
+[27-11-2026  6:09:57.27] ls1w start 
+[device] nets on cpu, Panda on cpu
+[data RO] E: train 12000 (sha d1cb5bfd97) stop 2000 (sha 873a93f394)
+  [ck] loaded RP_S_E_s0
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 91f31711-bcfb-4189-8d49-777608dae8eb)')' thrown while requesting HEAD https://huggingface.co/GilpinLab/panda/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.19 s per call (D=3)
+  [pool] E stop 500/2000 335s
+  [pool] E stop 1000/2000 609s
+  [pool] E stop 1500/2000 813s
+  [pool] E stop 2000/2000 1014s
+  [pool] E train 500/8000 1220s
+  [pool] E train 1000/8000 1425s
+  [pool] E train 1500/8000 1627s
+  [pool] E train 2000/8000 1826s
+  [pool] E train 2500/8000 2030s
+  [pool] E train 3000/8000 2232s
+  [pool] E train 3500/8000 2430s
+  [pool] E train 4000/8000 2632s
+  [pool] E train 4500/8000 2828s
+  [pool] E train 5000/8000 3028s
+  [pool] E train 5500/8000 3227s
+  [pool] E train 6000/8000 3425s
+  [pool] E train 6500/8000 3620s
+  [pool] E train 7000/8000 3819s
+  [pool] E train 7500/8000 4016s
+  [pool] E train 8000/8000 4216s
+[data RO] W: train 12000 (sha 8ce9bed260) stop 2000 (sha f66871caab)
+  [ck] loaded RP_S_W_s0
+  [pool] W stop 500/2000 4419s
+  [pool] W stop 1000/2000 4617s
+  [pool] W stop 1500/2000 4813s
+  [pool] W stop 2000/2000 5009s
+  [pool] W train 500/8000 5224s
+  [pool] W train 1000/8000 5425s
+  [pool] W train 1500/8000 5625s
+  [pool] W train 2000/8000 5824s
+  [pool] W train 2500/8000 6020s
+  [pool] W train 3000/8000 6219s
+  [pool] W train 3500/8000 6414s
+  [pool] W train 4000/8000 6614s
+  [pool] W train 4500/8000 6811s
+  [pool] W train 5000/8000 7008s
+  [pool] W train 5500/8000 7206s
+  [pool] W train 6000/8000 7378s
+  [pool] W train 6500/8000 7501s
+  [pool] W train 7000/8000 7648s
+  [pool] W train 7500/8000 7853s
+  [pool] W train 8000/8000 8049s
+ls1b DONE 8049s
+[27-11-2026  8:24:23.39] ls1w DONE 

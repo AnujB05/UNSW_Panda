@@ -1,0 +1,55 @@
+[26-11-2026 19:35:12.91] dn4 dry start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+    [Tmlpb s0] it 100 train 0.8213 | held-out score 0.8079 bins [1.036, 0.946, 0.776, 0.59, 0.692] | 7s
+    [Tmlpb s0] it 200 train 0.6617 | held-out score 0.7169 bins [0.995, 0.801, 0.58, 0.508, 0.701] | 15s
+    [Tmlpb s0] it 300 train 0.6389 | held-out score 0.6858 bins [0.976, 0.736, 0.536, 0.491, 0.691] | 22s
+    [Tmlpb s0] USED step 300 score 0.6858 bins [0.976, 0.736, 0.536, 0.491, 0.691]
+  [tf] Tmlpb_A s0: 1s
+  [tf] Tmlpb_A0 s0: 1s
+    [Tmlp s0] it 100 train 0.8224 | held-out score 0.7863 bins [1.04, 0.957, 0.799, 0.567, 0.569] | 7s
+    [Tmlp s0] it 200 train 0.6969 | held-out score 0.6978 bins [1.006, 0.842, 0.592, 0.467, 0.583] | 14s
+    [Tmlp s0] it 300 train 0.6601 | held-out score 0.6674 bins [0.989, 0.776, 0.534, 0.446, 0.593] | 21s
+    [Tmlp s0] USED step 300 score 0.6674 bins [0.989, 0.776, 0.534, 0.446, 0.593]
+  [tf] Tmlp_A_k1 s0: 1s
+  [tf] Tmlp_A_k32 s0: 1s
+  [tf] Tmlp_A_k64 s0: 1s
+  [tf] Tmlp_A0_k1 s0: 1s
+  [tf] Tmlp_A0_k32 s0: 1s
+  [tf] Tmlp_A0_k64 s0: 1s
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0148   |first step - last context| 0.0682
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0147   |first step - last context| 0.0740
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0147; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+  [roll] Tmlp_A_k1 s0: 2 rollouts 46s
+  [roll] Tmlp_A0_k32 s0: 2 rollouts 33s
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_chaos4.py:15: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.tf = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, dropout=0.0, activation="gelu", batch_first=True, norm_first=True), nl); s.norm = nn.LayerNorm(d); s.out = nn.Linear(d, 16)
+    [Ttrb s0] it 100 train 0.6238 | held-out score 0.6378 bins [0.977, 0.598, 0.461, 0.443, 0.71] | 28s
+    [Ttrb s0] it 200 train 0.5369 | held-out score 0.6010 bins [0.883, 0.549, 0.444, 0.424, 0.705] | 54s
+    [Ttrb s0] it 300 train 0.5422 | held-out score 0.5920 bins [0.869, 0.541, 0.44, 0.419, 0.69] | 81s
+    [Ttrb s0] USED step 300 score 0.5920 bins [0.869, 0.541, 0.44, 0.419, 0.69]
+  [tf] Ttrb_A s0: 2s
+  [tf] Ttrb_A0 s0: 2s
+    [Ttr s0] it 100 train 0.6060 | held-out score 0.6264 bins [0.974, 0.614, 0.453, 0.418, 0.672] | 33s
+    [Ttr s0] it 200 train 0.5226 | held-out score 0.5770 bins [0.901, 0.54, 0.418, 0.388, 0.638] | 65s
+    [Ttr s0] it 300 train 0.5284 | held-out score 0.5655 bins [0.884, 0.531, 0.412, 0.382, 0.619] | 96s
+    [Ttr s0] USED step 300 score 0.5655 bins [0.884, 0.531, 0.412, 0.382, 0.619]
+  [tf] Ttr_A_k1 s0: 2s
+  [tf] Ttr_A_k32 s0: 2s
+  [tf] Ttr_A_k64 s0: 2s
+  [tf] Ttr_A0_k1 s0: 2s
+  [tf] Ttr_A0_k32 s0: 2s
+  [tf] Ttr_A0_k64 s0: 2s
+  [roll] Ttr_A_k1 s0: 2 rollouts 36s
+  [roll] Ttr_A0_k32 s0: 2 rollouts 34s
+dn4 DONE
+[26-11-2026 19:42:07.73] dn4 dry DONE 

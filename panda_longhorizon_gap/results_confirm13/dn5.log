@@ -1,0 +1,110 @@
+[26-11-2026 21:40:31.53] dn5 start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.13 s per call (D=3)
+  [data] train chunk 1/3 done 442s
+  [data] train chunk 2/3 done 756s
+  [data] train chunk 3/3 done 1068s
+  [data] stop chunk 1/3 done 52s
+  [data] stop chunk 2/3 done 104s
+  [data] stop chunk 3/3 done 156s
+  [M1 data] train triples 18000, held-out 3000; |src|/|y| 0.913; |B-y|/|y| 0.697
+  [tf] SRC: 17s
+  [roll] SRC: 4 rollouts 56s
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_chaos4.py:15: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.tf = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, dropout=0.0, activation="gelu", batch_first=True, norm_first=True), nl); s.norm = nn.LayerNorm(d); s.out = nn.Linear(d, 16)
+    [M_EDM s0] it 250 train 0.7297 | held-out 0.7672 bins [1.021, 0.91, 0.636, 0.552, 0.717] | 44s
+    [M_EDM s0] it 500 train 0.5526 | held-out 0.5734 bins [0.856, 0.527, 0.42, 0.419, 0.644] | 87s
+    [M_EDM s0] it 750 train 0.4931 | held-out 0.4823 bins [0.656, 0.446, 0.369, 0.4, 0.539] | 132s
+    [M_EDM s0] it 1000 train 0.4621 | held-out 0.4496 bins [0.594, 0.421, 0.343, 0.383, 0.507] | 173s
+    [M_EDM s0] it 1250 train 0.4150 | held-out 0.4359 bins [0.573, 0.408, 0.331, 0.373, 0.495] | 214s
+    [M_EDM s0] it 1500 train 0.4063 | held-out 0.4279 bins [0.56, 0.399, 0.325, 0.366, 0.491] | 255s
+    [M_EDM s0] it 1750 train 0.4218 | held-out 0.4210 bins [0.548, 0.392, 0.319, 0.359, 0.487] | 296s
+    [M_EDM s0] it 2000 train 0.4117 | held-out 0.4157 bins [0.539, 0.387, 0.315, 0.353, 0.485] | 339s
+    [M_EDM s0] it 2250 train 0.3954 | held-out 0.4112 bins [0.532, 0.383, 0.311, 0.349, 0.481] | 381s
+    [M_EDM s0] it 2500 train 0.3988 | held-out 0.4077 bins [0.526, 0.38, 0.308, 0.345, 0.478] | 423s
+    [M_EDM s0] it 2750 train 0.3992 | held-out 0.4051 bins [0.522, 0.379, 0.306, 0.343, 0.476] | 463s
+    [M_EDM s0] it 3000 train 0.3896 | held-out 0.4036 bins [0.519, 0.378, 0.305, 0.341, 0.476] | 505s
+    [M_EDM s0] it 3250 train 0.3832 | held-out 0.4023 bins [0.516, 0.377, 0.304, 0.34, 0.474] | 547s
+    [M_EDM s0] it 3500 train 0.3761 | held-out 0.4015 bins [0.514, 0.378, 0.304, 0.338, 0.474] | 588s
+    [M_EDM s0] it 3750 train 0.3662 | held-out 0.4010 bins [0.512, 0.379, 0.303, 0.337, 0.473] | 629s
+    [M_EDM s0] it 4000 train 0.3710 | held-out 0.4005 bins [0.511, 0.38, 0.303, 0.336, 0.473] | 671s
+    [M_EDM s0] it 4250 train 0.3394 | held-out 0.4003 bins [0.511, 0.381, 0.304, 0.335, 0.471] | 713s
+    [M_EDM s0] it 4500 train 0.3597 | held-out 0.4003 bins [0.51, 0.383, 0.304, 0.334, 0.47] | 754s
+    [M_EDM s0] it 4750 train 0.3608 | held-out 0.4006 bins [0.51, 0.384, 0.305, 0.333, 0.47] | 795s
+    [M_EDM s0] it 5000 train 0.3555 | held-out 0.4009 bins [0.51, 0.386, 0.306, 0.333, 0.469] | 837s
+    [M_EDM s0] it 5250 train 0.3658 | held-out 0.4012 bins [0.511, 0.388, 0.306, 0.332, 0.468] | 880s
+    [M_EDM s0] it 5500 train 0.3566 | held-out 0.4020 bins [0.512, 0.391, 0.307, 0.332, 0.468] | 923s
+    [M_EDM s0] it 5750 train 0.3278 | held-out 0.4028 bins [0.513, 0.393, 0.308, 0.332, 0.468] | 966s
+    [M_EDM s0] it 6000 train 0.3318 | held-out 0.4037 bins [0.514, 0.395, 0.309, 0.331, 0.468] | 1007s
+    [M_EDM s0] it 6250 train 0.3249 | held-out 0.4046 bins [0.516, 0.398, 0.31, 0.331, 0.467] | 1049s
+    [M_EDM s0] early stop; best step 4250 score 0.4003
+    [M_EDM s0] USED step 4250 score 0.4003 bins [0.511, 0.381, 0.304, 0.335, 0.471]
+  [tf] M_EDM s0: 23s
+  [roll] M_EDM s0: 4 rollouts 543s (wall-clock incl. B, IAAFT)
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_chaos4.py:15: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.tf = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, dropout=0.0, activation="gelu", batch_first=True, norm_first=True), nl); s.norm = nn.LayerNorm(d); s.out = nn.Linear(d, 16)
+    [M_FM s0] it 250 train 0.3373 | held-out 0.2730 bins [0.365, 0.248, 0.237, 0.246, 0.268] | 43s
+    [M_FM s0] it 500 train 0.1141 | held-out 0.0901 bins [0.146, 0.085, 0.075, 0.07, 0.074] | 84s
+    [M_FM s0] it 750 train 0.1351 | held-out 0.0552 bins [0.096, 0.051, 0.047, 0.041, 0.042] | 124s
+    [M_FM s0] it 1000 train 0.1117 | held-out 0.0422 bins [0.071, 0.038, 0.039, 0.032, 0.031] | 164s
+    [M_FM s0] it 1250 train 0.0683 | held-out 0.0356 bins [0.058, 0.03, 0.035, 0.028, 0.027] | 205s
+    [M_FM s0] it 1500 train 0.0508 | held-out 0.0323 bins [0.053, 0.025, 0.034, 0.026, 0.024] | 245s
+    [M_FM s0] it 1750 train 0.0544 | held-out 0.0287 bins [0.047, 0.021, 0.031, 0.024, 0.022] | 286s
+    [M_FM s0] it 2000 train 0.0583 | held-out 0.0250 bins [0.041, 0.017, 0.028, 0.02, 0.019] | 327s
+    [M_FM s0] it 2250 train 0.0273 | held-out 0.0213 bins [0.037, 0.012, 0.023, 0.018, 0.017] | 369s
+    [M_FM s0] it 2500 train 0.0316 | held-out 0.0178 bins [0.036, 0.009, 0.014, 0.014, 0.016] | 416s
+    [M_FM s0] it 2750 train 0.0212 | held-out 0.0150 bins [0.033, 0.006, 0.009, 0.011, 0.015] | 462s
+    [M_FM s0] it 3000 train 0.0395 | held-out 0.0130 bins [0.032, 0.005, 0.006, 0.008, 0.013] | 502s
+    [M_FM s0] it 3250 train 0.0254 | held-out 0.0113 bins [0.03, 0.004, 0.005, 0.006, 0.011] | 543s
+    [M_FM s0] it 3500 train 0.0325 | held-out 0.0095 bins [0.028, 0.004, 0.004, 0.004, 0.008] | 588s
+    [M_FM s0] it 3750 train 0.0123 | held-out 0.0088 bins [0.027, 0.003, 0.003, 0.003, 0.007] | 629s
+    [M_FM s0] it 4000 train 0.0150 | held-out 0.0084 bins [0.026, 0.003, 0.003, 0.003, 0.007] | 670s
+    [M_FM s0] it 4250 train 0.0142 | held-out 0.0079 bins [0.025, 0.003, 0.003, 0.003, 0.006] | 712s
+    [M_FM s0] it 4500 train 0.0168 | held-out 0.0072 bins [0.023, 0.002, 0.002, 0.003, 0.006] | 752s
+    [M_FM s0] it 4750 train 0.0118 | held-out 0.0068 bins [0.022, 0.002, 0.002, 0.003, 0.005] | 793s
+    [M_FM s0] it 5000 train 0.0125 | held-out 0.0061 bins [0.02, 0.002, 0.002, 0.002, 0.004] | 833s
+    [M_FM s0] it 5250 train 0.0151 | held-out 0.0059 bins [0.02, 0.002, 0.002, 0.002, 0.004] | 875s
+    [M_FM s0] it 5500 train 0.0121 | held-out 0.0058 bins [0.019, 0.002, 0.002, 0.002, 0.005] | 915s
+    [M_FM s0] it 5750 train 0.0083 | held-out 0.0055 bins [0.018, 0.002, 0.002, 0.002, 0.005] | 956s
+    [M_FM s0] it 6000 train 0.0101 | held-out 0.0051 bins [0.017, 0.001, 0.001, 0.001, 0.004] | 997s
+    [M_FM s0] it 6250 train 0.0075 | held-out 0.0049 bins [0.017, 0.001, 0.001, 0.001, 0.004] | 1037s
+    [M_FM s0] it 6500 train 0.0066 | held-out 0.0047 bins [0.016, 0.001, 0.001, 0.001, 0.004] | 1077s
+    [M_FM s0] it 6750 train 0.0047 | held-out 0.0043 bins [0.015, 0.001, 0.001, 0.001, 0.003] | 1118s
+    [M_FM s0] it 7000 train 0.0052 | held-out 0.0041 bins [0.015, 0.001, 0.001, 0.001, 0.003] | 1158s
+    [M_FM s0] it 7250 train 0.0043 | held-out 0.0039 bins [0.014, 0.001, 0.001, 0.001, 0.002] | 1199s
+    [M_FM s0] it 7500 train 0.0053 | held-out 0.0037 bins [0.014, 0.001, 0.001, 0.001, 0.002] | 1239s
+    [M_FM s0] it 7750 train 0.0048 | held-out 0.0035 bins [0.013, 0.001, 0.001, 0.001, 0.002] | 1279s
+    [M_FM s0] it 8000 train 0.0056 | held-out 0.0034 bins [0.013, 0.001, 0.001, 0.001, 0.002] | 1320s
+    [M_FM s0] it 8250 train 0.0049 | held-out 0.0032 bins [0.012, 0.001, 0.001, 0.001, 0.002] | 1360s
+    [M_FM s0] it 8500 train 0.0045 | held-out 0.0031 bins [0.012, 0.001, 0.001, 0.001, 0.001] | 1401s
+    [M_FM s0] it 8750 train 0.0043 | held-out 0.0030 bins [0.011, 0.001, 0.001, 0.001, 0.001] | 1441s
+    [M_FM s0] it 9000 train 0.0051 | held-out 0.0028 bins [0.011, 0.001, 0.001, 0.001, 0.001] | 1482s
+    [M_FM s0] it 9250 train 0.0039 | held-out 0.0027 bins [0.01, 0.001, 0.001, 0.001, 0.001] | 1522s
+    [M_FM s0] it 9500 train 0.0020 | held-out 0.0026 bins [0.01, 0.001, 0.001, 0.001, 0.001] | 1562s
+    [M_FM s0] it 9750 train 0.0042 | held-out 0.0025 bins [0.01, 0.001, 0.001, 0.001, 0.001] | 1603s
+    [M_FM s0] it 10000 train 0.0021 | held-out 0.0024 bins [0.009, 0.001, 0.001, 0.001, 0.001] | 1643s
+    [M_FM s0] it 10250 train 0.0023 | held-out 0.0023 bins [0.009, 0.001, 0.001, 0.001, 0.001] | 1684s
+    [M_FM s0] it 10500 train 0.0040 | held-out 0.0022 bins [0.008, 0.0, 0.001, 0.001, 0.001] | 1725s
+    [M_FM s0] it 10750 train 0.0015 | held-out 0.0021 bins [0.008, 0.0, 0.001, 0.001, 0.001] | 1770s
+    [M_FM s0] it 11000 train 0.0015 | held-out 0.0020 bins [0.007, 0.0, 0.0, 0.001, 0.001] | 1811s
+    [M_FM s0] it 11250 train 0.0015 | held-out 0.0019 bins [0.007, 0.0, 0.0, 0.001, 0.001] | 1856s
+    [M_FM s0] it 11500 train 0.0012 | held-out 0.0019 bins [0.007, 0.0, 0.0, 0.001, 0.001] | 1901s
+    [M_FM s0] it 11750 train 0.0023 | held-out 0.0018 bins [0.007, 0.0, 0.0, 0.001, 0.001] | 1947s
+    [M_FM s0] it 12000 train 0.0010 | held-out 0.0018 bins [0.006, 0.0, 0.0, 0.001, 0.001] | 1991s
+    [M_FM s0] USED step 12000 score 0.0018 bins [0.006, 0.0, 0.0, 0.001, 0.001]
+  [tf] M_FM s0: 24s
+  [roll] M_FM s0: 4 rollouts 11997s (wall-clock incl. B, IAAFT)
+dn5 DONE
+[27-11-2026  2:24:01.16] dn5 DONE 

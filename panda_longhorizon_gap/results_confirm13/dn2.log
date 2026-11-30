@@ -1,0 +1,59 @@
+[26-11-2026 11:47:36.69] dn2 start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+  [triples] train: n 6000 | mean|B-Panda| 0.0752 | mean|Y-Panda| 0.6792 | mean|Y-B| 0.6657 | ratio |B-F|/|Y-F| 0.1107
+  [triples] stop: n 1200 | mean|B-Panda| 0.0667 | mean|Y-Panda| 0.6870 | mean|Y-B| 0.6849 | ratio |B-F|/|Y-F| 0.0971
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+  [tf] B forecasts on teacher-forced contexts: 151s
+  [tf] references done
+  [ck] loaded D s0
+  [tf] D1_A s0: 6s
+  [tf] D1_A0 s0: 5s
+  [tf] D1_RF s0: 4s
+  [tf] D1_Aunc s0: 6s
+  [ck] loaded D s1
+  [tf] D1_A s1: 6s
+  [tf] D1_A0 s1: 5s
+  [tf] D1_RF s1: 4s
+  [tf] D1_Aunc s1: 6s
+    [D2 s0] it 0 train 1.1677 | stop (cond) 0.7517 | 0s
+    [D2 s0] it 1000 train 0.6424 | stop (cond) 0.7113 | 43s
+    [D2 s0] it 2000 train 0.5922 | stop (cond) 0.6613 | 86s
+    [D2 s0] it 3000 train 0.5112 | stop (cond) 0.6314 | 130s
+    [D2 s0] it 4000 train 0.4904 | stop (cond) 0.6224 | 173s
+    [D2 s0] it 5000 train 0.4566 | stop (cond) 0.6200 | 216s
+    [D2 s0] it 5999 train 0.4801 | stop (cond) 0.6198 | 258s
+  [tf] D2_A s0: 8s
+  [tf] D2_A0 s0: 8s
+  [tf] D2_RF s0: 7s
+  [tf] D2_Aunc s0: 8s
+  [roll] D2_A s0: 4 rollouts 461s
+  [roll] D2_A0 s0: 4 rollouts 458s
+  [roll] D2_RF s0: 4 rollouts 448s
+    [D2 s1] it 0 train 1.0199 | stop (cond) 0.7517 | 0s
+    [D2 s1] it 1000 train 0.6817 | stop (cond) 0.7059 | 42s
+    [D2 s1] it 2000 train 0.5676 | stop (cond) 0.6553 | 86s
+    [D2 s1] it 3000 train 0.6133 | stop (cond) 0.6285 | 129s
+    [D2 s1] it 4000 train 0.5416 | stop (cond) 0.6224 | 172s
+    [D2 s1] it 5000 train 0.4865 | stop (cond) 0.6226 | 214s
+    [D2 s1] it 5999 train 0.5050 | stop (cond) 0.6235 | 257s
+  [tf] D2_A s1: 8s
+  [tf] D2_A0 s1: 8s
+  [tf] D2_RF s1: 7s
+  [tf] D2_Aunc s1: 8s
+  [roll] D2_A s1: 4 rollouts 462s
+  [roll] D2_A0 s1: 4 rollouts 459s
+  [roll] D2_RF s1: 4 rollouts 453s
+dn2 DONE
+[26-11-2026 12:47:00.57] dn2 DONE 

@@ -1,0 +1,43 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 13s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 4s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 14s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+resume: arms already complete in csv: []
+[reg arm A1 seed 0] train on ['Bouali'] | params 248176 steps 4000
+    step 1000/4000 L1 0.3161 (475s)
+[reg snapshot A1 s0 step 1000] L1 0.3161 | h32 all-level in-system: Bouali: true/shuf 0.209 true/AR 0.267 true/hold 0.187 true/orc 4.544  (eval 0s, elapsed 477s)
+    step 2000/4000 L1 0.2380 (952s)
+[reg snapshot A1 s0 step 2000] L1 0.2380 | h32 all-level in-system: Bouali: true/shuf 0.129 true/AR 0.166 true/hold 0.116 true/orc 2.821  (eval 0s, elapsed 954s)
+    step 3000/4000 L1 0.2008 (1425s)
+    step 4000/4000 L1 0.1903 (1906s)
+[reg snapshot A1 s0 step 4000] L1 0.1903 | h32 all-level in-system: Bouali: true/shuf 0.094 true/AR 0.127 true/hold 0.089 true/orc 2.164  (eval 0s, elapsed 1908s)
+[reg arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000
+    step 1000/4000 L1 0.6530 (462s)
+[reg snapshot A2 s0 step 1000] L1 0.6530 | h32 all-level in-system: Rabinovich: true/shuf 0.533 true/AR 0.713 true/hold 0.622 true/orc 1.221  (eval 0s, elapsed 2370s)
+    step 2000/4000 L1 0.5466 (941s)
+[reg snapshot A2 s0 step 2000] L1 0.5466 | h32 all-level in-system: Rabinovich: true/shuf 0.277 true/AR 0.387 true/hold 0.338 true/orc 0.663  (eval 0s, elapsed 2849s)
+    step 3000/4000 L1 0.5003 (1418s)
+    step 4000/4000 L1 0.4882 (1895s)
+[reg snapshot A2 s0 step 4000] L1 0.4882 | h32 all-level in-system: Rabinovich: true/shuf 0.262 true/AR 0.395 true/hold 0.345 true/orc 0.677  (eval 0s, elapsed 3803s)
+reg done
+-------- cell 4 ok in 3804s
+ALL CELLS OK

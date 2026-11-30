@@ -1,0 +1,49 @@
+[26-11-2026 11:40:51.38] dn2 dry start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+  [triples] train: n 6000 | mean|B-Panda| 0.0752 | mean|Y-Panda| 0.6792 | mean|Y-B| 0.6657 | ratio |B-F|/|Y-F| 0.1107
+  [triples] stop: n 1200 | mean|B-Panda| 0.0667 | mean|Y-Panda| 0.6870 | mean|Y-B| 0.6849 | ratio |B-F|/|Y-F| 0.0971
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.11 s per call (D=3)
+  [tf] B forecasts on teacher-forced contexts: 26s
+  [tf] references done
+  [ck] loaded D s0
+  [tf] D1_A s0: 1s
+  [tf] D1_A0 s0: 1s
+  [tf] D1_RF s0: 1s
+  [tf] D1_Aunc s0: 1s
+  [ck] loaded D s1
+  [tf] D1_A s1: 1s
+  [tf] D1_A0 s1: 1s
+  [tf] D1_RF s1: 1s
+  [tf] D1_Aunc s1: 1s
+    [D2 s0] it 0 train 1.1677 | stop (cond) 0.7517 | 0s
+    [D2 s0] it 149 train 0.9688 | stop (cond) 0.7214 | 10s
+  [tf] D2_A s0: 2s
+  [tf] D2_A0 s0: 2s
+  [tf] D2_RF s0: 1s
+  [tf] D2_Aunc s0: 2s
+  [roll] D2_A s0: 2 rollouts 34s
+  [roll] D2_A0 s0: 2 rollouts 37s
+  [roll] D2_RF s0: 2 rollouts 34s
+    [D2 s1] it 0 train 1.0199 | stop (cond) 0.7517 | 0s
+    [D2 s1] it 149 train 0.9239 | stop (cond) 0.7195 | 10s
+  [tf] D2_A s1: 2s
+  [tf] D2_A0 s1: 2s
+  [tf] D2_RF s1: 1s
+  [tf] D2_Aunc s1: 2s
+  [roll] D2_A s1: 2 rollouts 35s
+  [roll] D2_A0 s1: 2 rollouts 36s
+  [roll] D2_RF s1: 2 rollouts 34s
+dn2 DONE
+[26-11-2026 11:46:07.70] dn2 dry DONE 

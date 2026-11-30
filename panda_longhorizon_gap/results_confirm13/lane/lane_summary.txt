@@ -1,0 +1,86 @@
+
+=== type E: mean over series of series-mean metrics (seed-mean) ===
+                 mae96  mae192  mae336  mae720  spread     psd    marg      vpt  r336_panda  r720_panda  r336_seas  r720_seas
+arm                                                                                                                          
+NP_S_E          0.6497  0.7004  0.7595  0.8852  0.4234  2.1122  0.8948  29.3839      0.8928      0.9014     0.9504     0.9713
+NP_S_W          0.9078  0.9170  0.9355  1.0304  0.2500  2.7993  1.0110  11.5402      1.0999      1.0492     1.1708     1.1306
+RO_P            0.6850  0.7257  0.7741  0.8956  0.3811  2.2214  0.9072  23.7946      0.9101      0.9120     0.9688     0.9827
+RO_S_E          0.6484  0.6976  0.7541  0.8738  0.4086  2.1431  0.8782  28.2961      0.8865      0.8898     0.9437     0.9588
+RO_S_W          0.9083  0.9246  0.9407  1.0291  0.2509  2.6686  1.0051  15.3661      1.1059      1.0479     1.1773     1.1291
+RPG_P           0.6928  0.7348  0.7856  0.8963  0.4131  2.3060  0.8819  18.5938      0.9235      0.9126     0.9831     0.9834
+RPG_S_E         0.6828  0.7177  0.7673  0.8821  0.4872  2.0199  0.8540  18.8884      0.9021      0.8982     0.9602     0.9679
+RPG_S_W         0.8656  0.8974  0.9346  1.0270  0.2485  2.6442  1.0037  11.3988      1.0988      1.0457     1.1696     1.1268
+RP_P            0.7171  0.7635  0.8175  0.9357  0.4970  1.7296  0.8893  21.9211      0.9611      0.9528     1.0231     1.0267
+RP_S_E          0.7464  0.7947  0.8546  0.9803  0.4851  1.7616  0.9439  20.7009      1.0047      0.9982     1.0695     1.0756
+RP_S_W          0.8239  0.8912  0.9578  1.0852  0.3507  2.0352  1.0616  17.7232      1.1260      1.1050     1.1986     1.1907
+ar16            0.8082  0.8422  0.8818  0.9951  0.0010  3.9272  1.1131  14.8170      1.0367      1.0133     1.1035     1.0919
+hold            1.0191  1.0861  1.1448  1.2308  0.0000  3.9274  1.3313  21.4911      1.3458      1.2532     1.4326     1.3504
+panda           0.7404  0.7894  0.8506  0.9821  0.1845  3.2076  1.0249  21.2277      1.0000      1.0000     1.0645     1.0776
+seasonal_mean   0.6957  0.7366  0.7991  0.9114  0.7505  1.1025  0.8224  24.5536      0.9394      0.9280     1.0000     1.0000
+seasonal_naive  0.7605  0.8206  0.8940  0.9945  0.9004  1.0546  0.8264  22.8080      1.0511      1.0126     1.1188     1.0912
+zero            0.8952  0.8878  0.9072  1.0070  0.0000  3.9274  1.1134   8.4330      1.0666      1.0254     1.1353     1.1049
+  NP_S_E         h336: vs panda ratio 0.883 CI[0.848,0.919] better 93% | vs seasonal ratio 0.958 CI[0.933,0.985] better 71% | spread 2.30x panda
+  NP_S_E         h720: vs panda ratio 0.886 CI[0.841,0.931] better 82% | vs seasonal ratio 0.972 CI[0.953,0.992] better 75% | spread 2.30x panda
+  NP_S_W         h336: vs panda ratio 1.113 CI[1.061,1.174] better 25% | vs seasonal ratio 1.208 CI[1.119,1.318] better 14% | spread 1.35x panda
+  NP_S_W         h720: vs panda ratio 1.056 CI[1.034,1.081] better 21% | vs seasonal ratio 1.159 CI[1.105,1.221] better 14% | spread 1.35x panda
+  RO_P           h336: vs panda ratio 0.903 CI[0.871,0.935] better 89% | vs seasonal ratio 0.979 CI[0.953,1.007] better 64% | spread 2.07x panda
+  RO_P           h720: vs panda ratio 0.899 CI[0.856,0.939] better 82% | vs seasonal ratio 0.986 CI[0.967,1.005] better 61% | spread 2.07x panda
+  RO_S_E         h336: vs panda ratio 0.877 CI[0.842,0.913] better 93% | vs seasonal ratio 0.951 CI[0.926,0.979] better 71% | spread 2.22x panda
+  RO_S_E         h720: vs panda ratio 0.875 CI[0.832,0.918] better 93% | vs seasonal ratio 0.959 CI[0.939,0.979] better 82% | spread 2.22x panda
+  RO_S_W         h336: vs panda ratio 1.116 CI[1.062,1.181] better 18% | vs seasonal ratio 1.210 CI[1.120,1.327] better 14% | spread 1.36x panda
+  RO_S_W         h720: vs panda ratio 1.051 CI[1.027,1.077] better 18% | vs seasonal ratio 1.153 CI[1.097,1.218] better 18% | spread 1.36x panda
+  RPG_P          h336: vs panda ratio 0.917 CI[0.884,0.950] better 86% | vs seasonal ratio 0.994 CI[0.961,1.030] better 54% | spread 2.24x panda
+  RPG_P          h720: vs panda ratio 0.900 CI[0.862,0.937] better 89% | vs seasonal ratio 0.987 CI[0.962,1.013] better 61% | spread 2.24x panda
+  RPG_S_E        h336: vs panda ratio 0.893 CI[0.858,0.932] better 89% | vs seasonal ratio 0.969 CI[0.937,1.002] better 68% | spread 2.64x panda
+  RPG_S_E        h720: vs panda ratio 0.884 CI[0.841,0.928] better 86% | vs seasonal ratio 0.969 CI[0.945,0.994] better 71% | spread 2.64x panda
+  RPG_S_W        h336: vs panda ratio 1.108 CI[1.052,1.171] better 29% | vs seasonal ratio 1.202 CI[1.110,1.310] better 21% | spread 1.35x panda
+  RPG_S_W        h720: vs panda ratio 1.048 CI[1.009,1.091] better 36% | vs seasonal ratio 1.150 CI[1.080,1.229] better 18% | spread 1.35x panda
+  RP_P           h336: vs panda ratio 0.955 CI[0.924,0.987] better 71% | vs seasonal ratio 1.036 CI[1.005,1.069] better 32% | spread 2.69x panda
+  RP_P           h720: vs panda ratio 0.944 CI[0.908,0.978] better 68% | vs seasonal ratio 1.035 CI[1.012,1.058] better 21% | spread 2.69x panda
+  RP_S_E         h336: vs panda ratio 1.001 CI[0.966,1.040] better 57% | vs seasonal ratio 1.086 CI[1.050,1.124] better 21% | spread 2.63x panda
+  RP_S_E         h720: vs panda ratio 0.992 CI[0.949,1.037] better 46% | vs seasonal ratio 1.088 CI[1.056,1.121] better 18% | spread 2.63x panda
+  RP_S_W         h336: vs panda ratio 1.132 CI[1.080,1.193] better 21% | vs seasonal ratio 1.228 CI[1.144,1.334] better 14% | spread 1.90x panda
+  RP_S_W         h720: vs panda ratio 1.106 CI[1.060,1.160] better 18% | vs seasonal ratio 1.213 CI[1.134,1.311] better 11% | spread 1.90x panda
+
+=== type W: mean over series of series-mean metrics (seed-mean) ===
+                 mae96  mae192  mae336  mae720  spread     psd    marg      vpt  r336_panda  r720_panda  r336_seas  r720_seas
+arm                                                                                                                          
+NP_S_E          0.8471  1.0609  1.1180  1.2371  0.3268  1.6299  1.3057  49.5417      0.9756      0.9894     0.9989     1.0473
+NP_S_W          0.7522  0.9348  0.9796  1.0983  0.6137  1.9568  1.1314  58.4702      0.8548      0.8785     0.8752     0.9299
+RO_P            0.7560  0.9518  1.0155  1.1444  0.5905  1.4644  1.1989  48.7321      0.8861      0.9153     0.9073     0.9689
+RO_S_E          0.8666  1.0638  1.1087  1.2051  0.3224  1.6695  1.2611  45.4484      0.9674      0.9639     0.9906     1.0203
+RO_S_W          0.7635  0.9482  1.0024  1.1259  0.6281  1.7244  1.1710  56.3075      0.8747      0.9005     0.8956     0.9532
+RPG_P           0.7880  0.9605  1.0311  1.1603  0.5662  1.6702  1.2130  48.4563      0.8997      0.9280     0.9213     0.9823
+RPG_S_E         0.8857  1.0525  1.1024  1.2026  0.3487  1.4938  1.2490  36.9821      0.9620      0.9618     0.9850     1.0181
+RPG_S_W         0.8064  0.9606  1.0155  1.1353  0.6730  1.7198  1.1535  40.4246      0.8861      0.9081     0.9073     0.9612
+RP_P            0.8152  0.9911  1.0562  1.1824  0.7307  1.0777  1.1841  51.2480      0.9217      0.9457     0.9437     1.0010
+RP_S_E          0.8424  1.0607  1.1282  1.2465  0.4149  1.1915  1.2708  52.0556      0.9844      0.9969     1.0079     1.0553
+RP_S_W          0.8058  0.9782  1.0446  1.1845  0.7756  1.1074  1.1875  48.1925      0.9115      0.9473     0.9333     1.0028
+ar16            0.8888  1.1559  1.2001  1.2852  0.0837  3.3983  1.3981  54.4107      1.0472      1.0279     1.0723     1.0881
+hold            0.7508  0.9508  1.0715  1.2592  0.0003  3.4123  1.4465  70.6250      0.9349      1.0071     0.9573     1.0660
+panda           0.8160  1.1092  1.1460  1.2503  0.4749  2.2451  1.2777  53.5060      1.0000      1.0000     1.0239     1.0585
+seasonal_mean   1.0386  1.1254  1.1193  1.1812  0.8206  0.7376  1.1100  27.1429      0.9766      0.9447     1.0000     1.0000
+seasonal_naive  1.0365  1.1395  1.1696  1.2494  0.8266  0.8213  1.1325  45.4226      1.0206      0.9993     1.0450     1.0577
+zero            1.0724  1.2444  1.2260  1.2583  0.0000  3.4123  1.3237  37.2202      1.0698      1.0064     1.0954     1.0653
+  NP_S_E         h336: vs panda ratio 1.008 CI[0.927,1.119] better 71% | vs seasonal ratio 1.115 CI[0.954,1.342] better 57% | spread 0.69x panda
+  NP_S_E         h720: vs panda ratio 1.007 CI[0.951,1.079] better 76% | vs seasonal ratio 1.165 CI[0.999,1.393] better 57% | spread 0.69x panda
+  NP_S_W         h336: vs panda ratio 0.850 CI[0.805,0.896] better 90% | vs seasonal ratio 0.941 CI[0.867,1.031] better 76% | spread 1.29x panda
+  NP_S_W         h720: vs panda ratio 0.860 CI[0.814,0.908] better 86% | vs seasonal ratio 0.996 CI[0.922,1.088] better 71% | spread 1.29x panda
+  RO_P           h336: vs panda ratio 0.880 CI[0.841,0.921] better 86% | vs seasonal ratio 0.974 CI[0.903,1.065] better 71% | spread 1.24x panda
+  RO_P           h720: vs panda ratio 0.888 CI[0.846,0.932] better 81% | vs seasonal ratio 1.028 CI[0.957,1.122] better 76% | spread 1.24x panda
+  RO_S_E         h336: vs panda ratio 0.997 CI[0.913,1.111] better 71% | vs seasonal ratio 1.103 CI[0.939,1.338] better 67% | spread 0.68x panda
+  RO_S_E         h720: vs panda ratio 0.975 CI[0.922,1.046] better 76% | vs seasonal ratio 1.129 CI[0.968,1.348] better 62% | spread 0.68x panda
+  RO_S_W         h336: vs panda ratio 0.861 CI[0.818,0.907] better 95% | vs seasonal ratio 0.953 CI[0.892,1.025] better 76% | spread 1.32x panda
+  RO_S_W         h720: vs panda ratio 0.868 CI[0.815,0.920] better 90% | vs seasonal ratio 1.004 CI[0.945,1.081] better 81% | spread 1.32x panda
+  RPG_P          h336: vs panda ratio 0.901 CI[0.861,0.940] better 90% | vs seasonal ratio 0.997 CI[0.912,1.107] better 76% | spread 1.19x panda
+  RPG_P          h720: vs panda ratio 0.913 CI[0.876,0.949] better 90% | vs seasonal ratio 1.057 CI[0.968,1.177] better 71% | spread 1.19x panda
+  RPG_S_E        h336: vs panda ratio 0.996 CI[0.910,1.114] better 71% | vs seasonal ratio 1.102 CI[0.936,1.335] better 67% | spread 0.73x panda
+  RPG_S_E        h720: vs panda ratio 0.984 CI[0.924,1.063] better 76% | vs seasonal ratio 1.139 CI[0.971,1.375] better 62% | spread 0.73x panda
+  RPG_S_W        h336: vs panda ratio 0.878 CI[0.835,0.923] better 90% | vs seasonal ratio 0.972 CI[0.901,1.065] better 76% | spread 1.42x panda
+  RPG_S_W        h720: vs panda ratio 0.885 CI[0.841,0.929] better 90% | vs seasonal ratio 1.024 CI[0.949,1.127] better 71% | spread 1.42x panda
+  RP_P           h336: vs panda ratio 0.897 CI[0.850,0.945] better 76% | vs seasonal ratio 0.993 CI[0.939,1.061] better 71% | spread 1.54x panda
+  RP_P           h720: vs panda ratio 0.895 CI[0.833,0.957] better 71% | vs seasonal ratio 1.036 CI[0.980,1.109] better 48% | spread 1.54x panda
+  RP_S_E         h336: vs panda ratio 1.006 CI[0.933,1.098] better 67% | vs seasonal ratio 1.113 CI[0.970,1.315] better 57% | spread 0.87x panda
+  RP_S_E         h720: vs panda ratio 1.015 CI[0.952,1.095] better 62% | vs seasonal ratio 1.174 CI[1.007,1.413] better 48% | spread 0.87x panda
+  RP_S_W         h336: vs panda ratio 0.894 CI[0.847,0.945] better 76% | vs seasonal ratio 0.990 CI[0.927,1.070] better 71% | spread 1.63x panda
+  RP_S_W         h720: vs panda ratio 0.907 CI[0.850,0.967] better 67% | vs seasonal ratio 1.051 CI[0.990,1.131] better 33% | spread 1.63x panda

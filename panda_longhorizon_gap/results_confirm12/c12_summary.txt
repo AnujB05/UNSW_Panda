@@ -1,0 +1,166 @@
+==================== confirm12 read-out | seeds (0,) | steps 12000 | ctx lens (32, 512) | dev systems 12 | families {'fam1': (10, 5)} (pretrain systems, in-family dev systems) ====================
+
+Reminder: seed spread (earlier runs) D_stsp 0.21, D_H 0.024, kl 0.42; the rule threshold is 0.5 nat (about 2.4x the D_stsp seed spread).  n per family is small: read effect sizes and the per-system tables, not p-values.
+
+===== R1 (conditioning): pooled, channel-independent: history 512 vs 32 samples, generator regime (flatcal), all dev systems =====
+  pooled-ci: h512 vs h32                                     D_stsp : b lower on 6/12, median diff +0.005 CI [-0.07, +0.06] -> not met
+  pooled-ci: h512 vs h32                                     D_H    : b lower on 9/12, median diff -0.011 CI [-0.02, -0.00] -> not met
+  pooled-ci: h512 vs h32                                     kl_rg  : b lower on 7/12, median diff -0.010 CI [-0.13, +0.05] -> not met
+  pooled-ci: h512 vs h32                                     cd_err : b lower on 2/12, median diff +0.014 CI [+0.01, +0.02] -> not met
+  pooled-ci: h512 vs h32                                     SWD    : b lower on 12/12, median diff -0.015 CI [-0.02, -0.01] -> not met
+R1 -> conditioning on the full context does NOT clearly improve the generator's state-space fidelity as pre-stated (>= 0.5 nat, >= 70% of systems)
+history use (relative denoising-loss drop from seeing the history; cell 7): {'pooled-h32-ci-s0': 0.006, 'pooled-h512-ci-s0': -0.017, 'fam1-h32-ci-s0': 0.005, 'fam1-h512-ci-s0': -0.131, 'rand1-h32-ci-s0': 0.005, 'rand1-h512-ci-s0': 0.024, 'pooled-h512-mv-s0': 0.001, 'fam1-h512-mv-s0': -0.011}
+
+===== R2 (training distribution) fam1 vs pooled, in-family dev systems ['BateHilker', 'CarrollRossler', 'CellCycle', 'CoevolvingPredatorPrey', 'Lorenz96'] =====
+  h32: fam1 vs pooled                                        D_stsp : b lower on 4/5, median diff -0.055 CI [-0.13, +0.00] -> not met
+  h32: fam1 vs pooled                                        D_H    : b lower on 1/5, median diff +0.053 CI [-0.09, +0.10] -> not met
+  h32: fam1 vs pooled                                        kl_rg  : b lower on 5/5, median diff -0.599 CI [-2.00, -0.15] -> RULE MET
+  h32: fam1 vs pooled                                        cd_err : b lower on 1/5, median diff +0.048 CI [-0.01, +0.10] -> not met
+  h32: fam1 vs pooled                                        SWD    : b lower on 5/5, median diff -0.053 CI [-0.07, -0.04] -> not met
+  h512: fam1 vs pooled                                       D_stsp : b lower on 4/5, median diff -0.076 CI [-0.16, +0.12] -> not met
+  h512: fam1 vs pooled                                       D_H    : b lower on 1/5, median diff +0.059 CI [-0.10, +0.10] -> not met
+  h512: fam1 vs pooled                                       kl_rg  : b lower on 5/5, median diff -0.435 CI [-4.02, -0.21] -> not met
+  h512: fam1 vs pooled                                       cd_err : b lower on 0/5, median diff +0.015 CI [+0.00, +0.08] -> not met
+  h512: fam1 vs pooled                                       SWD    : b lower on 5/5, median diff -0.033 CI [-0.07, -0.02] -> not met
+
+===== R3 (is the family label better than a random group of the same size?) fam1 vs rand1, in-family dev systems =====
+  h32: fam1 vs rand1                                         D_stsp : b lower on 4/5, median diff -0.054 CI [-0.22, +0.04] -> not met
+  h32: fam1 vs rand1                                         D_H    : b lower on 1/5, median diff +0.067 CI [-0.10, +0.13] -> not met
+  h32: fam1 vs rand1                                         kl_rg  : b lower on 5/5, median diff -0.862 CI [-3.57, -0.07] -> RULE MET
+  h512: fam1 vs rand1                                        D_stsp : b lower on 4/5, median diff -0.137 CI [-0.37, +0.13] -> not met
+  h512: fam1 vs rand1                                        D_H    : b lower on 1/5, median diff +0.072 CI [-0.10, +0.12] -> not met
+  h512: fam1 vs rand1                                        kl_rg  : b lower on 5/5, median diff -0.710 CI [-5.03, -0.25] -> RULE MET
+
+===== R4 (does transfer FAIL outside the family?) fam1 vs pooled on the 7 OUT-of-family dev systems (b = fam1; a POSITIVE diff means the family model is worse there) =====
+  h32: fam1 minus pooled on out-of-family systems: median -0.15 nat, family model worse on 2/7 -> no clear failure outside the family
+  h512: fam1 minus pooled on out-of-family systems: median -0.05 nat, family model worse on 3/7 -> no clear failure outside the family
+R2/R3 -> specialising on fam1 at h512: vs pooled not met; vs a random group of equal size not met  (a family claim needs BOTH)
+
+===== R5 (cross-channel conditioning): mv (one D=3 model) vs ci (per-channel), history 512 , D=3 dev systems ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR'] =====
+  pooled: mv vs ci                                           D_stsp : b lower on 4/10, median diff +0.085 CI [-0.04, +0.16] -> not met
+  pooled: mv vs ci                                           D_H    : b lower on 3/10, median diff +0.043 CI [-0.01, +0.06] -> not met
+  pooled: mv vs ci                                           kl_rg  : b lower on 0/10, median diff +0.399 CI [+0.24, +0.72] -> not met
+  pooled: mv vs ci                                           cd_err : b lower on 8/10, median diff -0.035 CI [-0.04, +0.01] -> not met
+  pooled: mv vs ci                                           SWD    : b lower on 0/10, median diff +0.033 CI [+0.02, +0.04] -> not met
+  fam1: mv vs ci                                             D_stsp : b lower on 1/3, median diff +0.040 CI [-0.04, +0.09] -> not met
+  fam1: mv vs ci                                             D_H    : b lower on 1/3, median diff +0.006 CI [-0.06, +0.07] -> not met
+  fam1: mv vs ci                                             kl_rg  : b lower on 0/3, median diff +0.135 CI [+0.10, +1.52] -> not met
+  fam1: mv vs ci                                             cd_err : b lower on 3/3, median diff -0.017 CI [-0.05, -0.02] -> not met
+  fam1: mv vs ci                                             SWD    : b lower on 0/3, median diff +0.049 CI [+0.04, +0.06] -> not met
+
+===== R6 (the bar): an arm clears it if it is lower than h4_iaaft on D_stsp, D_H, kl_rg AND cd_err on >= 70% of its systems with copy >= 0.5 =====
+  pooled-h32-ci          flatcal : beats h4_iaaft on all four on 0/12 systems
+  pooled-h32-ci          h4cor   : beats h4_iaaft on all four on 0/12 systems
+  pooled-h512-ci         flatcal : beats h4_iaaft on all four on 0/12 systems
+  pooled-h512-ci         h4cor   : beats h4_iaaft on all four on 0/12 systems
+  fam1-h32-ci            flatcal : beats h4_iaaft on all four on 0/5 systems
+  fam1-h32-ci            h4cor   : beats h4_iaaft on all four on 0/5 systems
+  fam1-h512-ci           flatcal : beats h4_iaaft on all four on 0/5 systems
+  fam1-h512-ci           h4cor   : beats h4_iaaft on all four on 0/5 systems
+  rand1-h32-ci           flatcal : beats h4_iaaft on all four on 0/5 systems
+  rand1-h32-ci           h4cor   : beats h4_iaaft on all four on 0/5 systems
+  rand1-h512-ci          flatcal : beats h4_iaaft on all four on 0/5 systems
+  rand1-h512-ci          h4cor   : beats h4_iaaft on all four on 0/5 systems
+  pooled-h512-mv         flatcal : beats h4_iaaft on all four on 0/10 systems
+  pooled-h512-mv         h4cor   : beats h4_iaaft on all four on 0/10 systems
+  fam1-h512-mv           flatcal : beats h4_iaaft on all four on 0/3 systems
+  fam1-h512-mv           h4cor   : beats h4_iaaft on all four on 0/3 systems
+R6 -> NO arm clears the bar (as pre-stated: none expected)
+
+===== R7 (pointwise, chunk 1 only, cached Panda chunk): median MSE ratio vs raw Panda over systems (and the fraction of systems with ratio <= 1.05); tw01/ode01 = gentle refinement at sigma0 0.1; meanread = mean of 16 generator samples =====
+         model   method    vs  med@32  med@64  med@96  med@128  frac_le_1_05_min  n
+ pooled-h32-ci     tw01 panda   1.003   1.007   1.000    0.999             0.750 12
+ pooled-h32-ci    ode01 panda   1.193   1.069   1.053    1.031             0.083 12
+ pooled-h32-ci meanread panda  18.255   8.488   4.740    3.926             0.000 12
+ pooled-h32-ci meanread  hold   0.596   0.651   0.665    0.655             0.750 12
+pooled-h512-ci     tw01 panda   1.002   1.009   1.000    0.999             0.917 12
+pooled-h512-ci    ode01 panda   1.204   1.071   1.060    1.031             0.083 12
+pooled-h512-ci meanread panda  19.654   8.444   4.044    3.375             0.000 12
+pooled-h512-ci meanread  hold   0.631   0.666   0.680    0.673             0.750 12
+   fam1-h32-ci     tw01 panda   1.003   1.003   0.999    1.005             0.800  5
+   fam1-h32-ci    ode01 panda   1.254   1.079   1.054    1.036             0.000  5
+   fam1-h32-ci meanread panda  21.025  16.788   8.177    4.976             0.000  5
+   fam1-h32-ci meanread  hold   0.681   0.635   0.601    0.644             0.800  5
+  fam1-h512-ci     tw01 panda   1.012   1.000   1.000    1.001             0.800  5
+  fam1-h512-ci    ode01 panda   1.248   1.086   1.069    1.037             0.000  5
+  fam1-h512-ci meanread panda  34.390  19.127  10.334    5.799             0.000  5
+  fam1-h512-ci meanread  hold   0.772   0.721   0.619    0.630             0.800  5
+  rand1-h32-ci     tw01 panda   1.011   0.996   1.004    1.001             0.800  5
+  rand1-h32-ci    ode01 panda   1.210   1.069   1.050    1.030             0.000  5
+  rand1-h32-ci meanread panda  18.173  14.987   8.987    5.219             0.000  5
+  rand1-h32-ci meanread  hold   0.568   0.651   0.580    0.649             0.800  5
+ rand1-h512-ci     tw01 panda   1.016   1.002   1.002    1.000             0.800  5
+ rand1-h512-ci    ode01 panda   1.232   1.082   1.056    1.031             0.000  5
+ rand1-h512-ci meanread panda  20.652  15.743   8.874    4.943             0.000  5
+ rand1-h512-ci meanread  hold   0.601   0.663   0.584    0.640             0.800  5
+pooled-h512-mv     tw01 panda   1.008   1.014   1.005    0.999             0.700 10
+pooled-h512-mv    ode01 panda   1.245   1.107   1.060    1.046             0.200 10
+pooled-h512-mv meanread panda  27.860  15.138   7.072    4.859             0.000 10
+pooled-h512-mv meanread  hold   0.661   0.698   0.715    0.704             0.700 10
+  fam1-h512-mv     tw01 panda   1.025   1.025   1.029    1.026             0.667  3
+  fam1-h512-mv    ode01 panda   1.283   1.144   1.119    1.104             0.000  3
+  fam1-h512-mv meanread panda  35.572  20.448  12.912    8.871             0.000  3
+  fam1-h512-mv meanread  hold   0.575   0.672   0.651    0.653             0.667  3
+
+R7 do-no-harm check (gentle refinement, >= 70% of systems with ratio <= 1.05 at EVERY h): pooled-h32-ci/tw01: PASS; pooled-h32-ci/ode01: fail; pooled-h512-ci/tw01: PASS; pooled-h512-ci/ode01: fail; fam1-h32-ci/tw01: PASS; fam1-h32-ci/ode01: fail; fam1-h512-ci/tw01: PASS; fam1-h512-ci/ode01: fail; rand1-h32-ci/tw01: PASS; rand1-h32-ci/ode01: fail; rand1-h512-ci/tw01: PASS; rand1-h512-ci/ode01: fail; pooled-h512-mv/tw01: PASS; pooled-h512-mv/ode01: fail; fam1-h512-mv/tw01: fail; fam1-h512-mv/ode01: fail
+R7 mean read-out vs Panda at h=128 (a ratio < 1 would be a pointwise GAIN from a generator's mean): {'pooled-h32-ci': 3.926, 'pooled-h512-ci': 3.375, 'fam1-h32-ci': 4.976, 'fam1-h512-ci': 5.799, 'rand1-h32-ci': 5.219, 'rand1-h512-ci': 4.943, 'pooled-h512-mv': 4.859, 'fam1-h512-mv': 8.871}
+
+===== R8 (reviewer's objection): purpose-trained NVAR on the same data vs the best model arm (D_stsp) =====
+  in-family systems of fam1: nvar-fam1    minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +0.85 nat; NVAR lower on 1/3
+  in-family systems of fam1: nvar-pooled  minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +2.32 nat; NVAR lower on 1/3
+  in-family systems of fam1: nvar-sys     minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +0.35 nat; NVAR lower on 0/1
+  in-family systems of fam1: nvar_noisy   minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +2.56 nat; NVAR lower on 0/3
+
+===== medians over systems (seed-averaged model arms; lower is better except copy ~ not 1) =====
+-- in-family dev systems of fam1 (5 systems)
+                                  n  D_stsp    D_H   kl_rg  cd_err    SWD    copy  nrmse128
+panda                           5.0  11.207  0.243  57.151   0.918    NaN   4.746     0.401
+iaaft (multichannel)            5.0   7.398  0.066   1.031   0.386    NaN   6.041     1.407
+h4_iaaft (the bar)              5.0   7.219  0.063   1.072   0.394  0.109   5.968     0.401
+h4_iaaft, independent channels  5.0   7.340  0.065   1.921   0.515  0.161  10.284     0.401
+floor (real trajectory)         5.0   2.138  0.023   0.130   0.042  0.055   1.029     1.382
+nvar-pooled                     3.0  10.717  0.332   4.447   1.127  0.322  13.492     1.469
+nvar-sys                        1.0   7.901  0.243   2.008   0.980  0.449   5.914     1.297
+nvar-fam1                       3.0   9.303  0.334   2.025   1.055  0.295  12.456     1.404
+pooled-h32-ci_flatcal           5.0   7.607  0.346   2.562   0.507  0.257  11.171     1.551
+pooled-h32-ci_h4cor             5.0   7.410  0.338   2.870   0.464  0.246  10.221     0.401
+pooled-h512-ci_flatcal          5.0   7.631  0.335   2.013   0.531  0.233  11.880     1.519
+pooled-h512-ci_h4cor            5.0   7.296  0.322   2.906   0.454  0.237  10.796     0.401
+fam1-h32-ci_flatcal             5.0   7.607  0.418   1.621   0.500  0.190  13.115     1.386
+fam1-h32-ci_h4cor               5.0   7.302  0.391   1.707   0.457  0.207  13.323     0.401
+fam1-h512-ci_flatcal            5.0   7.569  0.408   1.579   0.535  0.177  13.437     1.278
+fam1-h512-ci_h4cor              5.0   7.328  0.390   1.647   0.510  0.171  13.579     0.401
+rand1-h32-ci_flatcal            5.0   7.661  0.332   2.601   0.515  0.250  11.214     1.520
+rand1-h32-ci_h4cor              5.0   7.661  0.324   3.865   0.437  0.270  10.700     0.401
+rand1-h512-ci_flatcal           5.0   7.940  0.322   2.327   0.540  0.260  10.762     1.496
+rand1-h512-ci_h4cor             5.0   7.829  0.314   2.647   0.452  0.262  10.545     0.401
+pooled-h512-mv_flatcal          3.0   7.555  0.462   1.522   0.222  0.260  12.531     1.682
+pooled-h512-mv_h4cor            3.0   7.512  0.425   1.435   0.222  0.253  12.009     0.353
+fam1-h512-mv_flatcal            3.0   7.657  0.422   1.135   0.213  0.222  12.961     1.326
+fam1-h512-mv_h4cor              3.0   7.546  0.392   1.117   0.237  0.218  12.975     0.353
+-- all dev systems (family models only partly present) (12 systems)
+                                   n  D_stsp    D_H   kl_rg  cd_err    SWD    copy  nrmse128
+panda                           12.0  11.691  0.219  59.650   1.598    NaN   6.793     0.514
+iaaft (multichannel)            12.0   7.199  0.067   1.134   0.492    NaN   6.571     1.406
+h4_iaaft (the bar)              12.0   7.132  0.065   1.131   0.487  0.107   6.588     0.514
+h4_iaaft, independent channels  12.0   8.376  0.066   1.714   0.629  0.178  10.574     0.514
+floor (real trajectory)         12.0   1.832  0.021   0.055   0.023  0.029   0.994     1.258
+nvar-pooled                     10.0  10.766  0.608   2.945   1.074  0.292  13.062     1.510
+nvar-sys                         6.0   9.165  0.277   2.868   0.760  0.462   6.361     1.441
+nvar-fam1                        3.0   9.303  0.334   2.025   1.055  0.295  12.456     1.404
+pooled-h32-ci_flatcal           12.0   9.203  0.516   2.048   0.646  0.258  11.729     1.588
+pooled-h32-ci_h4cor             12.0   8.434  0.484   2.206   0.630  0.263  11.147     0.514
+pooled-h512-ci_flatcal          12.0   9.103  0.511   2.006   0.665  0.236  12.117     1.548
+pooled-h512-ci_h4cor            12.0   8.483  0.476   2.022   0.640  0.247  11.555     0.514
+fam1-h32-ci_flatcal             12.0   9.061  0.500   1.694   0.675  0.199  12.626     1.387
+fam1-h32-ci_h4cor                5.0   7.302  0.391   1.707   0.457  0.207  13.323     0.401
+fam1-h512-ci_flatcal            12.0   9.083  0.464   1.669   0.687  0.196  12.615     1.337
+fam1-h512-ci_h4cor               5.0   7.328  0.390   1.647   0.510  0.171  13.579     0.401
+rand1-h32-ci_flatcal             5.0   7.661  0.332   2.601   0.515  0.250  11.214     1.520
+rand1-h32-ci_h4cor               5.0   7.661  0.324   3.865   0.437  0.270  10.700     0.401
+rand1-h512-ci_flatcal            5.0   7.940  0.322   2.327   0.540  0.260  10.762     1.496
+rand1-h512-ci_h4cor              5.0   7.829  0.314   2.647   0.452  0.262  10.545     0.401
+pooled-h512-mv_flatcal          10.0   9.448  0.618   2.252   0.585  0.260  12.447     1.602
+pooled-h512-mv_h4cor            10.0   8.568  0.576   2.067   0.568  0.279  12.064     0.401
+fam1-h512-mv_flatcal            10.0   9.474  0.537   1.844   0.598  0.231  12.539     1.317
+fam1-h512-mv_h4cor               3.0   7.546  0.392   1.117   0.237  0.218  12.975     0.353

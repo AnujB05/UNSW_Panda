@@ -1,0 +1,70 @@
+[26-11-2026  7:48:51.72] chaos lane start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0168   |first step - last context| 0.0683
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0150   |first step - last context| 0.0700
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0150; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.12 s per call (D=3)
+  [panda chain] T1: computed in 199s
+  [ref] T1 done
+[data] C: train 12000 (sha 65361264d6) stop 2000 (sha b11f8ed18f)
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+
+=== RO_S_C_s0: params 248176 types ['C'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\lane_chaos.py:186: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = ro_forward(arm, g, xb, yb, tb, arm.net); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [RO_S_C_s0] step 500 train 0.7544 | held-out chained L1 0.8272 | best 500 | 428s
+    [RO_S_C_s0] step 1000 train 0.7364 | held-out chained L1 0.8306 | best 500 | 822s
+    [RO_S_C_s0] step 1500 train 0.7188 | held-out chained L1 0.8321 | best 500 | 1210s
+  [roll] RO_S_C s0 on T1: 2s
+  [panda RP] C train: 2000 windows x 3 chunks in 257s
+  [panda RP] C stop: 400 windows x 3 chunks in 52s
+
+=== RP_S_C_s0: params 248176 types ['C'] ===
+    [RP_S_C_s0] step 500 train 0.6687 | held-out L1 0.6849 per-type [0.6849] | best 500 | 126s
+    [RP_S_C_s0] step 1000 train 0.6671 | held-out L1 0.6873 per-type [0.6873] | best 500 | 252s
+    [RP_S_C_s0] step 1500 train 0.6473 | held-out L1 0.6949 per-type [0.6949] | best 500 | 373s
+  [roll] RP_S_C s0 on T1: 112s
+
+=== RPG_S_C_s0: params 248176 types ['C'] ===
+    [RPG_S_C_s0] step 500 train 0.6596 | held-out L1 0.7307 per-type [0.7307] | best 500 | 123s
+    [RPG_S_C_s0] step 1000 train 0.6355 | held-out L1 0.7351 per-type [0.7351] | best 500 | 247s
+    [RPG_S_C_s0] step 1500 train 0.5853 | held-out L1 0.7612 per-type [0.7612] | best 500 | 371s
+  [roll] RPG_S_C s0 on T1: 109s
+
+=== RO_S_C_s1: params 248176 types ['C'] ===
+    [RO_S_C_s1] step 500 train 0.7506 | held-out chained L1 0.8275 | best 500 | 371s
+    [RO_S_C_s1] step 1000 train 0.7339 | held-out chained L1 0.8308 | best 500 | 738s
+    [RO_S_C_s1] step 1500 train 0.7155 | held-out chained L1 0.8339 | best 500 | 1117s
+  [roll] RO_S_C s1 on T1: 2s
+
+=== RP_S_C_s1: params 248176 types ['C'] ===
+    [RP_S_C_s1] step 500 train 0.6693 | held-out L1 0.6853 per-type [0.6853] | best 500 | 129s
+    [RP_S_C_s1] step 1000 train 0.6627 | held-out L1 0.6882 per-type [0.6882] | best 500 | 254s
+    [RP_S_C_s1] step 1500 train 0.6553 | held-out L1 0.6983 per-type [0.6983] | best 500 | 376s
+  [roll] RP_S_C s1 on T1: 110s
+
+=== RPG_S_C_s1: params 248176 types ['C'] ===
+    [RPG_S_C_s1] step 500 train 0.6699 | held-out L1 0.7549 per-type [0.7549] | best 500 | 127s
+    [RPG_S_C_s1] step 1000 train 0.6292 | held-out L1 0.7394 per-type [0.7394] | best 1000 | 258s
+    [RPG_S_C_s1] step 1500 train 0.5869 | held-out L1 0.7712 per-type [0.7712] | best 1000 | 385s
+    [RPG_S_C_s1] step 2000 train 0.5392 | held-out L1 0.7974 per-type [0.7974] | best 1000 | 513s
+  [roll] RPG_S_C s1 on T1: 110s
+
+=== NP_S_C_s0: params 248176 types ['C'] ===
+    [NP_S_C_s0] step 500 train 0.7093 | held-out L1 0.8076 per-type [0.8076] | best 500 | 132s
+    [NP_S_C_s0] step 1000 train 0.6921 | held-out L1 0.8062 per-type [0.8062] | best 1000 | 266s
+    [NP_S_C_s0] step 1500 train 0.6617 | held-out L1 0.8004 per-type [0.8004] | best 1500 | 395s
+    [NP_S_C_s0] step 2000 train 0.6317 | held-out L1 0.7999 per-type [0.7999] | best 2000 | 527s
+    [NP_S_C_s0] step 2500 train 0.6116 | held-out L1 0.8063 per-type [0.8063] | best 2000 | 656s
+    [NP_S_C_s0] step 3000 train 0.5836 | held-out L1 0.8130 per-type [0.813] | best 2000 | 792s
+  [roll] NP_S_C s0 on T1: 2s
+chaos lane DONE (no summary; analyse lane_rows.csv offline)
+[26-11-2026  9:25:01.18] chaos lane DONE 

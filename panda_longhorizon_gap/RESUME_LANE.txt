@@ -1,0 +1,6 @@
+RESUME NOTES (written 2026-11-25 ~06:50 UTC)
+State: results_confirm13\lane\ holds lane_rows.csv (references + finished arms), ck\ (finished checkpoints: RO_S_E_s0, RO_S_W_s0), panda_chain_*.npy.
+Finished: RO_S_E_s0, RO_S_W_s0 (rollouts scored).  In progress when written: RO_P_s0 (pooled, no checkpoint until it finishes).
+Resume: run_lane.bat re-runs lane.py; it skips finished (arm, seed, dataset) rows and loads checkpoints.
+Newer plan (adds Panda-in-loop shapes RP/RPG/RPS, seed-major order) is lane_v3.py (md5 47d3df3df8ab50f87742b5f798bc276a). Only after the dry test passes: copy lane_v3.py over lane.py, then run_lane.bat.
+Pre-registration: project doc claude/Lane-specialist-longhorizon-ETT-weather-preregistration-2026-11-25.md

@@ -1,0 +1,72 @@
+======== confirm13 read-out (dev systems only; one seed; test split untouched) ========
+
+--- P1: does the full-context generator USE its context beyond spectrum+marginal? (L1ch no forecast; CRPS ratios, lower = better; <= 0.9 on >= 70% = yes)
+  L1ch / IAAFT surrogate (no-information null)                           k=1  h=32  median ratio 1.003 | <= 0.9: 17% | >= 1.11: 8% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=1  h=32  median ratio 0.980 | <= 0.9: 17% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=1  h=128 median ratio 1.035 | <= 0.9: 0% | >= 1.11: 8% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=1  h=128 median ratio 0.983 | <= 0.9: 8% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=16 h=32  median ratio 1.004 | <= 0.9: 25% | >= 1.11: 0% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=16 h=32  median ratio 0.985 | <= 0.9: 17% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=16 h=128 median ratio 1.035 | <= 0.9: 8% | >= 1.11: 25% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=16 h=128 median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+P1 reading (k=1, h=32): NOT shown to use context beyond the nulls (at least one null is within 10% on > 30% of systems)
+
+--- P2: does the forecast-conditioned model USE the forecast? (true vs shuffled forecast; vs no forecast)
+  L2ch true ar fc / shuffled ar fc                                       k=1  h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=1  h=32  median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=1  h=128 median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=1  h=128 median ratio 0.992 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=16 h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=16 h=32  median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=16 h=128 median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=16 h=128 median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true panda fc / shuffled panda fc                                 k=1  h=32  median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with panda fc / same net without fc                               k=1  h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true panda fc / shuffled panda fc                                 k=1  h=128 median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with panda fc / same net without fc                               k=1  h=128 median ratio 0.995 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+
+--- P3: does the posterior ADD skill over the forecast it was given? (MAE of the 16-sample mean / MAE of the input forecast; <= 1.0 = no harm, gain <= 0.95, harm >= 1.05)
+  L2ch|ar mean read-out / ar                                             k=1  h=32  median ratio 1.340 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=1  h=128 median ratio 1.138 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=16 h=32  median ratio 1.589 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=16 h=128 median ratio 1.197 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|panda mean read-out / panda                                       k=1  h=32  median ratio 5.480 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|panda mean read-out / panda                                       k=1  h=128 median ratio 2.786 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  (and L1ch, no forecast at all, vs ridge-AR and vs hold:)
+  L1ch|nofc mean read-out / ar                                           k=1  h=32  median ratio 1.339 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=1  h=32  median ratio 0.860 | <= 0.95: 67% | >= 1.05: 17% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=1  h=128 median ratio 1.140 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=1  h=128 median ratio 0.901 | <= 0.95: 75% | >= 1.05: 0% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=16 h=32  median ratio 1.604 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=16 h=32  median ratio 0.939 | <= 0.95: 58% | >= 1.05: 25% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=16 h=128 median ratio 1.188 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=16 h=128 median ratio 0.852 | <= 0.95: 75% | >= 1.05: 8% (n=12)
+
+--- P4: whitening (L3ch vs L2ch)
+  L3ch|ar / L2ch|ar  (CRPS)                                              k=1  h=128 median ratio 1.084 | <= 0.95: 0% | >= 1.05: 67% (n=12)
+  L3ch|ar / L2ch|ar  (CRPS)                                              k=16 h=128 median ratio 1.081 | <= 0.95: 0% | >= 1.05: 67% (n=12)
+  rollout D_H  L3ch_h4 / L2ch_h4: median 1.187, <= 0.7 on 0% (n=12)
+  rollout D_stsp L3ch_h4 minus L2ch_h4: median -0.02 nat, lower by >= 0.5 on 0%
+
+--- P5: training distribution (L2mx vs L2ch)
+  L2mx|ar / L2ch|ar on CHAOTIC dev (<= 1.05 = no harm)                   k=1  h=128 median ratio 1.008 | <= 1.05: 100% | >= 0.95: 100% (n=12)
+  L2mx|ar / L2ch|ar on CHAOTIC dev (<= 1.05 = no harm)                   k=16 h=128 median ratio 1.003 | <= 1.05: 100% | >= 0.95: 100% (n=12)
+  ETT ETTh1: MAE h128  hold 0.616 ar 0.555 panda 0.493 | L2ch|panda 0.573 L2mx|panda 0.579 | L2ch|panda_shuf 0.573 L2mx|panda_shuf 0.579 | CRPS L2ch 0.382 L2mx 0.380 surr 0.386
+  ETT ETTh2: MAE h128  hold 0.467 ar 0.376 panda 0.417 | L2ch|panda 0.414 L2mx|panda 0.413 | L2ch|panda_shuf 0.415 L2mx|panda_shuf 0.414 | CRPS L2ch 0.279 L2mx 0.278 surr 0.308
+  ETT ETTm1: MAE h128  hold 0.628 ar 0.525 panda 0.455 | L2ch|panda 0.579 L2mx|panda 0.585 | L2ch|panda_shuf 0.580 L2mx|panda_shuf 0.586 | CRPS L2ch 0.378 L2mx 0.378 surr 0.400
+  ETT ETTm2: MAE h128  hold 0.371 ar 0.311 panda 0.301 | L2ch|panda 0.334 L2mx|panda 0.333 | L2ch|panda_shuf 0.336 L2mx|panda_shuf 0.335 | CRPS L2ch 0.220 L2mx 0.220 surr 0.241
+  E1 do-no-harm on ETT: L2ch|panda MAE / Panda MAE at h128: 1.161, 0.992, 1.272, 1.109  (rule: <= 1.05 on >= 3 of 4)
+  E1 do-no-harm on ETT: L2mx|panda MAE / Panda MAE at h128: 1.174, 0.991, 1.285, 1.108  (rule: <= 1.05 on >= 3 of 4)
+
+--- P6: closed-loop distribution metrics vs the bar h4_iaaft (rule: lower than h4_iaaft on D_stsp, D_H, kl_rg AND cd_err on >= 70% of systems, copy >= 0.5)
+  v4_L1ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.912, 'D_H': 0.402, 'kl_rg': 4.316, 'cd_err': 0.853}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.987, 'D_H': 0.381, 'kl_rg': 4.504, 'cd_err': 0.837}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2ch_roll0      clears the bar on 0% of 12 systems | medians {'D_stsp': 10.453, 'D_H': 0.398, 'kl_rg': 3.802, 'cd_err': 0.987}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L3ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 10.144, 'D_H': 0.485, 'kl_rg': 34.68, 'cd_err': 1.032}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2mx_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.989, 'D_H': 0.403, 'kl_rg': 4.396, 'cd_err': 0.876}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+
+--- P7: visible-context length (L1ch; CRPS ratio full 512 / limited; <= 0.95 on >= 70% = long history helps)
+  L1ch 512 visible / only last 32 visible                                k=1  h=128 median ratio 0.838 | <= 0.95: 100% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 128 visible                               k=1  h=128 median ratio 0.960 | <= 0.95: 42% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 32 visible                                k=16 h=128 median ratio 0.860 | <= 0.95: 92% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 128 visible                               k=16 h=128 median ratio 0.961 | <= 0.95: 25% | >= 1.05: 0% (n=12)

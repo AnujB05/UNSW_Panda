@@ -1,0 +1,261 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 7s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 14s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.14 s per call (D=3)
+ETTh1: done in 267s, 112 series
+ETTh2: done in 219s, 112 series
+ETTm1: done in 222s, 112 series
+ETTm2: done in 235s, 112 series
+SYN: done in 611s, 288 series
+
+===== ETT MAE (train-standardised), horizon 96 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.556  0.394  0.595  0.390
+RCm_A2     0.573  0.381  0.546  0.341
+RCm_A3     0.624  0.430  0.548  0.424
+R_A1       0.556  0.394  0.595  0.390
+R_A2       0.575  0.381  0.547  0.340
+R_A3       0.618  0.429  0.550  0.427
+R_ens      0.532  0.368  0.475  0.345
+W2m_A1     0.635  0.427  0.632  0.428
+W2m_A2     0.592  0.396  0.515  0.357
+W2m_A3     0.593  0.411  0.548  0.401
+ar         0.538  0.358  0.465  0.317
+hold       0.708  0.415  0.592  0.316
+iaaft_ctx  0.754  0.465  0.671  0.507
+panda      0.437  0.370  0.380  0.330
+smean      0.385  0.345  0.364  0.369
+snaive     0.473  0.361  0.364  0.303
+
+===== ETT MAE (train-standardised), horizon 192 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.576  0.400  0.638  0.406
+RCm_A2     0.586  0.400  0.612  0.381
+RCm_A3     0.628  0.424  0.607  0.428
+R_A1       0.576  0.401  0.638  0.406
+R_A2       0.587  0.400  0.612  0.381
+R_A3       0.622  0.425  0.609  0.431
+R_ens      0.552  0.376  0.541  0.368
+W2m_A1     0.629  0.427  0.678  0.432
+W2m_A2     0.594  0.401  0.569  0.394
+W2m_A3     0.592  0.403  0.576  0.404
+ar         0.555  0.364  0.519  0.362
+hold       0.713  0.429  0.652  0.359
+iaaft_ctx  0.744  0.472  0.702  0.492
+panda      0.461  0.380  0.439  0.357
+smean      0.401  0.355  0.374  0.365
+snaive     0.484  0.370  0.404  0.349
+
+===== ETT MAE (train-standardised), horizon 336 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.596  0.423  0.649  0.411
+RCm_A2     0.617  0.437  0.659  0.400
+RCm_A3     0.620  0.436  0.636  0.430
+R_A1       0.596  0.423  0.650  0.412
+R_A2       0.619  0.434  0.659  0.400
+R_A3       0.614  0.435  0.642  0.433
+R_ens      0.562  0.397  0.560  0.374
+W2m_A1     0.613  0.440  0.689  0.429
+W2m_A2     0.595  0.430  0.605  0.412
+W2m_A3     0.593  0.416  0.593  0.404
+ar         0.565  0.386  0.545  0.390
+hold       0.715  0.455  0.674  0.396
+iaaft_ctx  0.746  0.496  0.724  0.476
+panda      0.487  0.407  0.497  0.377
+smean      0.410  0.380  0.390  0.368
+snaive     0.486  0.408  0.436  0.382
+
+===== ETT MAE (train-standardised), horizon 720 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.604  0.468  0.634  0.446
+RCm_A2     0.707  0.496  0.709  0.444
+RCm_A3     0.636  0.481  0.634  0.452
+R_A1       0.604  0.470  0.636  0.448
+R_A2       0.706  0.493  0.712  0.442
+R_A3       0.629  0.481  0.642  0.455
+R_ens      0.588  0.445  0.565  0.410
+W2m_A1     0.611  0.485  0.676  0.452
+W2m_A2     0.620  0.487  0.630  0.455
+W2m_A3     0.609  0.466  0.598  0.433
+ar         0.591  0.439  0.557  0.436
+hold       0.729  0.490  0.688  0.454
+iaaft_ctx  0.768  0.549  0.742  0.508
+panda      0.559  0.464  0.555  0.420
+smean      0.439  0.430  0.422  0.404
+snaive     0.513  0.447  0.465  0.423
+
+===== ETT MSE (train-standardised), horizon 96 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.723  0.352  0.925  0.355
+RCm_A2     0.779  0.348  0.827  0.294
+RCm_A3     0.864  0.398  0.759  0.427
+R_A1       0.724  0.352  0.926  0.355
+R_A2       0.782  0.348  0.831  0.294
+R_A3       0.863  0.397  0.763  0.436
+R_ens      0.678  0.312  0.581  0.291
+W2m_A1     0.896  0.395  1.050  0.432
+W2m_A2     0.808  0.356  0.699  0.303
+W2m_A3     0.774  0.362  0.687  0.385
+ar         0.623  0.305  0.543  0.251
+hold       1.096  0.415  1.126  0.268
+iaaft_ctx  1.321  0.492  1.165  0.615
+panda      0.460  0.329  0.372  0.308
+smean      0.387  0.291  0.344  0.335
+snaive     0.614  0.339  0.405  0.262
+
+===== ETT MSE (train-standardised), horizon 192 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.770  0.353  1.015  0.376
+RCm_A2     0.783  0.358  0.990  0.343
+RCm_A3     0.868  0.384  0.867  0.431
+R_A1       0.772  0.353  1.017  0.376
+R_A2       0.781  0.356  0.993  0.342
+R_A3       0.866  0.385  0.872  0.439
+R_ens      0.702  0.311  0.712  0.321
+W2m_A1     0.882  0.384  1.155  0.430
+W2m_A2     0.802  0.354  0.828  0.365
+W2m_A3     0.760  0.343  0.752  0.387
+ar         0.648  0.299  0.648  0.352
+hold       1.109  0.428  1.268  0.345
+iaaft_ctx  1.274  0.496  1.228  0.592
+panda      0.487  0.324  0.480  0.326
+smean      0.416  0.296  0.343  0.331
+snaive     0.624  0.346  0.455  0.348
+
+===== ETT MSE (train-standardised), horizon 336 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.830  0.387  1.022  0.400
+RCm_A2     0.810  0.416  1.160  0.369
+RCm_A3     0.830  0.399  0.918  0.434
+R_A1       0.832  0.387  1.027  0.401
+R_A2       0.812  0.409  1.160  0.369
+R_A3       0.828  0.399  0.931  0.441
+R_ens      0.694  0.340  0.742  0.338
+W2m_A1     0.830  0.405  1.153  0.437
+W2m_A2     0.786  0.397  0.888  0.409
+W2m_A3     0.753  0.359  0.776  0.391
+ar         0.655  0.326  0.687  0.434
+hold       1.103  0.463  1.271  0.429
+iaaft_ctx  1.297  0.535  1.259  0.563
+panda      0.509  0.360  0.586  0.357
+smean      0.422  0.326  0.381  0.350
+snaive     0.603  0.401  0.530  0.419
+
+===== ETT MSE (train-standardised), horizon 720 =====
+grp        ETTh1  ETTh2  ETTm1  ETTm2
+arm                                  
+RCm_A1     0.817  0.463  0.946  0.458
+RCm_A2     0.988  0.508  1.243  0.441
+RCm_A3     0.843  0.471  0.892  0.459
+R_A1       0.821  0.466  0.957  0.462
+R_A2       0.976  0.501  1.272  0.437
+R_A3       0.836  0.471  0.908  0.466
+R_ens      0.719  0.412  0.734  0.392
+W2m_A1     0.785  0.485  1.062  0.470
+W2m_A2     0.824  0.485  0.929  0.477
+W2m_A3     0.768  0.447  0.776  0.430
+ar         0.692  0.406  0.696  0.530
+hold       1.127  0.510  1.257  0.521
+iaaft_ctx  1.343  0.642  1.302  0.609
+panda      0.633  0.448  0.710  0.411
+smean      0.447  0.400  0.452  0.394
+snaive     0.647  0.455  0.592  0.476
+
+===== N1/N2/N3 read-out (ETT) =====
+  h  96 R_A1     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.06, 1.56, 1.18]
+  h  96 W2m_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.45, 1.16, 1.66, 1.3]
+  h  96 RCm_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.06, 1.56, 1.18]
+  h  96 R_A2     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.32, 1.03, 1.44, 1.03]
+  h  96 W2m_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.36, 1.07, 1.36, 1.08]
+  h  96 RCm_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.31, 1.03, 1.44, 1.03]
+  h  96 R_A3     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.41, 1.16, 1.45, 1.3]
+  h  96 W2m_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.36, 1.11, 1.44, 1.22]
+  h  96 RCm_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.43, 1.16, 1.44, 1.28]
+  h  96 R_ens    beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.22, 0.99, 1.25, 1.05]
+  h 192 R_A1     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.25, 1.06, 1.45, 1.14]
+  h 192 W2m_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.36, 1.12, 1.54, 1.21]
+  h 192 RCm_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.25, 1.05, 1.45, 1.13]
+  h 192 R_A2     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.05, 1.39, 1.07]
+  h 192 W2m_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.29, 1.06, 1.29, 1.1]
+  h 192 RCm_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.05, 1.39, 1.07]
+  h 192 R_A3     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.35, 1.12, 1.39, 1.2]
+  h 192 W2m_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.28, 1.06, 1.31, 1.13]
+  h 192 RCm_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.36, 1.12, 1.38, 1.2]
+  h 192 R_ens    beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.2, 0.99, 1.23, 1.03]
+  h 336 R_A1     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.22, 1.04, 1.31, 1.09]
+  h 336 W2m_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.26, 1.08, 1.39, 1.14]
+  h 336 RCm_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.22, 1.04, 1.31, 1.09]
+  h 336 R_A2     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.06, 1.33, 1.06]
+  h 336 W2m_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.22, 1.06, 1.22, 1.09]
+  h 336 RCm_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.07, 1.33, 1.06]
+  h 336 R_A3     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.26, 1.07, 1.29, 1.15]
+  h 336 W2m_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.22, 1.02, 1.19, 1.07]
+  h 336 RCm_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.07, 1.28, 1.14]
+  h 336 R_ens    beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.15, 0.98, 1.13, 0.99]
+  h 720 R_A1     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.08, 1.01, 1.15, 1.06]
+  h 720 W2m_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.09, 1.04, 1.22, 1.08]
+  h 720 RCm_A1   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.08, 1.01, 1.14, 1.06]
+  h 720 R_A2     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.26, 1.06, 1.28, 1.05]
+  h 720 W2m_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.11, 1.05, 1.14, 1.08]
+  h 720 RCm_A2   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.27, 1.07, 1.28, 1.06]
+  h 720 R_A3     beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.13, 1.04, 1.16, 1.08]
+  h 720 W2m_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.09, 1.01, 1.08, 1.03]
+  h 720 RCm_A3   beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.14, 1.04, 1.14, 1.07]
+  h 720 R_ens    beats all 4 cheap baselines on 0/4 [] | ratio to Panda per set [1.05, 0.96, 1.02, 0.98]
+  h96 baselines/Panda/surrogate ratio to Panda: hold [1.62, 1.12, 1.56, 0.96]  ar [1.23, 0.97, 1.22, 0.96]  snaive [1.08, 0.98, 0.96, 0.92]  smean [0.88, 0.93, 0.96, 1.12]  iaaft_ctx [1.73, 1.26, 1.76, 1.54]
+  h192 baselines/Panda/surrogate ratio to Panda: hold [1.54, 1.13, 1.48, 1.0]  ar [1.2, 0.96, 1.18, 1.01]  snaive [1.05, 0.97, 0.92, 0.98]  smean [0.87, 0.94, 0.85, 1.02]  iaaft_ctx [1.61, 1.24, 1.6, 1.38]
+  h336 baselines/Panda/surrogate ratio to Panda: hold [1.47, 1.12, 1.36, 1.05]  ar [1.16, 0.95, 1.1, 1.03]  snaive [1.0, 1.0, 0.88, 1.01]  smean [0.84, 0.93, 0.79, 0.98]  iaaft_ctx [1.53, 1.22, 1.46, 1.26]
+  h720 baselines/Panda/surrogate ratio to Panda: hold [1.3, 1.06, 1.24, 1.08]  ar [1.06, 0.95, 1.0, 1.04]  snaive [0.92, 0.96, 0.84, 1.01]  smean [0.79, 0.93, 0.76, 0.96]  iaaft_ctx [1.37, 1.18, 1.34, 1.21]
+
+===== N4 (synthetic regular systems): R tag-median vs min(ar, panda) =====
+  h96: R<=min(ar,panda) on 0/24; R<=all cheap baselines + panda on 0/24
+  h192: R<=min(ar,panda) on 0/24; R<=all cheap baselines + panda on 0/24
+  h336: R<=min(ar,panda) on 0/24; R<=all cheap baselines + panda on 0/24
+  h720: R<=min(ar,panda) on 0/24; R<=all cheap baselines + panda on 0/24
+
+  SYN median MAE over systems h336:
+arm  RCm_A1  RCm_A2  RCm_A3   R_A1   R_A2   R_A3  R_ens  W2m_A1  W2m_A2  W2m_A3     ar   hold  iaaft_ctx  panda  smean  snaive
+mae   1.104   1.028   0.995  1.106  1.023  0.997  0.931   1.097   0.934   0.933  0.409  1.153      1.199  0.111  0.237   0.236
+
+  SYN median MAE over systems h720:
+arm  RCm_A1  RCm_A2  RCm_A3   R_A1   R_A2   R_A3  R_ens  W2m_A1  W2m_A2  W2m_A3   ar   hold  iaaft_ctx  panda  smean  snaive
+mae   1.054   1.036   0.991  1.059  1.025  0.989  0.916    1.03   0.931   0.929  0.6  1.168      1.168  0.248  0.381   0.293
+nc done
+-------- cell 4 ok in 1562s
+ALL CELLS OK

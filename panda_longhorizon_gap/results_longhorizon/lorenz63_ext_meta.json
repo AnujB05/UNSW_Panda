@@ -1,0 +1,96 @@
+{
+ "system": "lorenz63",
+ "dt": 0.01,
+ "lam": 0.9052572350002916,
+ "cfg": {
+  "L": 128,
+  "H": 32,
+  "K_LONG": 28,
+  "N_TRAIN": 150,
+  "N_VAL": 8,
+  "N_TEST": 32,
+  "N_REF": 12,
+  "N_CAL": 8,
+  "EDM_STEPS": 10000,
+  "THER_STEPS": 4000,
+  "N_COR_SEEDS": 3,
+  "SIGMA_GRID": [
+   0.6,
+   1.0
+  ],
+  "THER_STOPS": [
+   0,
+   10
+  ],
+  "H0": 4,
+  "TAIL_STEPS": 2048,
+  "KL_SIGMA": 0.3,
+  "PARROT_E": 5,
+  "DYNABASE_ALPHA": 1.006,
+  "PARROT_E_GRID": [
+   3,
+   5,
+   8,
+   12
+  ],
+  "DYNABASE_GRID": [
+   1.0,
+   1.003,
+   1.006,
+   1.012
+  ],
+  "NOISE_GRID": [
+   0.05,
+   0.15,
+   0.3
+  ],
+  "WIDE_SIGMA": [
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "SWEEP": [
+   0.3,
+   0.6,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "PARROT_E_WIDE": [
+   3,
+   5,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "DYNABASE_WIDE": [
+   0.99,
+   0.995,
+   1.0,
+   1.003,
+   1.006,
+   1.012
+  ],
+  "SIG_ALONE": 5.0,
+  "LATE_H0S": [
+   1,
+   8
+  ],
+  "CROSS": true,
+  "CROSS_STEPS": 6000,
+  "CROSS_POOL": [
+   "lorenz63",
+   "halvorsen14",
+   "chen"
+  ]
+ },
+ "selected": {
+  "sigma_w": 3.0,
+  "parrot_E": 24,
+  "dynabase_alpha": 0.995
+ },
+ "wall_s": 3713.496591567993
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "name": "vdp_mu1",
+  "base": "vdp_mu1",
+  "lam": 0.0012882874820569715,
+  "lam_period": 0.00863152612978171,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "vdp_mu1_obsnoise5",
+  "base": "vdp_mu1",
+  "lam": 0.0012882874820569715,
+  "lam_period": 0.00863152612978171,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "vdp_mu1_obsnoise20",
+  "base": "vdp_mu1",
+  "lam": 0.0012882874820569715,
+  "lam_period": 0.00863152612978171,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "vdp_mu4",
+  "base": "vdp_mu4",
+  "lam": -0.0012670987573864215,
+  "lam_period": -0.013938086331250637,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "vdp_mu4_obsnoise5",
+  "base": "vdp_mu4",
+  "lam": -0.0012670987573864215,
+  "lam_period": -0.013938086331250637,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "vdp_mu4_obsnoise20",
+  "base": "vdp_mu4",
+  "lam": -0.0012670987573864215,
+  "lam_period": -0.013938086331250637,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "brusselator",
+  "base": "brusselator",
+  "lam": 0.500775740399977,
+  "lam_period": 3.505430182799839,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.0,
+  "regular": false
+ },
+ {
+  "name": "brusselator_obsnoise5",
+  "base": "brusselator",
+  "lam": 0.500775740399977,
+  "lam_period": 3.505430182799839,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.05,
+  "regular": false
+ },
+ {
+  "name": "brusselator_obsnoise20",
+  "base": "brusselator",
+  "lam": 0.500775740399977,
+  "lam_period": 3.505430182799839,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.2,
+  "regular": false
+ },
+ {
+  "name": "fhn_osc",
+  "base": "fhn_osc",
+  "lam": -0.000981251493834265,
+  "lam_period": -0.0392500597533706,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "fhn_osc_obsnoise5",
+  "base": "fhn_osc",
+  "lam": -0.000981251493834265,
+  "lam_period": -0.0392500597533706,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "fhn_osc_obsnoise20",
+  "base": "fhn_osc",
+  "lam": -0.000981251493834265,
+  "lam_period": -0.0392500597533706,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "lotka_volterra3",
+  "base": "lotka_volterra3",
+  "lam": 0.007524989981490219,
+  "lam_period": 0.048912434879686426,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "lotka_volterra3_obsnoise5",
+  "base": "lotka_volterra3",
+  "lam": 0.007524989981490219,
+  "lam_period": 0.048912434879686426,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "lotka_volterra3_obsnoise20",
+  "base": "lotka_volterra3",
+  "lam": 0.007524989981490219,
+  "lam_period": 0.048912434879686426,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "coupled_osc",
+  "base": "coupled_osc",
+  "lam": 3.09410486163866e-05,
+  "lam_period": 0.0001856462916983196,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "coupled_osc_obsnoise5",
+  "base": "coupled_osc",
+  "lam": 3.09410486163866e-05,
+  "lam_period": 0.0001856462916983196,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "coupled_osc_obsnoise20",
+  "base": "coupled_osc",
+  "lam": 3.09410486163866e-05,
+  "lam_period": 0.0001856462916983196,
+  "ppp": 40,
+  "D": 2,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "lorenz_rho100",
+  "base": "lorenz_rho100",
+  "lam": 0.14040595697346853,
+  "lam_period": 0.11232476557877483,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.0,
+  "regular": false
+ },
+ {
+  "name": "lorenz_rho100_obsnoise5",
+  "base": "lorenz_rho100",
+  "lam": 0.14040595697346853,
+  "lam_period": 0.11232476557877483,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.05,
+  "regular": false
+ },
+ {
+  "name": "lorenz_rho100_obsnoise20",
+  "base": "lorenz_rho100",
+  "lam": 0.14040595697346853,
+  "lam_period": 0.11232476557877483,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.2,
+  "regular": false
+ },
+ {
+  "name": "lorenz_rho160",
+  "base": "lorenz_rho160",
+  "lam": -0.005735908803280111,
+  "lam_period": -0.0040151361622960775,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "lorenz_rho160_obsnoise5",
+  "base": "lorenz_rho160",
+  "lam": -0.005735908803280111,
+  "lam_period": -0.0040151361622960775,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "lorenz_rho160_obsnoise20",
+  "base": "lorenz_rho160",
+  "lam": -0.005735908803280111,
+  "lam_period": -0.0040151361622960775,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.1",
+  "base": "rossler_a0.1",
+  "lam": 0.001192392566972051,
+  "lam_period": 0.0071543554018323055,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.1_obsnoise5",
+  "base": "rossler_a0.1",
+  "lam": 0.001192392566972051,
+  "lam_period": 0.0071543554018323055,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.1_obsnoise20",
+  "base": "rossler_a0.1",
+  "lam": 0.001192392566972051,
+  "lam_period": 0.0071543554018323055,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.2,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.15",
+  "base": "rossler_a0.15",
+  "lam": -0.003068212475637659,
+  "lam_period": -0.018409274853825954,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.0,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.15_obsnoise5",
+  "base": "rossler_a0.15",
+  "lam": -0.003068212475637659,
+  "lam_period": -0.018409274853825954,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.05,
+  "regular": true
+ },
+ {
+  "name": "rossler_a0.15_obsnoise20",
+  "base": "rossler_a0.15",
+  "lam": -0.003068212475637659,
+  "lam_period": -0.018409274853825954,
+  "ppp": 40,
+  "D": 3,
+  "obs_noise": 0.2,
+  "regular": true
+ }
+]

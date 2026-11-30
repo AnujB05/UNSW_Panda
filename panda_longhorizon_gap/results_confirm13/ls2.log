@@ -1,0 +1,157 @@
+[27-11-2026  6:18:25.17] ls2 waiting for pools 
+[27-11-2026  8:15:55.14] ls2 start 
+[device] nets on cpu, Panda on cpu
+  [loss] kernel scales {'raw': 37.61534118652344, 'diff': 10.803438186645508, 'pool8': 12.289369583129883} normalisers {'crps': 1.0628052751223247, 'pes': 1.1873072981834412, 'fes': 1.3115020791689556, 'kall': 0.3197993089755376, 'var': 0.3193635294834773}
+  [B-shift] C train: mae96 0.430 mae336 0.658 mae720 0.751 spread 0.276
+  [B-shift] C stop: mae96 0.434 mae336 0.660 mae720 0.740 spread 0.201
+  [B-shift] E train: mae96 0.750 mae336 0.898 mae720 1.054 spread 0.808
+  [B-shift] E stop: mae96 0.767 mae336 0.988 mae720 1.184 spread 0.681
+  [B-shift] W train: mae96 0.637 mae336 0.872 mae720 1.004 spread 0.970
+  [B-shift] W stop: mae96 0.623 mae336 0.862 mae720 0.993 spread 1.135
+  [ref] done 107s
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_ls2.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), ne); s.dec = nn.TransformerDecoder(nn.TransformerDecoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), nd)
+[D1] params 0.69M K=1
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_ls2.py:86: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  X = Pb[:, 384:][:, None] + net(x, Pb, K, noise); loss = lossf(X, y).mean(); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); run = float(loss) if run is None else 0.98 * run + 0.02 * float(loss)
+  [D1] 0.63 s/step -> cap 8000 = 84 min
+  [D1] it 500 train 1.0334 stop 1.0918 354s
+  [D1] it 1000 train 1.0111 stop 1.0834 589s
+[27-11-2026  8:29:20.76] ls2 A3 start (cap 4000) 
+[device] nets on cpu, Panda on cpu
+  [loss] kernel scales {'raw': 37.61534118652344, 'diff': 10.803438186645508, 'pool8': 12.289369583129883} normalisers {'crps': 1.0628052751223247, 'pes': 1.1873072981834412, 'fes': 1.3115020791689556, 'kall': 0.3197993089755376, 'var': 0.3193635294834773}
+  [B-shift] C train: mae96 0.430 mae336 0.658 mae720 0.751 spread 0.276
+  [B-shift] C stop: mae96 0.434 mae336 0.660 mae720 0.740 spread 0.201
+  [B-shift] E train: mae96 0.750 mae336 0.898 mae720 1.054 spread 0.808
+  [B-shift] E stop: mae96 0.767 mae336 0.988 mae720 1.184 spread 0.681
+  [B-shift] W train: mae96 0.637 mae336 0.872 mae720 1.004 spread 0.970
+  [B-shift] W stop: mae96 0.623 mae336 0.862 mae720 0.993 spread 1.135
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_ls2.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), ne); s.dec = nn.TransformerDecoder(nn.TransformerDecoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), nd)
+[D1] params 0.69M K=1
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_ls2.py:86: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  X = Pb[:, 384:][:, None] + net(x, Pb, K, noise); loss = lossf(X, y).mean(); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); run = float(loss) if run is None else 0.98 * run + 0.02 * float(loss)
+  [D1] 0.43 s/step -> cap 4000 = 28 min
+  [D1] it 250 train 1.0352 stop 1.0998 109s
+  [D1] it 500 train 1.0333 stop 1.0918 217s
+  [D1] it 750 train 1.0091 stop 1.0828 327s
+  [D1] it 1000 train 1.0102 stop 1.0829 433s
+  [D1] it 1250 train 1.0114 stop 1.0782 541s
+  [D1] it 1500 train 1.0046 stop 1.0788 651s
+  [D1] it 1750 train 1.0123 stop 1.0756 758s
+  [D1] it 2000 train 0.9916 stop 1.0767 863s
+  [D1] it 2250 train 0.9858 stop 1.0772 969s
+  [D1] it 2500 train 0.9854 stop 1.0807 1074s
+  [D1] it 2750 train 1.0068 stop 1.0806 1180s
+  [D1] it 3000 train 0.9726 stop 1.0812 1286s
+  [D1] it 3250 train 0.9982 stop 1.0811 1391s
+  [D1] it 3500 train 0.9824 stop 1.0817 1496s
+  [D1] it 3750 train 0.9845 stop 1.0823 1606s
+  [D1] early stop at 3750
+  [D1] best step 1750 stop 1.0756 train 0.9845
+  [eval] D1 1690s
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\dn_ls2.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), ne); s.dec = nn.TransformerDecoder(nn.TransformerDecoderLayer(d, nh, 4 * d, drop, "gelu", batch_first=True, norm_first=True), nd)
+[D2] params 0.69M K=8
+  [D2] 1.19 s/step -> cap 4000 = 79 min
+  [D2] it 250 train 0.7717 stop 0.7865 301s
+  [D2] it 500 train 0.7414 stop 0.7664 603s
+  [D2] it 750 train 0.7147 stop 0.7568 907s
+  [D2] it 1000 train 0.7167 stop 0.7555 1220s
+  [D2] it 1250 train 0.7129 stop 0.7521 1527s
+  [D2] it 1500 train 0.7096 stop 0.7531 1832s
+  [D2] it 1750 train 0.7169 stop 0.7524 2132s
+  [D2] it 2000 train 0.6989 stop 0.7524 2436s
+  [D2] it 2250 train 0.6956 stop 0.7536 2743s
+  [D2] it 2500 train 0.6972 stop 0.7558 3045s
+  [D2] it 2750 train 0.7069 stop 0.7568 3349s
+  [D2] it 3000 train 0.6836 stop 0.7568 3652s
+  [D2] it 3250 train 0.7054 stop 0.7566 3953s
+  [D2] early stop at 3250
+  [D2] best step 1250 stop 0.7521 train 0.7054
+  [eval] D2 5653s
+[D3] params 0.69M K=8
+  [D3] 1.09 s/step -> cap 4000 = 73 min
+  [D3] it 250 train 1.5308 stop 1.5698 283s
+  [D3] it 500 train 1.4718 stop 1.5264 565s
+  [D3] it 750 train 1.4216 stop 1.5096 842s
+  [D3] it 1000 train 1.4313 stop 1.5104 1926s
+  [D3] it 1250 train 1.4253 stop 1.5072 2237s
+  [D3] it 1500 train 1.4171 stop 1.5094 2532s
+  [D3] it 1750 train 1.4318 stop 1.5036 2820s
+  [D3] it 2000 train 1.4003 stop 1.5038 3104s
+  [D3] it 2250 train 1.3879 stop 1.5070 3389s
+  [D3] it 2500 train 1.3937 stop 1.5133 3673s
+  [D3] it 2750 train 1.4185 stop 1.5160 3958s
+  [D3] it 3000 train 1.3706 stop 1.5177 4243s
+  [D3] it 3250 train 1.4104 stop 1.5175 4515s
+  [D3] it 3500 train 1.3823 stop 1.5182 4915s
+  [D3] it 3750 train 1.3910 stop 1.5207 5203s
+  [D3] early stop at 3750
+  [D3] best step 1750 stop 1.5036 train 1.3910
+  [eval] D3 10869s
+[D4] params 0.69M K=8
+  [D4] 1.14 s/step -> cap 4000 = 76 min
+  [D4] it 250 train 1.4977 stop 1.5047 290s
+  [D4] it 500 train 1.4292 stop 1.4519 590s
+  [D4] it 750 train 1.3861 stop 1.4301 884s
+  [D4] it 1000 train 1.3857 stop 1.4245 1172s
+  [D4] it 1250 train 1.3801 stop 1.4188 1445s
+  [D4] it 1500 train 1.3697 stop 1.4187 13162s
+  [D4] it 1750 train 1.3782 stop 1.4142 13543s
+  [D4] it 2000 train 1.3526 stop 1.4126 13845s
+  [D4] it 2250 train 1.3467 stop 1.4134 14139s
+  [D4] it 2500 train 1.3517 stop 1.4160 14432s
+  [D4] it 2750 train 1.3652 stop 1.4163 14721s
+  [D4] it 3000 train 1.3306 stop 1.4158 15015s
+  [D4] it 3250 train 1.3576 stop 1.4153 15305s
+  [D4] it 3500 train 1.3423 stop 1.4156 15593s
+  [D4] it 3750 train 1.3373 stop 1.4160 15883s
+  [D4] it 4000 train 1.3306 stop 1.4161 16170s
+  [D4] early stop at 4000
+  [D4] best step 2000 stop 1.4126 train 1.3306
+  [eval] D4 27086s
+[D5] params 0.69M K=8
+  [D5] 1.51 s/step -> cap 4000 = 101 min
+  [D5] it 250 train 2.2754 stop 2.2344 314s
+  [D5] it 500 train 2.0502 stop 2.0462 618s
+  [D5] it 750 train 1.9842 stop 2.0091 921s
+  [D5] it 1000 train 1.9813 stop 1.9963 1224s
+  [D5] it 1250 train 1.9642 stop 1.9840 1526s
+  [D5] it 1500 train 1.9584 stop 1.9812 1828s
+  [D5] it 1750 train 1.9633 stop 1.9752 2127s
+  [D5] it 2000 train 1.9302 stop 1.9700 2436s
+  [D5] it 2250 train 1.9153 stop 1.9682 2737s
+  [D5] it 2500 train 1.9478 stop 1.9676 3037s
+  [D5] it 2750 train 1.9492 stop 1.9652 3338s
+  [D5] it 3000 train 1.9021 stop 1.9648 3636s
+  [D5] it 3250 train 1.9450 stop 1.9639 3940s
+  [D5] it 3500 train 1.9270 stop 1.9645 4243s
+  [D5] it 3750 train 1.9140 stop 1.9648 4552s
+  [D5] it 4000 train 1.9068 stop 1.9647 4852s
+  [D5] best step 2750 stop 1.9652 train 1.9068
+  [eval] D5 31979s
+[D6] params 0.69M K=1
+  [D6] 0.84 s/step -> cap 4000 = 56 min
+  [D6] it 250 train 10.9685 stop 8.8153 138s
+  [D6] it 500 train 9.2978 stop 8.0078 252s
+  [D6] it 750 train 8.9265 stop 7.9545 365s
+  [D6] it 1000 train 8.9178 stop 7.8180 480s
+  [D6] it 1250 train 7.7254 stop 7.7040 591s
+  [D6] it 1500 train 8.6013 stop 7.7129 702s
+  [D6] it 1750 train 7.7306 stop 7.9951 812s
+  [D6] it 2000 train 7.9346 stop 7.9177 925s
+  [D6] it 2250 train 7.6523 stop 7.7975 1038s
+  [D6] it 2500 train 8.0042 stop 7.9549 1151s
+  [D6] it 2750 train 7.7622 stop 7.9532 1261s
+  [D6] it 3000 train 7.0363 stop 7.4540 1374s
+  [D6] it 3250 train 7.4473 stop 7.3940 1486s
+  [D6] it 3500 train 7.6247 stop 7.2685 1597s
+  [D6] it 3750 train 8.0557 stop 7.2546 1710s
+  [D6] it 4000 train 7.9471 stop 7.2419 1822s
+  [D6] best step 4000 stop 7.2419 train 7.9471
+  [eval] D6 33816s
+ls2 DONE 33816s
+[27-11-2026 17:53:47.93] ls2 DONE 

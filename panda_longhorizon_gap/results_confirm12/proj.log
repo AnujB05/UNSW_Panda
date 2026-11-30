@@ -1,0 +1,109 @@
+
+######## CELL 1 ########
+config ok | seeds (0,) | steps 12000 | ctx lens (32, 512) | out results_confirm12 | L,K,H,TAIL = 128 28 32 2048
+-------- cell 1 ok in 7s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 5 ########
+===== B: fingerprints (z-scored over the D=3 pretraining systems), Ward clusters =====
+46 D=3 pretraining systems, K=4
+  cluster 0: 6 pretrain | centre {'perm_entropy': -0.29, 'spec_entropy': -0.66, 'log_dom_period': 0.09, 'log_acf_time': 0.5, 'spec_slope': -0.52, 'log_roughness': -0.64, 'cross_corr': 2.02}
+     pretrain: ['CaTwoPlus', 'GeneRegulatoryMotif', 'KeynesianGrowthCycle', 'SprottP', 'Thomas', 'WienBridge']
+     dev (0): []
+  cluster 1: 21 pretrain | centre {'perm_entropy': -0.6, 'spec_entropy': -0.5, 'log_dom_period': 0.52, 'log_acf_time': 0.71, 'spec_slope': -0.75, 'log_roughness': -0.7, 'cross_corr': -0.22}
+     pretrain: ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'ChuaCubic', 'Colpitts', 'ConsecutiveAutocatalator', 'DoubleScrollJerk', 'Gissinger', 'HideSkeldonAcheson', 'JafariSprott', 'Lorenz', 'ParallelReactionCSTR', 'Rabinovich', 'Rossler', 'SaltonSea', 'SanUmSrisuchinwong', 'SprottB', 'SprottC', 'SprottJ', 'WattGovernor', 'ZhouChen']
+     dev (2): [('Bouali2', 3), ('Chua', 3)]
+  cluster 2: 10 pretrain | centre {'perm_entropy': 0.41, 'spec_entropy': 0.01, 'log_dom_period': -0.22, 'log_acf_time': -0.33, 'spec_slope': 0.6, 'log_roughness': 0.33, 'cross_corr': -0.21}
+     pretrain: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+     dev (5): [('BateHilker', 3), ('CarrollRossler', 3), ('CellCycle', 6), ('CoevolvingPredatorPrey', 3), ('Lorenz96', 4)]
+  cluster 3: 9 pretrain | centre {'perm_entropy': 1.14, 'spec_entropy': 1.59, 'log_dom_period': -1.03, 'log_acf_time': -1.62, 'spec_slope': 1.42, 'log_roughness': 1.7, 'cross_corr': -0.61}
+     pretrain: ['Bouali', 'ChenLee', 'LiuChen', 'LuChenCheng', 'MooreSpiegel', 'NaPKKMBurster', 'NoseHoover', 'QIFAdaptation', 'Tsucs2']
+     dev (5): [('AnishchenkoAstakhov', 3), ('AtmosphericRegime', 3), ('BeerRNN', 3), ('CaTwoPlusQuasiperiodic', 3), ('ConsecutiveReactionCSTR', 3)]
+
+nearest pretraining system in fingerprint space (small distance + same stem = inspect for near-duplicate parameter sets):
+  AnishchenkoAstakhov          -> NoseHoover (1.44), MooreSpiegel (1.64)
+  AtmosphericRegime            -> MooreSpiegel (1.74), Tsucs2 (2.28)
+  BateHilker                   -> HaimNickel (0.91), SprottR (0.92)
+  BeerRNN                      -> MooreSpiegel (2.26), Bouali (2.85)
+  Bouali2                      -> AzizAlaouiLeslieGower (3.15), HideSkeldonAcheson (3.84)
+  CaTwoPlusQuasiperiodic       -> NaPKKMBurster (2.78), LuChenCheng (2.80)
+  CarrollRossler               -> SprottL (2.00), ParallelAutocatalator (2.10)
+  CellCycle                    -> HaimNickel (1.53), SprottH (1.55)
+  Chua                         -> Lorenz (1.38), SprottB (1.46)
+  CoevolvingPredatorPrey       -> LuChen (1.76), Gissinger (1.87)
+  ConsecutiveReactionCSTR      -> NaPKKMBurster (2.58), LuChenCheng (2.83)
+  Lorenz96                     -> LuChen (1.53), SprottB (1.54)
+
+===== frozen families =====
+fam1: train systems 10: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+   dev in-family (5): ['BateHilker', 'CarrollRossler', 'CellCycle', 'CoevolvingPredatorPrey', 'Lorenz96']
+   matched random group (rand1): ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'Colpitts', 'DoubleScrollJerk', 'GeneRegulatoryMotif', 'LiuChen', 'NaPKKMBurster', 'SaltonSea', 'SprottL']  (shares 1 systems with the family)
+
+Dev systems outside every family (used for the cross-family / transfer-failure reading): ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'Chua', 'ConsecutiveReactionCSTR']
+-------- cell 5 ok in 4s
+
+######## CELL 7 ########
+zoo: 8 model types x 1 seed(s) = 8 trainings (~10 min each at 12000 steps => ~1.3 h; lower STEPS in cell 1 for a quick first pass)
+
+===== D: held-out denoising loss on dev windows (lower = better in-distribution; history_gain = relative loss drop from seeing the history = how much it USES it) =====
+            model  dev_loss  dev_loss_no_history  history_gain
+ pooled-h32-ci-s0    0.8704               0.8753        0.0056
+pooled-h512-ci-s0    0.9302               0.9147       -0.0169
+   fam1-h32-ci-s0    1.3499               1.3569        0.0052
+  fam1-h512-ci-s0    1.3886               1.2275       -0.1313
+  rand1-h32-ci-s0    0.9422               0.9468        0.0048
+ rand1-h512-ci-s0    0.9747               0.9982        0.0235
+pooled-h512-mv-s0    1.0292               1.0303        0.0011
+  fam1-h512-mv-s0    2.4671               2.4409       -0.0107
+-------- cell 7 ok in 4s
+
+######## CELL 8 ########
+135 rollouts to evaluate (each = 28 chunks closed loop + the standard metrics; roughly 0.5-1 min each on a CPU) -- already-cached arms are skipped
+evaluation done
+-------- cell 8 ok in 0s
+
+######## CELL 12 ########
+AnishchenkoAstakhov            69s  proj-trained D_stsp 7.54  proj-null 7.66  iaaftI 7.53  h4_iaaft 7.05
+AtmosphericRegime              43s  proj-trained D_stsp 10.29  proj-null 10.31  iaaftI 10.22  h4_iaaft 9.47
+BateHilker                     24s  proj-trained D_stsp 5.25  proj-null 5.15  iaaftI 5.20  h4_iaaft 4.62
+BeerRNN                        49s  proj-trained D_stsp 11.04  proj-null 11.07  iaaftI 11.12  h4_iaaft 9.02
+Bouali2                        25s  proj-trained D_stsp 5.88  proj-null 6.15  iaaftI 6.47  h4_iaaft 6.07
+CaTwoPlusQuasiperiodic         51s  proj-trained D_stsp 9.66  proj-null 9.67  iaaftI 9.84  h4_iaaft 6.75
+CarrollRossler                 40s  proj-trained D_stsp 11.64  proj-null 11.57  iaaftI 11.60  h4_iaaft 9.96
+CellCycle                      64s  proj-trained D_stsp 3.10  proj-null 3.06  iaaftI 3.36  h4_iaaft 1.70
+Chua                           30s  proj-trained D_stsp 10.34  proj-null 10.28  iaaftI 10.46  h4_iaaft 8.14
+CoevolvingPredatorPrey         24s  proj-trained D_stsp 7.65  proj-null 7.61  iaaftI 7.56  h4_iaaft 7.22
+ConsecutiveReactionCSTR        51s  proj-trained D_stsp 9.17  proj-null 9.11  iaaftI 9.21  h4_iaaft 5.16
+Lorenz96                       31s  proj-trained D_stsp 9.66  proj-null 9.65  iaaftI 9.46  h4_iaaft 8.66
+
+===== I: medians over the dev systems (lower is better) =====
+cell12:32: RuntimeWarning: All-NaN slice encountered
+                                    D_stsp    D_H  kl_rg  cd_err  SWD
+generator raw (pooled-h32 flatcal)   9.203  0.516  2.048   0.646  NaN
+generator + IAAFT projection         9.413  0.122  1.637   0.632  NaN
+null network + IAAFT projection      9.378  0.122  1.675   0.631  NaN
+IAAFT independent channels           9.335  0.068  1.712   0.626  NaN
+h4_iaaft (the bar, multichannel)     7.132  0.065  1.131   0.487  NaN
+  I1 trained-proj (b) vs independent-channel IAAFT (a)       D_stsp: median diff -0.02 | within 0.5 on 92% | b lower by >=0.5 on 8% | b higher by >=0.5 on 0% (n=12)
+  I2 trained-proj (b) vs null-proj (a)                       D_stsp: median diff +0.02 | within 0.5 on 100% | b lower by >=0.5 on 0% | b higher by >=0.5 on 0% (n=12)
+  trained-proj (b) vs the bar h4_iaaft (a)                   D_stsp: median diff +1.20 | within 0.5 on 25% | b lower by >=0.5 on 0% | b higher by >=0.5 on 75% (n=12)
+I1 reading: NO information beyond IAAFT with random phases (within 0.5 nat on >= 70%)
+I2 reading: the trained network's phases add nothing over the wrapper (consistent with H2)
+
+projection done
+-------- cell 12 ok in 500s
+ALL CELLS OK

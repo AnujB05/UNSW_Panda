@@ -1,0 +1,174 @@
+
+=== lorenz63  (lambda1=0.905)   n_test=32  [calibration level of REAL data: KLtail 0.60, Heltail 0.006]
+arm                   KLtail   Heltail   NNDtail   stdTail      copy  lam/lam*       VPT    MAEc12
+real                   0.608     0.003     1.030     1.010     1.000     1.957    32.444     0.000
+panda                 17.012     0.177     1.371     0.156     3.739     1.078     1.913     0.256
+panda+ode              1.243     0.005     1.293     0.804     2.143     2.239     2.507     0.188
+panda+ode_late         2.724     0.013     1.992     0.709     3.267     2.119     1.913     0.256
+panda+ode_gated        1.295     0.005     1.400     0.807     2.188     2.174     2.391     0.189
+panda+ther            16.654     0.277     1.248     0.090     3.657     1.054     1.584     0.278
+panda+rescale          5.122     0.173     8.395     1.000     7.562     0.952     1.061     0.412
+panda+noise            9.609     0.655     2.904     0.339     5.222     0.020     0.222     0.473
+parrot                 5.794     0.108     0.866     0.863     0.000     0.000     0.890     0.721
+dynabase               2.425     0.022     2.012     0.960     0.953     1.481     0.909     0.641
+panda>parrot           5.793     0.108     0.867     0.864     0.000     0.000     1.913     0.256
+panda>dynabase         2.431     0.024     1.915     0.955     0.937     1.285     1.913     0.256
+
+=== halvorsen14  (lambda1=0.678)   n_test=32  [calibration level of REAL data: KLtail 0.04, Heltail 0.002]
+arm                   KLtail   Heltail   NNDtail   stdTail      copy  lam/lam*       VPT    MAEc12
+real                   0.068     0.002     1.086     1.001     1.000     1.641    48.588     0.000
+panda                 12.838     0.188    13.659     0.060     6.186     0.925     1.446     0.427
+panda+ode              0.208     0.003     2.128     0.859     1.899     1.737     2.060     0.354
+panda+ode_late         0.262     0.003     2.351     0.839     2.050     1.779     1.446     0.427
+panda+ode_gated        0.184     0.003     1.999     0.871     1.824     1.730     2.044     0.348
+panda+ther             1.046     0.516     2.022     0.614     7.152     0.165     0.645     0.448
+panda+rescale          2.215     0.111     6.990     1.013     3.438     1.080     1.190     0.469
+panda+noise            4.903     0.512     8.441     0.362     6.306    -0.005     0.280     0.504
+parrot                 1.205     0.047     1.070     0.965     0.201    -0.000     0.993     0.682
+dynabase               0.200     0.011     1.612     1.002     0.608     1.501     0.870     0.666
+panda>parrot           1.204     0.047     1.070     0.965     0.201    -0.000     1.446     0.427
+panda>dynabase         0.174     0.012     1.638     1.004     0.632     1.588     1.446     0.427
+
+=== chen  (lambda1=2.015)   n_test=32  [calibration level of REAL data: KLtail 0.20, Heltail 0.004]
+arm                   KLtail   Heltail   NNDtail   stdTail      copy  lam/lam*       VPT    MAEc12
+real                   0.313     0.004     1.119     1.028     1.000     2.117    36.103     0.000
+panda                 10.929     0.160     2.110     0.270     1.676     1.215     1.667     0.388
+panda+ode              2.257     0.041     1.024     0.720     1.073     2.087     2.336     0.323
+panda+ode_late         6.075     0.054     1.671     0.429     1.362     2.128     1.667     0.388
+panda+ode_gated        3.217     0.053     1.186     0.628     1.160     2.063     2.308     0.334
+panda+ther             7.824     0.538     0.905     0.292     2.023     0.103     1.206     0.435
+panda+rescale          3.064     0.133     5.149     1.005     2.527     0.904     0.867     0.506
+panda+noise            5.701     0.527     3.117     0.416     2.491    -0.025     0.207     0.548
+parrot                 3.484     0.110     0.798     0.877     0.051    -0.000     0.846     0.790
+dynabase               1.355     0.061     3.541     1.053     0.658     1.563     0.957     0.975
+panda>parrot           3.481     0.109     0.798     0.877     0.051    -0.000     1.667     0.388
+panda>dynabase         1.341     0.062     4.308     1.067     0.859     1.474     1.667     0.388
+
+--- pre-registered rules (heuristic thresholds, 1 seed unless N_COR_SEEDS>1, CIs over test trajectories only) ---
+  R1 lorenz63: Panda KLtail 17.01 (real 0.60), Heltail 0.177 (real 0.006), stdTail 0.16 -> problem present
+  R1 halvorsen14: Panda KLtail 12.84 (real 0.04), Heltail 0.188 (real 0.002), stdTail 0.06 -> problem present
+  R1 chen: Panda KLtail 10.93 (real 0.20), Heltail 0.160 (real 0.004), stdTail 0.27 -> problem present
+  R2 lorenz63: dKLtail -15.77 [-18.04,-13.67]  dHeltail -0.172 [-0.194,-0.152] -> helps
+  R2 halvorsen14: dKLtail -12.63 [-13.02,-12.17]  dHeltail -0.185 [-0.227,-0.150] -> helps
+  R2 chen: dKLtail -8.67 [-10.37,-7.00]  dHeltail -0.119 [-0.148,-0.091] -> helps
+  R3a_parrot: corrector vs parrot on KLtail over 3 chaotic systems: better 2, tie 1, worse 0
+  R3b_dynabase: corrector vs dynabase on KLtail over 3 chaotic systems: better 1, tie 1, worse 1
+  R4_thermalizer_lite: corrector vs panda+ther on KLtail over 3 chaotic systems: better 3, tie 0, worse 0
+  R3d_rescale: corrector vs panda+rescale on KLtail over 3 chaotic systems: better 3, tie 0, worse 0
+  R3e_noise: corrector vs panda+noise on KLtail over 3 chaotic systems: better 3, tie 0, worse 0
+  copy ratio lorenz63: parrot 0.00 | dynabase 0.95 | corrector 2.14 | panda 3.74  (1 = as novel as real dynamics, 0 = copies context)
+  copy ratio halvorsen14: parrot 0.20 | dynabase 0.61 | corrector 1.90 | panda 6.19  (1 = as novel as real dynamics, 0 = copies context)
+  copy ratio chen: parrot 0.05 | dynabase 0.66 | corrector 1.07 | panda 1.68  (1 = as novel as real dynamics, 0 = copies context)
+  R7 lorenz63: gate AUC(off-attractor) 0.61, fires on 97% of Panda chunks (first third 100%, last third 94%); Thermalizer-lite trigger on real states 4.3%
+  R7 halvorsen14: gate AUC(off-attractor) 0.20, fires on 100% of Panda chunks (first third 100%, last third 100%); Thermalizer-lite trigger on real states 11.3%
+  R7 chen: gate AUC(off-attractor) 0.24, fires on 100% of Panda chunks (first third 100%, last third 100%); Thermalizer-lite trigger on real states 9.6%
+
+SUMMARY: {'R1': True, 'R2': True, 'R3a_parrot': {'n': 3, 'better': 2, 'tie': 1, 'worse': 0}, 'R3b_dynabase': {'n': 3, 'better': 1, 'tie': 1, 'worse': 1}, 'R4_thermalizer_lite': {'n': 3, 'better': 3, 'tie': 0, 'worse': 0}, 'R5_ft_mmd': {'n': 0, 'better': 0, 'tie': 0, 'worse': 0}, 'R5b_ft2': {'n': 0, 'better': 0, 'tie': 0, 'worse': 0}, 'R3c_dynamix': {'n': 0, 'better': 0, 'tie': 0, 'worse': 0}, 'R3d_rescale': {'n': 3, 'better': 3, 'tie': 0, 'worse': 0}, 'R3e_noise': {'n': 3, 'better': 3, 'tie': 0, 'worse': 0}, 'R6_mae_ratio': 0.7980028986930847, 'R6': True, 'R7': False, 'R8_handoff_makes_corrector_unnecessary': False}
+
+VERDICT
+  The corrector is not clearly better than the copy baselines: at best a tie. Weak for a method paper; consider the analysis framing.
+  (Not tested here: real laboratory data, more than one training seed unless requested, systems outside this list.)
+
+=== lorenz63 (lambda1=0.905) | selected on validation: {'sigma_w': 3.0, 'parrot_E': 24, 'dynabase_alpha': 0.995}  | real-data level KLtail 0.60
+arm                     KLtail   Heltail   NNDtail   stdTail      copy       VPT    MAEc12
+real                     0.608     0.003     1.030     1.010     1.000    32.444     0.000
+panda                   17.012     0.177     1.371     0.156     3.739     1.913     0.256
+panda+ode#0              1.295     0.005     1.400     0.807     2.188     2.391     0.189
+panda_native            17.461     0.206     1.727     0.170     3.823     1.933     0.251
+sig0.3                   4.564     0.028     1.420     0.603     2.725     2.382     0.197
+sig0.6                   1.867     0.015     1.266     0.753     2.163     2.459     0.188
+sig1.5                   1.274     0.004     1.114     0.833     1.789     2.309     0.192
+sig2.0                   1.050     0.003     1.061     0.815     1.947     2.243     0.197
+sig3.0                   1.002     0.004     1.052     0.822     1.960     2.211     0.208
+persist+ode              7.671     0.106    23.407     0.946    11.577     0.274     0.889
+panda_shuf+ode           5.200     0.078     2.427     0.457     4.361     0.268     0.963
+cor_alone                3.181     0.028     2.536     0.645     4.310     0.332     0.901
+late1                    1.132     0.004     1.051     0.800     1.899     1.977     0.245
+late8                    1.682     0.004     2.551     0.818     2.718     1.933     0.251
+panda+ode_cross          3.573     0.084     2.054     0.616     4.035     0.431     0.603
+persist+ode_cross       18.376     0.099     2.775     0.474     6.428     0.132     1.048
+dynabase                 2.425     0.022     2.012     0.960     0.953     0.909     0.641
+dynabase_w               3.213     0.042     1.243     0.937     0.582     0.967     0.658
+parrot_w                 5.359     0.102     0.869     0.873     0.000     0.825     0.740
+panda>dynabase_w         3.250     0.044     1.243     0.935     0.625     1.933     0.251
+panda>parrot_w           5.357     0.103     0.870     0.874     0.000     1.933     0.251
+
+=== halvorsen14 (lambda1=0.678) | selected on validation: {'sigma_w': 3.0, 'parrot_E': 3, 'dynabase_alpha': 1.003}  | real-data level KLtail 0.04
+arm                     KLtail   Heltail   NNDtail   stdTail      copy       VPT    MAEc12
+real                     0.068     0.002     1.086     1.001     1.000    48.588     0.000
+panda                   12.838     0.188    13.659     0.060     6.186     1.446     0.427
+panda+ode#0              0.184     0.003     1.999     0.871     1.824     2.044     0.348
+panda_native            12.684     0.165    13.443     0.069     6.101     1.525     0.426
+sig0.3                   4.128     0.030     9.022     0.349     5.178     1.809     0.382
+sig0.6                   0.529     0.005     2.978     0.775     2.453     1.938     0.365
+sig1.5                   0.133     0.003     1.588     0.903     1.671     2.080     0.339
+sig2.0                   0.092     0.003     1.337     0.924     1.565     2.028     0.338
+sig3.0                   0.077     0.003     1.179     0.941     1.512     1.957     0.344
+persist+ode              1.390     0.028     6.054     0.589     4.332     0.287     0.801
+panda_shuf+ode           0.332     0.003     2.763     0.807     2.356     0.342     0.800
+cor_alone                0.563     0.029     6.436     0.831     4.533     0.322     0.775
+late1                    0.064     0.003     1.165     0.945     1.397     1.560     0.430
+late8                    0.089     0.003     1.380     0.925     1.603     1.525     0.426
+panda+ode_cross         11.881     0.121    12.120     0.529     6.906     0.116     0.753
+persist+ode_cross       34.778     0.131    33.067     0.328    12.111     0.086     1.081
+dynabase                 0.200     0.011     1.612     1.002     0.608     0.870     0.666
+dynabase_w               0.200     0.011     1.612     1.002     0.608     0.870     0.666
+parrot_w                 1.205     0.047     1.070     0.965     0.201     0.993     0.682
+panda>dynabase_w         0.170     0.011     1.608     1.003     0.623     1.525     0.426
+panda>parrot_w           1.203     0.047     1.070     0.965     0.199     1.525     0.426
+
+=== chen (lambda1=2.015) | selected on validation: {'sigma_w': 2.0, 'parrot_E': 32, 'dynabase_alpha': 0.99}  | real-data level KLtail 0.20
+arm                     KLtail   Heltail   NNDtail   stdTail      copy       VPT    MAEc12
+real                     0.313     0.004     1.119     1.028     1.000    36.103     0.000
+panda                   10.929     0.160     2.110     0.270     1.676     1.667     0.388
+panda+ode#0              3.217     0.053     1.186     0.628     1.160     2.308     0.334
+panda_native            10.731     0.153     2.168     0.274     1.644     1.686     0.386
+sig0.3                   6.899     0.063     2.278     0.370     1.593     2.157     0.353
+sig0.6                   4.058     0.049     1.375     0.556     1.301     2.317     0.345
+sig1.5                   2.274     0.042     0.877     0.694     1.053     2.285     0.326
+sig2.0                   1.901     0.036     0.940     0.767     1.030     2.276     0.321
+sig3.0                   2.339     0.042     0.857     0.709     1.060     2.362     0.316
+persist+ode             12.739     0.055     1.916     0.211     1.625     0.251     0.903
+panda_shuf+ode           6.524     0.030     2.047     0.323     1.610     0.207     0.969
+cor_alone                2.026     0.016     1.606     0.689     1.499     0.469     0.833
+late1                    2.495     0.039     0.883     0.687     1.083     1.845     0.373
+late8                    4.423     0.052     1.180     0.522     1.250     1.686     0.386
+panda+ode_cross          6.175     0.179     4.283     0.554     2.398     0.578     0.651
+persist+ode_cross       21.654     0.239     7.442     0.276     2.865     0.166     1.017
+dynabase                 1.355     0.061     3.541     1.053     0.658     0.957     0.975
+dynabase_w              13.052     0.083     5.095     0.930     1.259     0.989     0.860
+parrot_w                 1.879     0.064     0.827     0.931     0.000     0.839     0.784
+panda>dynabase_w        12.943     0.071     5.076     0.928     1.252     1.686     0.386
+panda>parrot_w           1.879     0.064     0.824     0.928     0.000     1.686     0.386
+
+--- second-round checks ---
+  C1 lorenz63: native long call tail KL 17.46 (real 0.60, chunked-loop Panda 17.01), std ratio 0.17 -> also collapses
+  C1 halvorsen14: native long call tail KL 12.68 (real 0.04, chunked-loop Panda 12.84), std ratio 0.07 -> also collapses
+  C1 chen: native long call tail KL 10.73 (real 0.20, chunked-loop Panda 10.93), std ratio 0.27 -> also collapses
+  P1 lorenz63: [sig3.0] vs persist/shuffled-Panda input: persist+ode mae_c12 -0.682 [-0.777,-0.580]; persist+ode vpt +1.937 [+1.589,+2.308]; panda_shuf+ode mae_c12 -0.755 [-0.846,-0.660]; panda_shuf+ode vpt +1.943 [+1.603,+2.316] -> Panda carries information
+     cor_alone (no Panda, pure noise start) minus Panda+ode: dKLtail +2.18 [+1.14,+3.45], dMAEc12 +0.694 [+0.572,+0.820]
+  P1 halvorsen14: [sig3.0] vs persist/shuffled-Panda input: persist+ode mae_c12 -0.457 [-0.537,-0.378]; persist+ode vpt +1.670 [+1.371,+1.989]; panda_shuf+ode mae_c12 -0.456 [-0.557,-0.355]; panda_shuf+ode vpt +1.615 [+1.305,+1.947] -> Panda carries information
+     cor_alone (no Panda, pure noise start) minus Panda+ode: dKLtail +0.49 [+0.43,+0.54], dMAEc12 +0.430 [+0.369,+0.493]
+  P1 chen: [sig2.0] vs persist/shuffled-Panda input: persist+ode mae_c12 -0.582 [-0.680,-0.468]; persist+ode vpt +2.025 [+1.694,+2.389]; panda_shuf+ode mae_c12 -0.649 [-0.749,-0.539]; panda_shuf+ode vpt +2.069 [+1.735,+2.432] -> Panda carries information
+     cor_alone (no Panda, pure noise start) minus Panda+ode: dKLtail +0.12 [-0.57,+0.71], dMAEc12 +0.512 [+0.408,+0.612]
+  C3 corrector(sigma0 on wide val grid) vs dynabase_w on tail KL: better 2, tie 1, worse 0 of 3
+  C3 corrector(sigma0 on wide val grid) vs parrot_w on tail KL: better 2, tie 1, worse 0 of 3
+  C3 corrector(sigma0 on wide val grid) vs panda>dynabase_w on tail KL: better 2, tie 1, worse 0 of 3
+  C3 corrector(sigma0 on wide val grid) vs panda>parrot_w on tail KL: better 2, tie 1, worse 0 of 3
+  C4 lorenz63: seed0: dKL vs dynabase_w -1.92 [-3.65,-0.48] | seed1: dKL vs dynabase_w -2.02 [-3.74,-0.59] | seed2: dKL vs dynabase_w -1.97 [-3.53,-0.67]
+  C4 halvorsen14: seed0: dKL vs dynabase_w -0.02 [-0.08,+0.04] | seed1: dKL vs dynabase_w +0.03 [-0.03,+0.08] | seed2: dKL vs dynabase_w +0.01 [-0.05,+0.07]
+  C4 chen: seed0: dKL vs dynabase_w -9.84 [-32.54,+1.78] | seed1: dKL vs dynabase_w -11.43 [-34.04,+0.16] | seed2: dKL vs dynabase_w -11.12 [-33.55,+0.37]
+  C5 lorenz63: gate score separates Panda chunks from REAL chunks, AUC by chunk (first/mid/last) 1.00/0.99/0.98; median score Panda 0.083 vs real 0.0052
+  C5 halvorsen14: gate score separates Panda chunks from REAL chunks, AUC by chunk (first/mid/last) 1.00/1.00/1.00; median score Panda 0.197 vs real 0.0071
+  C5 chen: gate score separates Panda chunks from REAL chunks, AUC by chunk (first/mid/last) 1.00/1.00/1.00; median score Panda 0.125 vs real 0.0034
+  C6 lorenz63: corrector trained on OTHER systems: dKL vs Panda -13.44 [-15.93,-11.13] ; vs own-system corrector +2.57 [+2.13,+3.04]
+  C6 halvorsen14: corrector trained on OTHER systems: dKL vs Panda -0.96 [-2.15,+0.22] ; vs own-system corrector +11.80 [+10.82,+12.74]
+  C6 chen: corrector trained on OTHER systems: dKL vs Panda -4.75 [-6.84,-2.70] ; vs own-system corrector +4.27 [+3.28,+5.19]
+
+SUMMARY: {'C1_collapse_is_not_protocol_artifact': True, 'P1_panda_carries_information': True, 'P2_fidelity_independent_of_Panda': False, 'C3_dynabase_w': {'better': 2, 'tie': 1, 'worse': 0, 'n': 3}, 'C3_parrot_w': {'better': 2, 'tie': 1, 'worse': 0, 'n': 3}, 'C3_panda>dynabase_w': {'better': 2, 'tie': 1, 'worse': 0, 'n': 3}, 'C3_panda>parrot_w': {'better': 2, 'tie': 1, 'worse': 0, 'n': 3}, 'C5_gate_detects_flawed_vs_real': True}
+
+GAP STATUS (what each answer would mean):
+  collapse is a property of Panda, not our chunking: True
+  Panda's forecast carries information the corrector uses (accuracy): True
+  fidelity gain does not need Panda (cor_alone not worse): False
+  (Not covered: real data, systems outside this list, other backbones, a proper Thermalizer implementation.)

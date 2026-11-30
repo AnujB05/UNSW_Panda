@@ -1,0 +1,35 @@
+[26-11-2026  7:39:05.29] blend start 
+[device] nets on cpu, Panda on cpu
+[eval] ETTh1: 56 windows, 7 series (sha e7c6c5b2a3)
+[eval] ETTh2: 56 windows, 7 series (sha 1549a3ed2a)
+[eval] ETTm1: 56 windows, 7 series (sha d6780ffb7f)
+[eval] ETTm2: 56 windows, 7 series (sha 6b2a1ef7f6)
+[eval] weather: 168 windows, 21 series (sha b5ab514e91)
+[data RO] E: train 12000 (sha 2a435082ce) stop 2000 (sha bfbac68348)
+[data RO] W: train 12000 (sha b1b0d3a250) stop 2000 (sha d057d405b6)
+  [w] BLa_S_E: mean 0.001, by 16-step block [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0169   |first step - last context| 0.0600
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0146   |first step - last context| 0.0703
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0146; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.15 s per call (D=3)
+  [blend] BLa_S_E on ETTh1
+  [blend] BLa_S_E on ETTh2
+  [blend] BLa_S_E on ETTm1
+  [blend] BLa_S_E on ETTm2
+  [w] BLb_S_E: mean 0.075, by 16-step block [0.26, 0.18, 0.08, 0.02, 0.01, 0.0, 0.02, 0.02]
+  [blend] BLb_S_E on ETTh1
+  [blend] BLb_S_E on ETTh2
+  [blend] BLb_S_E on ETTm1
+  [blend] BLb_S_E on ETTm2
+  [w] BLa_S_W: mean 0.104, by 16-step block [0.14, 0.13, 0.14, 0.13, 0.09, 0.08, 0.08, 0.04]
+  [blend] BLa_S_W on weather
+  [w] BLb_S_W: mean 0.161, by 16-step block [0.44, 0.29, 0.21, 0.15, 0.09, 0.05, 0.04, 0.03]
+  [blend] BLb_S_W on weather
+blend DONE
+[26-11-2026  7:44:48.33] blend DONE 

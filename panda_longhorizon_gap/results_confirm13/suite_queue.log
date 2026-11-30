@@ -1,0 +1,12 @@
+[24-11-2026  9:53:59.98] suite start 
+[24-11-2026  9:55:54.21] exp0 done 
+[24-11-2026 14:36:49.30] NP pilot done 
+[24-11-2026 15:32:06.61] NP PBIG done 
+[24-11-2026 22:11:06.21] CP pilot done 
+ALL DONE 
+[24-11-2026 22:12:39.14] rerun NP (fixed weather split) start 
+[25-11-2026  1:46:46.81] v3 start 
+[stale v3 launch aborted: old suite.py; relaunch]
+[25-11-2026  1:48:25.74] v3 start 
+[25-11-2026  7:53:26.48] v3 NP done 
+[25-11-2026 10:23:58.88] NP v2 done 

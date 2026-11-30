@@ -1,0 +1,185 @@
+[26-11-2026 14:28:13.88] dn3 start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+  [D3 data] train chunks 36000, held-out chunks 6000
+    [D3b s0] it 250 train 0.8982 | held-out score 0.7429 bins [0.942, 0.772, 0.661, 0.663, 0.677] | 19s
+    [D3b s0] it 500 train 0.7126 | held-out score 0.6789 bins [0.751, 0.64, 0.635, 0.672, 0.696] | 39s
+    [D3b s0] it 750 train 0.7346 | held-out score 0.6611 bins [0.689, 0.604, 0.626, 0.677, 0.71] | 57s
+    [D3b s0] it 1000 train 0.7246 | held-out score 0.6535 bins [0.671, 0.588, 0.622, 0.681, 0.706] | 75s
+    [D3b s0] it 1250 train 0.8530 | held-out score 0.6485 bins [0.655, 0.576, 0.618, 0.686, 0.708] | 93s
+    [D3b s0] it 1500 train 0.7783 | held-out score 0.6425 bins [0.644, 0.562, 0.608, 0.687, 0.711] | 112s
+    [D3b s0] it 1750 train 0.5708 | held-out score 0.6384 bins [0.635, 0.55, 0.6, 0.691, 0.716] | 128s
+    [D3b s0] it 2000 train 0.7587 | held-out score 0.6324 bins [0.628, 0.54, 0.591, 0.69, 0.714] | 140s
+    [D3b s0] it 2250 train 0.7560 | held-out score 0.6283 bins [0.623, 0.532, 0.582, 0.689, 0.716] | 152s
+    [D3b s0] it 2500 train 0.7417 | held-out score 0.6262 bins [0.619, 0.526, 0.577, 0.688, 0.72] | 164s
+    [D3b s0] it 2750 train 0.6614 | held-out score 0.6246 bins [0.618, 0.522, 0.572, 0.689, 0.722] | 175s
+    [D3b s0] it 3000 train 0.7250 | held-out score 0.6216 bins [0.615, 0.519, 0.567, 0.684, 0.722] | 187s
+    [D3b s0] it 3250 train 0.5522 | held-out score 0.6206 bins [0.614, 0.517, 0.564, 0.684, 0.724] | 199s
+    [D3b s0] it 3500 train 0.6552 | held-out score 0.6186 bins [0.612, 0.514, 0.561, 0.681, 0.723] | 211s
+    [D3b s0] it 3750 train 0.6975 | held-out score 0.6170 bins [0.611, 0.512, 0.56, 0.68, 0.722] | 223s
+    [D3b s0] it 4000 train 0.5700 | held-out score 0.6162 bins [0.611, 0.51, 0.558, 0.679, 0.723] | 234s
+    [D3b s0] it 4250 train 0.5965 | held-out score 0.6157 bins [0.61, 0.509, 0.556, 0.679, 0.725] | 246s
+    [D3b s0] it 4500 train 0.5482 | held-out score 0.6154 bins [0.61, 0.508, 0.555, 0.678, 0.726] | 258s
+    [D3b s0] it 4750 train 0.5914 | held-out score 0.6141 bins [0.61, 0.506, 0.553, 0.676, 0.726] | 270s
+    [D3b s0] it 5000 train 0.5870 | held-out score 0.6130 bins [0.609, 0.504, 0.551, 0.675, 0.726] | 281s
+    [D3b s0] it 5250 train 0.6503 | held-out score 0.6120 bins [0.609, 0.503, 0.55, 0.673, 0.725] | 293s
+    [D3b s0] it 5500 train 0.6265 | held-out score 0.6114 bins [0.609, 0.501, 0.548, 0.673, 0.726] | 305s
+    [D3b s0] it 5750 train 0.6518 | held-out score 0.6112 bins [0.608, 0.5, 0.548, 0.673, 0.727] | 317s
+    [D3b s0] it 6000 train 0.6472 | held-out score 0.6100 bins [0.607, 0.499, 0.546, 0.672, 0.726] | 329s
+    [D3b s0] it 6250 train 0.5206 | held-out score 0.6095 bins [0.607, 0.498, 0.545, 0.672, 0.725] | 340s
+    [D3b s0] it 6500 train 0.6401 | held-out score 0.6090 bins [0.607, 0.497, 0.545, 0.672, 0.724] | 352s
+    [D3b s0] it 6750 train 0.5715 | held-out score 0.6088 bins [0.607, 0.497, 0.545, 0.672, 0.724] | 364s
+    [D3b s0] it 7000 train 0.5634 | held-out score 0.6088 bins [0.606, 0.496, 0.545, 0.672, 0.725] | 376s
+    [D3b s0] it 7250 train 0.5349 | held-out score 0.6087 bins [0.606, 0.496, 0.545, 0.672, 0.725] | 388s
+    [D3b s0] it 7500 train 0.6272 | held-out score 0.6088 bins [0.606, 0.496, 0.545, 0.672, 0.725] | 399s
+    [D3b s0] it 7750 train 0.5990 | held-out score 0.6089 bins [0.605, 0.495, 0.545, 0.673, 0.726] | 411s
+    [D3b s0] it 8000 train 0.5970 | held-out score 0.6090 bins [0.605, 0.495, 0.545, 0.673, 0.727] | 423s
+    [D3b s0] it 8250 train 0.5954 | held-out score 0.6092 bins [0.605, 0.495, 0.545, 0.673, 0.729] | 434s
+    [D3b s0] early stop; best step 6250 score 0.6095
+    [D3b s0] USED step 6250 score 0.6095 bins [0.607, 0.498, 0.545, 0.672, 0.725]
+  [tf] D3b_A s0: 6s
+  [tf] D3b_A0 s0: 5s
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0163   |first step - last context| 0.0642
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0720
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.08 s per call (D=3)
+  [roll] D3b_A s0: 4 rollouts 478s
+    [D3 s0] it 250 train 0.9589 | held-out score 0.7306 bins [0.962, 0.785, 0.646, 0.628, 0.631] | 12s
+    [D3 s0] it 500 train 0.8042 | held-out score 0.6616 bins [0.819, 0.65, 0.598, 0.61, 0.632] | 24s
+    [D3 s0] it 750 train 0.8115 | held-out score 0.6284 bins [0.722, 0.593, 0.583, 0.609, 0.635] | 36s
+    [D3 s0] it 1000 train 0.8092 | held-out score 0.6150 bins [0.688, 0.574, 0.58, 0.608, 0.625] | 48s
+    [D3 s0] it 1250 train 0.7674 | held-out score 0.6114 bins [0.676, 0.564, 0.58, 0.613, 0.624] | 60s
+    [D3 s0] it 1500 train 0.6644 | held-out score 0.6037 bins [0.664, 0.551, 0.571, 0.612, 0.621] | 72s
+    [D3 s0] it 1750 train 0.6255 | held-out score 0.5983 bins [0.656, 0.54, 0.562, 0.611, 0.622] | 83s
+    [D3 s0] it 2000 train 0.8413 | held-out score 0.5956 bins [0.652, 0.532, 0.554, 0.614, 0.626] | 95s
+    [D3 s0] it 2250 train 0.6302 | held-out score 0.5902 bins [0.644, 0.525, 0.546, 0.611, 0.626] | 107s
+    [D3 s0] it 2500 train 0.5315 | held-out score 0.5852 bins [0.637, 0.517, 0.537, 0.61, 0.625] | 119s
+    [D3 s0] it 2750 train 0.6559 | held-out score 0.5816 bins [0.632, 0.511, 0.531, 0.609, 0.626] | 131s
+    [D3 s0] it 3000 train 0.6056 | held-out score 0.5783 bins [0.628, 0.505, 0.526, 0.606, 0.627] | 143s
+    [D3 s0] it 3250 train 0.6195 | held-out score 0.5741 bins [0.625, 0.5, 0.521, 0.602, 0.623] | 155s
+    [D3 s0] it 3500 train 0.6333 | held-out score 0.5715 bins [0.622, 0.496, 0.516, 0.6, 0.623] | 167s
+    [D3 s0] it 3750 train 0.6398 | held-out score 0.5695 bins [0.62, 0.492, 0.513, 0.599, 0.624] | 179s
+    [D3 s0] it 4000 train 0.5127 | held-out score 0.5675 bins [0.619, 0.488, 0.509, 0.597, 0.625] | 191s
+    [D3 s0] it 4250 train 0.6002 | held-out score 0.5648 bins [0.617, 0.485, 0.505, 0.595, 0.622] | 203s
+    [D3 s0] it 4500 train 0.5945 | held-out score 0.5631 bins [0.615, 0.483, 0.502, 0.594, 0.621] | 215s
+    [D3 s0] it 4750 train 0.5484 | held-out score 0.5610 bins [0.614, 0.481, 0.5, 0.592, 0.618] | 227s
+    [D3 s0] it 5000 train 0.5234 | held-out score 0.5591 bins [0.612, 0.478, 0.497, 0.591, 0.617] | 239s
+    [D3 s0] it 5250 train 0.6505 | held-out score 0.5577 bins [0.611, 0.476, 0.495, 0.59, 0.617] | 250s
+    [D3 s0] it 5500 train 0.5575 | held-out score 0.5564 bins [0.611, 0.474, 0.493, 0.588, 0.616] | 262s
+    [D3 s0] it 5750 train 0.5926 | held-out score 0.5550 bins [0.61, 0.472, 0.491, 0.586, 0.616] | 274s
+    [D3 s0] it 6000 train 0.5895 | held-out score 0.5541 bins [0.609, 0.47, 0.49, 0.586, 0.615] | 286s
+    [D3 s0] it 6250 train 0.5128 | held-out score 0.5535 bins [0.608, 0.469, 0.49, 0.585, 0.615] | 298s
+    [D3 s0] it 6500 train 0.4973 | held-out score 0.5527 bins [0.607, 0.468, 0.488, 0.585, 0.615] | 310s
+    [D3 s0] it 6750 train 0.5214 | held-out score 0.5519 bins [0.606, 0.467, 0.487, 0.584, 0.615] | 322s
+    [D3 s0] it 7000 train 0.5223 | held-out score 0.5510 bins [0.606, 0.466, 0.486, 0.583, 0.614] | 334s
+    [D3 s0] it 7250 train 0.4892 | held-out score 0.5505 bins [0.605, 0.465, 0.485, 0.583, 0.614] | 346s
+    [D3 s0] it 7500 train 0.5704 | held-out score 0.5498 bins [0.604, 0.464, 0.485, 0.582, 0.614] | 358s
+    [D3 s0] it 7750 train 0.4928 | held-out score 0.5491 bins [0.604, 0.463, 0.484, 0.581, 0.613] | 370s
+    [D3 s0] it 8000 train 0.5363 | held-out score 0.5485 bins [0.604, 0.463, 0.483, 0.58, 0.613] | 382s
+    [D3 s0] it 8250 train 0.4698 | held-out score 0.5481 bins [0.603, 0.462, 0.483, 0.58, 0.613] | 394s
+    [D3 s0] it 8500 train 0.5491 | held-out score 0.5477 bins [0.603, 0.462, 0.482, 0.579, 0.612] | 406s
+    [D3 s0] it 8750 train 0.5480 | held-out score 0.5470 bins [0.603, 0.461, 0.482, 0.578, 0.612] | 418s
+    [D3 s0] it 9000 train 0.5664 | held-out score 0.5467 bins [0.602, 0.461, 0.481, 0.578, 0.612] | 429s
+    [D3 s0] it 9250 train 0.5619 | held-out score 0.5462 bins [0.602, 0.46, 0.481, 0.577, 0.611] | 441s
+    [D3 s0] it 9500 train 0.4855 | held-out score 0.5460 bins [0.602, 0.46, 0.48, 0.577, 0.611] | 453s
+    [D3 s0] it 9750 train 0.4399 | held-out score 0.5460 bins [0.601, 0.459, 0.48, 0.577, 0.612] | 465s
+    [D3 s0] it 10000 train 0.5599 | held-out score 0.5460 bins [0.601, 0.459, 0.48, 0.577, 0.613] | 477s
+    [D3 s0] it 10250 train 0.5574 | held-out score 0.5459 bins [0.601, 0.459, 0.48, 0.577, 0.613] | 489s
+    [D3 s0] early stop; best step 8250 score 0.5481
+    [D3 s0] USED step 8250 score 0.5481 bins [0.603, 0.462, 0.483, 0.58, 0.613]
+  [tf] D3_A_k1 s0: 6s
+  [tf] D3_A_k32 s0: 6s
+  [tf] D3_A_k64 s0: 6s
+  [tf] D3_A0_k1 s0: 5s
+  [tf] D3_A0_k32 s0: 5s
+  [tf] D3_A0_k64 s0: 5s
+  [roll] D3_A_k1 s0: 4 rollouts 445s
+  [roll] D3_A_k32 s0: 4 rollouts 444s
+  [roll] D3_A_k64 s0: 4 rollouts 445s
+  [roll] D3_A0_k32 s0: 4 rollouts 448s
+    [D3b s1] it 250 train 0.8155 | held-out score 0.7403 bins [0.937, 0.765, 0.658, 0.663, 0.679] | 12s
+    [D3b s1] it 500 train 1.0114 | held-out score 0.6759 bins [0.747, 0.634, 0.632, 0.671, 0.697] | 23s
+    [D3b s1] it 750 train 0.8434 | held-out score 0.6608 bins [0.69, 0.601, 0.626, 0.679, 0.707] | 35s
+    [D3b s1] it 1000 train 0.8418 | held-out score 0.6497 bins [0.666, 0.583, 0.618, 0.68, 0.703] | 47s
+    [D3b s1] it 1250 train 0.6713 | held-out score 0.6404 bins [0.651, 0.565, 0.606, 0.679, 0.702] | 59s
+    [D3b s1] it 1500 train 0.8165 | held-out score 0.6303 bins [0.638, 0.546, 0.59, 0.677, 0.7] | 71s
+    [D3b s1] it 1750 train 0.7439 | held-out score 0.6224 bins [0.629, 0.533, 0.577, 0.674, 0.699] | 83s
+    [D3b s1] it 2000 train 0.7634 | held-out score 0.6165 bins [0.624, 0.523, 0.566, 0.671, 0.698] | 94s
+    [D3b s1] it 2250 train 0.7489 | held-out score 0.6118 bins [0.62, 0.517, 0.558, 0.668, 0.697] | 106s
+    [D3b s1] it 2500 train 0.6479 | held-out score 0.6096 bins [0.618, 0.512, 0.553, 0.667, 0.697] | 118s
+    [D3b s1] it 2750 train 0.6847 | held-out score 0.6072 bins [0.617, 0.509, 0.549, 0.665, 0.696] | 130s
+    [D3b s1] it 3000 train 0.6739 | held-out score 0.6080 bins [0.619, 0.507, 0.548, 0.668, 0.698] | 142s
+    [D3b s1] it 3250 train 0.5781 | held-out score 0.6074 bins [0.619, 0.505, 0.546, 0.668, 0.699] | 154s
+    [D3b s1] it 3500 train 0.6583 | held-out score 0.6074 bins [0.619, 0.503, 0.545, 0.669, 0.701] | 166s
+    [D3b s1] it 3750 train 0.5734 | held-out score 0.6078 bins [0.621, 0.502, 0.544, 0.67, 0.703] | 178s
+    [D3b s1] it 4000 train 0.6621 | held-out score 0.6076 bins [0.62, 0.5, 0.542, 0.671, 0.705] | 190s
+    [D3b s1] it 4250 train 0.6382 | held-out score 0.6078 bins [0.621, 0.498, 0.54, 0.673, 0.706] | 203s
+    [D3b s1] it 4500 train 0.6625 | held-out score 0.6079 bins [0.621, 0.497, 0.54, 0.674, 0.708] | 214s
+    [D3b s1] it 4750 train 0.6687 | held-out score 0.6083 bins [0.621, 0.496, 0.54, 0.675, 0.71] | 226s
+    [D3b s1] early stop; best step 2750 score 0.6072
+    [D3b s1] USED step 2750 score 0.6072 bins [0.617, 0.509, 0.549, 0.665, 0.696]
+  [tf] D3b_A s1: 6s
+  [tf] D3b_A0 s1: 5s
+  [roll] D3b_A s1: 4 rollouts 447s
+    [D3 s1] it 250 train 0.9802 | held-out score 0.7283 bins [0.961, 0.783, 0.643, 0.625, 0.629] | 12s
+    [D3 s1] it 500 train 0.8510 | held-out score 0.6631 bins [0.827, 0.653, 0.596, 0.608, 0.631] | 24s
+    [D3 s1] it 750 train 0.8564 | held-out score 0.6255 bins [0.721, 0.588, 0.578, 0.606, 0.634] | 36s
+    [D3 s1] it 1000 train 0.6600 | held-out score 0.6116 bins [0.686, 0.57, 0.573, 0.605, 0.623] | 48s
+    [D3 s1] it 1250 train 0.8147 | held-out score 0.6065 bins [0.674, 0.557, 0.572, 0.61, 0.62] | 60s
+    [D3 s1] it 1500 train 0.6135 | held-out score 0.6025 bins [0.664, 0.546, 0.568, 0.613, 0.621] | 72s
+    [D3 s1] it 1750 train 0.6405 | held-out score 0.5990 bins [0.658, 0.537, 0.561, 0.616, 0.623] | 84s
+    [D3 s1] it 2000 train 0.6803 | held-out score 0.5945 bins [0.649, 0.528, 0.551, 0.617, 0.628] | 96s
+    [D3 s1] it 2250 train 0.5786 | held-out score 0.5899 bins [0.642, 0.52, 0.542, 0.615, 0.63] | 108s
+    [D3 s1] it 2500 train 0.6514 | held-out score 0.5847 bins [0.635, 0.513, 0.533, 0.612, 0.63] | 119s
+    [D3 s1] it 2750 train 0.6948 | held-out score 0.5798 bins [0.629, 0.506, 0.526, 0.609, 0.629] | 131s
+    [D3 s1] it 3000 train 0.6144 | held-out score 0.5764 bins [0.626, 0.501, 0.52, 0.606, 0.629] | 143s
+    [D3 s1] it 3250 train 0.5917 | held-out score 0.5739 bins [0.622, 0.497, 0.515, 0.605, 0.63] | 155s
+    [D3 s1] it 3500 train 0.6161 | held-out score 0.5698 bins [0.619, 0.493, 0.51, 0.6, 0.627] | 167s
+    [D3 s1] it 3750 train 0.5826 | held-out score 0.5665 bins [0.617, 0.489, 0.505, 0.596, 0.626] | 179s
+    [D3 s1] it 4000 train 0.6244 | held-out score 0.5643 bins [0.616, 0.486, 0.502, 0.593, 0.624] | 191s
+    [D3 s1] it 4250 train 0.5766 | held-out score 0.5626 bins [0.614, 0.484, 0.5, 0.592, 0.623] | 203s
+    [D3 s1] it 4500 train 0.5832 | held-out score 0.5609 bins [0.613, 0.481, 0.497, 0.59, 0.623] | 215s
+    [D3 s1] it 4750 train 0.6122 | held-out score 0.5595 bins [0.613, 0.479, 0.495, 0.588, 0.622] | 226s
+    [D3 s1] it 5000 train 0.6302 | held-out score 0.5576 bins [0.612, 0.477, 0.493, 0.585, 0.621] | 238s
+    [D3 s1] it 5250 train 0.5456 | held-out score 0.5563 bins [0.611, 0.475, 0.491, 0.584, 0.62] | 250s
+    [D3 s1] it 5500 train 0.5550 | held-out score 0.5554 bins [0.61, 0.474, 0.49, 0.583, 0.619] | 262s
+    [D3 s1] it 5750 train 0.5662 | held-out score 0.5539 bins [0.609, 0.472, 0.489, 0.582, 0.617] | 274s
+    [D3 s1] it 6000 train 0.6040 | held-out score 0.5528 bins [0.608, 0.471, 0.487, 0.581, 0.617] | 286s
+    [D3 s1] it 6250 train 0.4906 | held-out score 0.5514 bins [0.607, 0.469, 0.486, 0.579, 0.616] | 298s
+    [D3 s1] it 6500 train 0.5484 | held-out score 0.5505 bins [0.606, 0.468, 0.485, 0.578, 0.615] | 310s
+    [D3 s1] it 6750 train 0.5293 | held-out score 0.5495 bins [0.605, 0.467, 0.484, 0.577, 0.614] | 322s
+    [D3 s1] it 7000 train 0.4971 | held-out score 0.5484 bins [0.604, 0.466, 0.483, 0.576, 0.614] | 336s
+    [D3 s1] it 7250 train 0.5234 | held-out score 0.5479 bins [0.604, 0.465, 0.482, 0.575, 0.613] | 349s
+    [D3 s1] it 7500 train 0.5511 | held-out score 0.5474 bins [0.603, 0.464, 0.482, 0.575, 0.613] | 362s
+    [D3 s1] it 7750 train 0.4495 | held-out score 0.5468 bins [0.603, 0.463, 0.481, 0.574, 0.613] | 374s
+    [D3 s1] it 8000 train 0.5179 | held-out score 0.5464 bins [0.602, 0.463, 0.48, 0.573, 0.613] | 387s
+    [D3 s1] it 8250 train 0.4927 | held-out score 0.5460 bins [0.602, 0.462, 0.48, 0.573, 0.613] | 399s
+    [D3 s1] it 8500 train 0.4707 | held-out score 0.5458 bins [0.602, 0.462, 0.48, 0.572, 0.613] | 411s
+    [D3 s1] it 8750 train 0.5285 | held-out score 0.5457 bins [0.601, 0.461, 0.48, 0.572, 0.614] | 423s
+    [D3 s1] it 9000 train 0.4927 | held-out score 0.5455 bins [0.601, 0.461, 0.479, 0.572, 0.614] | 435s
+    [D3 s1] it 9250 train 0.5330 | held-out score 0.5452 bins [0.601, 0.46, 0.479, 0.572, 0.614] | 448s
+    [D3 s1] it 9500 train 0.4871 | held-out score 0.5450 bins [0.6, 0.46, 0.479, 0.571, 0.614] | 460s
+    [D3 s1] it 9750 train 0.5396 | held-out score 0.5448 bins [0.6, 0.46, 0.479, 0.571, 0.614] | 472s
+    [D3 s1] it 10000 train 0.5585 | held-out score 0.5446 bins [0.6, 0.46, 0.479, 0.571, 0.614] | 484s
+    [D3 s1] early stop; best step 8000 score 0.5464
+    [D3 s1] USED step 8000 score 0.5464 bins [0.602, 0.463, 0.48, 0.573, 0.613]
+  [tf] D3_A_k1 s1: 6s
+  [tf] D3_A_k32 s1: 6s
+  [tf] D3_A_k64 s1: 6s
+  [tf] D3_A0_k1 s1: 5s
+  [tf] D3_A0_k32 s1: 5s
+  [tf] D3_A0_k64 s1: 5s
+  [roll] D3_A_k1 s1: 4 rollouts 446s
+  [roll] D3_A_k32 s1: 4 rollouts 445s
+  [roll] D3_A_k64 s1: 4 rollouts 445s
+  [roll] D3_A0_k32 s1: 4 rollouts 444s
+dn3 DONE
+[26-11-2026 16:11:57.92] dn3 DONE 

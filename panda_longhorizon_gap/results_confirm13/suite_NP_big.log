@@ -1,0 +1,38 @@
+[data] T1: train 30000 stop 3000 eval 24192 windows, 42 eval series
+[data] T2: train 30000 stop 3000 eval 8640 windows, 12 eval series
+[data] T3: train 30000 stop 3000 eval 672 windows, 28 eval series
+
+=== NP PBIG seed 0: params 565776 types ['T1', 'T2', 'T3'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\suite.py:139: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = (arm.run(arm.net, ctx, fc, has, tid) - yt).abs().mean(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)
+    [NP:PBIG:s0] step 500 train 0.6123 | held-out L1 0.6172 per-type [0.9112, 0.2615, 0.679] | best 500 | 301s
+    [NP:PBIG:s0] step 1000 train 0.5918 | held-out L1 0.5954 per-type [0.9093, 0.202, 0.6747] | best 1000 | 589s
+    [NP:PBIG:s0] step 1500 train 0.5653 | held-out L1 0.5745 per-type [0.9061, 0.1452, 0.6722] | best 1500 | 878s
+    [NP:PBIG:s0] step 2000 train 0.5486 | held-out L1 0.5603 per-type [0.9028, 0.1095, 0.6686] | best 2000 | 1165s
+    [NP:PBIG:s0] step 2500 train 0.5386 | held-out L1 0.5546 per-type [0.899, 0.0982, 0.6666] | best 2500 | 1457s
+    [NP:PBIG:s0] step 3000 train 0.5272 | held-out L1 0.5523 per-type [0.8954, 0.0934, 0.6681] | best 3000 | 1758s
+    [NP:PBIG:s0] step 3500 train 0.5180 | held-out L1 0.5507 per-type [0.8926, 0.0903, 0.6693] | best 3500 | 2046s
+    [NP:PBIG:s0] step 4000 train 0.5194 | held-out L1 0.5498 per-type [0.8915, 0.0884, 0.6694] | best 4000 | 2335s
+    [NP:PBIG:s0] step 4500 train 0.5090 | held-out L1 0.5493 per-type [0.8907, 0.087, 0.6703] | best 4500 | 2634s
+    [NP:PBIG:s0] step 5000 train 0.4985 | held-out L1 0.5498 per-type [0.8915, 0.086, 0.672] | best 4500 | 2928s
+    [NP:PBIG:s0] step 5500 train 0.4907 | held-out L1 0.5510 per-type [0.8923, 0.0852, 0.6757] | best 4500 | 3221s
+  saved results_confirm13\suite\rows_NP.csv
+
+eval_type               T1      T2      T3
+arm           seed                        
+P              0    0.8281  0.8282  0.7879
+               1    0.8323  0.8271  0.7919
+PBIG           0    0.8310  0.8247  0.7936
+PID            0    0.8335  0.8510  0.7765
+               1    0.8341  0.8473  0.7764
+SH             0    0.8375  0.8473  0.7789
+               1    0.8341  0.8365  0.7784
+S_T1           0    0.7867  0.7855  0.8731
+               1    0.7832  0.7914  0.8749
+S_T2           0    0.9938  1.1294  1.0822
+               1    0.9940  1.1297  1.0825
+S_T3           0    0.8575  0.8817  0.7461
+               1    0.8569  0.8812  0.7472
+hold          -1    1.0564  1.0749  0.9974
+ridgeG_pooled -1    0.8452  0.8609  0.7975

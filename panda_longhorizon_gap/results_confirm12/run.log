@@ -1,0 +1,510 @@
+
+######## CELL 1 ########
+config ok | seeds (0,) | steps 12000 | ctx lens (32, 512) | out results_confirm12 | L,K,H,TAIL = 128 28 32 2048
+-------- cell 1 ok in 33s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 11s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 22s
+
+######## CELL 4 ########
+===== A1: name overlap between the 12 dev systems and the 52 pretraining systems (a shared stem means a related equation, possibly a different parameter set; it is NOT proof of leakage, it is what to inspect) =====
+                    dev  D  exact related_pretrain_names
+    AnishchenkoAstakhov  3  False                      -
+      AtmosphericRegime  3  False                      -
+             BateHilker  3  False                      -
+                BeerRNN  3  False                      -
+                Bouali2  3  False                 Bouali
+ CaTwoPlusQuasiperiodic  3  False              CaTwoPlus
+         CarrollRossler  3  False                Rossler
+              CellCycle  6  False                      -
+                   Chua  3  False              ChuaCubic
+ CoevolvingPredatorPrey  3  False                      -
+ConsecutiveReactionCSTR  3  False                      -
+               Lorenz96  4  False                 Lorenz
+
+GilpinLab/base40 lists 6 files; first 25 names: ['', 'README', 'test_zeroshot', 'train']
+systems whose name matches a file in Panda's base set: []
+
+===== A2: sampling floor of the histogram D_stsp on THESE systems.  floorA/floorB = another REAL trajectory of the same system (a perfect generator); iaaft_real = IAAFT of the true tail (marginal + spectrum exact) =====
+cell3:43: RuntimeWarning: Mean of empty slice
+                         panda  iaaft  h4_iaaft  ctl_floorA  ctl_floorB  ctl_iaaft_real  D
+AnishchenkoAstakhov      12.71   6.90      7.05        1.53        1.44            6.81  3
+AtmosphericRegime        12.19   9.59      9.47        3.17        3.05            9.62  3
+BateHilker               11.98   4.45      4.62        1.23        1.21            4.32  3
+BeerRNN                  13.04   8.69      9.02        1.40        1.38            8.65  3
+Bouali2                   9.37   6.15      6.07        9.07        8.53            5.58  3
+CaTwoPlusQuasiperiodic   11.40   7.00      6.75        1.36        1.34            7.49  3
+CarrollRossler           10.27  10.71      9.96        2.54        2.59           10.29  3
+CellCycle                 8.04   1.43      1.70        0.16        0.13            1.51  6
+Chua                     12.02   8.12      8.14        2.20        2.04            8.29  3
+CoevolvingPredatorPrey   11.21   7.40      7.22        2.97        3.08            7.03  3
+ConsecutiveReactionCSTR   8.37   6.16      5.16        0.76        0.82            6.41  3
+Lorenz96                 12.30   8.64      8.66        2.14        1.99            8.64  4
+
+medians: {'panda': 11.69, 'iaaft': 7.2, 'h4_iaaft': 7.13, 'ctl_floorA': 1.83, 'ctl_floorB': 1.72, 'ctl_iaaft_real': 7.26}
+
+A2 reading: a PERFECT generator scores a median D_stsp of 1.83 nat here (h4_iaaft 7.13, panda 11.69).  The part of h4_iaaft's score that lies above the floor is 5.46 nat (median over systems); differences between arms smaller than the floor spread (2.19) are not informative.
+D_stsp ceiling check: share of series above 10.5 for panda / h4_iaaft: {'panda': 0.688, 'h4_iaaft': 0.007}
+-------- cell 4 ok in 320s
+
+######## CELL 5 ########
+===== B: fingerprints (z-scored over the D=3 pretraining systems), Ward clusters =====
+46 D=3 pretraining systems, K=4
+  cluster 0: 6 pretrain | centre {'perm_entropy': -0.29, 'spec_entropy': -0.66, 'log_dom_period': 0.09, 'log_acf_time': 0.5, 'spec_slope': -0.52, 'log_roughness': -0.64, 'cross_corr': 2.02}
+     pretrain: ['CaTwoPlus', 'GeneRegulatoryMotif', 'KeynesianGrowthCycle', 'SprottP', 'Thomas', 'WienBridge']
+     dev (0): []
+  cluster 1: 21 pretrain | centre {'perm_entropy': -0.6, 'spec_entropy': -0.5, 'log_dom_period': 0.52, 'log_acf_time': 0.71, 'spec_slope': -0.75, 'log_roughness': -0.7, 'cross_corr': -0.22}
+     pretrain: ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'ChuaCubic', 'Colpitts', 'ConsecutiveAutocatalator', 'DoubleScrollJerk', 'Gissinger', 'HideSkeldonAcheson', 'JafariSprott', 'Lorenz', 'ParallelReactionCSTR', 'Rabinovich', 'Rossler', 'SaltonSea', 'SanUmSrisuchinwong', 'SprottB', 'SprottC', 'SprottJ', 'WattGovernor', 'ZhouChen']
+     dev (2): [('Bouali2', 3), ('Chua', 3)]
+  cluster 2: 10 pretrain | centre {'perm_entropy': 0.41, 'spec_entropy': 0.01, 'log_dom_period': -0.22, 'log_acf_time': -0.33, 'spec_slope': 0.6, 'log_roughness': 0.33, 'cross_corr': -0.21}
+     pretrain: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+     dev (5): [('BateHilker', 3), ('CarrollRossler', 3), ('CellCycle', 6), ('CoevolvingPredatorPrey', 3), ('Lorenz96', 4)]
+  cluster 3: 9 pretrain | centre {'perm_entropy': 1.14, 'spec_entropy': 1.59, 'log_dom_period': -1.03, 'log_acf_time': -1.62, 'spec_slope': 1.42, 'log_roughness': 1.7, 'cross_corr': -0.61}
+     pretrain: ['Bouali', 'ChenLee', 'LiuChen', 'LuChenCheng', 'MooreSpiegel', 'NaPKKMBurster', 'NoseHoover', 'QIFAdaptation', 'Tsucs2']
+     dev (5): [('AnishchenkoAstakhov', 3), ('AtmosphericRegime', 3), ('BeerRNN', 3), ('CaTwoPlusQuasiperiodic', 3), ('ConsecutiveReactionCSTR', 3)]
+
+nearest pretraining system in fingerprint space (small distance + same stem = inspect for near-duplicate parameter sets):
+  AnishchenkoAstakhov          -> NoseHoover (1.44), MooreSpiegel (1.64)
+  AtmosphericRegime            -> MooreSpiegel (1.74), Tsucs2 (2.28)
+  BateHilker                   -> HaimNickel (0.91), SprottR (0.92)
+  BeerRNN                      -> MooreSpiegel (2.26), Bouali (2.85)
+  Bouali2                      -> AzizAlaouiLeslieGower (3.15), HideSkeldonAcheson (3.84)
+  CaTwoPlusQuasiperiodic       -> NaPKKMBurster (2.78), LuChenCheng (2.80)
+  CarrollRossler               -> SprottL (2.00), ParallelAutocatalator (2.10)
+  CellCycle                    -> HaimNickel (1.53), SprottH (1.55)
+  Chua                         -> Lorenz (1.38), SprottB (1.46)
+  CoevolvingPredatorPrey       -> LuChen (1.76), Gissinger (1.87)
+  ConsecutiveReactionCSTR      -> NaPKKMBurster (2.58), LuChenCheng (2.83)
+  Lorenz96                     -> LuChen (1.53), SprottB (1.54)
+
+===== frozen families =====
+fam1: train systems 10: ['DequanLi', 'GaspardNicolis', 'HaimNickel', 'JerkCircuit', 'LuChen', 'ParallelAutocatalator', 'SprottH', 'SprottL', 'SprottM', 'SprottR']
+   dev in-family (5): ['BateHilker', 'CarrollRossler', 'CellCycle', 'CoevolvingPredatorPrey', 'Lorenz96']
+   matched random group (rand1): ['Arneodo', 'AzizAlaouiLeslieGower', 'BurkeShaw', 'Colpitts', 'DoubleScrollJerk', 'GeneRegulatoryMotif', 'LiuChen', 'NaPKKMBurster', 'SaltonSea', 'SprottL']  (shares 1 systems with the family)
+
+Dev systems outside every family (used for the cross-family / transfer-failure reading): ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'Chua', 'ConsecutiveReactionCSTR']
+-------- cell 5 ok in 2s
+
+######## CELL 6 ########
+AnishchenkoAstakhov            73s  D_stsp multi 6.83 indep 7.53 | h4 multi 7.05 indep 7.62
+AtmosphericRegime              78s  D_stsp multi 9.54 indep 10.22 | h4 multi 9.47 indep 10.17
+BateHilker                     39s  D_stsp multi 4.44 indep 5.20 | h4 multi 4.62 indep 5.37
+BeerRNN                        69s  D_stsp multi 8.70 indep 11.12 | h4 multi 9.02 indep 11.20
+Bouali2                        39s  D_stsp multi 6.17 indep 6.47 | h4 multi 6.07 indep 6.23
+CaTwoPlusQuasiperiodic         80s  D_stsp multi 6.94 indep 9.84 | h4 multi 6.75 indep 9.13
+CarrollRossler                 59s  D_stsp multi 10.72 indep 11.60 | h4 multi 9.96 indep 10.46
+CellCycle                     107s  D_stsp multi 1.43 indep 3.36 | h4 multi 1.70 indep 3.32
+Chua                           43s  D_stsp multi 7.99 indep 10.46 | h4 multi 8.14 indep 10.29
+CoevolvingPredatorPrey         41s  D_stsp multi 7.35 indep 7.56 | h4 multi 7.22 indep 7.34
+ConsecutiveReactionCSTR        89s  D_stsp multi 6.26 indep 9.21 | h4 multi 5.16 indep 6.90
+Lorenz96                       57s  D_stsp multi 8.71 indep 9.46 | h4 multi 8.66 indep 9.52
+
+===== C: channel-independent vs multichannel IAAFT (b = independent channels; negative diff = independent is LOWER = no handicap) =====
+  IAAFT, full 3584-step rollout          D_stsp : independent-channel lower on 0/12 systems, median diff +0.821  CI [+0.688, +2.443]
+  IAAFT, full 3584-step rollout          D_H    : independent-channel lower on 4/12 systems, median diff +0.001  CI [-0.001, +0.001]
+  IAAFT, full 3584-step rollout          kl_rg  : independent-channel lower on 1/12 systems, median diff +0.755  CI [+0.428, +1.036]
+  IAAFT, full 3584-step rollout          cd_err : independent-channel lower on 1/12 systems, median diff +0.082  CI [+0.042, +0.167]
+  IAAFT, full 3584-step rollout          SWD    : independent-channel lower on 1/12 systems, median diff +0.069  CI [+0.054, +0.122]
+  h4 hybrid (Panda 512 + IAAFT tail)     D_stsp : independent-channel lower on 0/12 systems, median diff +0.810  CI [+0.540, +1.945]
+  h4 hybrid (Panda 512 + IAAFT tail)     D_H    : independent-channel lower on 3/12 systems, median diff +0.001  CI [-0.000, +0.002]
+  h4 hybrid (Panda 512 + IAAFT tail)     kl_rg  : independent-channel lower on 1/12 systems, median diff +0.689  CI [+0.376, +1.056]
+  h4 hybrid (Panda 512 + IAAFT tail)     cd_err : independent-channel lower on 2/12 systems, median diff +0.100  CI [+0.026, +0.180]
+  h4 hybrid (Panda 512 + IAAFT tail)     SWD    : independent-channel lower on 1/12 systems, median diff +0.072  CI [+0.055, +0.128]
+
+C1 reading (pre-stated): channel independence is a real handicap for the state-space metric if independent-channel IAAFT is worse than multichannel IAAFT by >= 1 nat on >= 70% of the 12 multichannel systems.  Observed (h4, D_stsp): median diff +0.81 nat, independent lower on 0/12 -> NOT SUPPORTED: independent channels do not explain h4_iaaft's lead (the corrector's loss is not mainly channel independence)
+
+SWD medians (lower is better; binning-free): {'panda': 0.744, 'iaaft': 0.109, 'h4_iaaft': 0.107, 'iaaftI': 0.177, 'h4_iaaftI': 0.178, 'ctl_floorA': 0.029, 'nvar': 0.316, 'nvar_noisy': 0.31, 'h4_nvar': 0.249}
+-------- cell 6 ok in 800s
+
+######## CELL 7 ########
+zoo: 8 model types x 1 seed(s) = 8 trainings (~10 min each at 12000 steps => ~1.3 h; lower STEPS in cell 1 for a quick first pass)
+[train] pooled-h32-ci-s0: bank (3276, 4096, 1), 46 systems, 12000 steps
+  [edm] it      0 loss   0.8739  (2s)
+  [edm] it   2000 loss   0.8017  (87s)
+  [edm] it   4000 loss   0.8589  (172s)
+  [edm] it   6000 loss   0.7439  (262s)
+  [edm] it   8000 loss   0.8394  (369s)
+  [edm] it  10000 loss   0.7733  (473s)
+  [edm] it  11999 loss   0.8964  (567s)
+[train] pooled-h32-ci-s0 done in 585s, params 990784
+[train] pooled-h512-ci-s0: bank (3276, 4096, 1), 46 systems, 12000 steps
+  [edm] it      0 loss   0.8888  (0s)
+  [edm] it   2000 loss   0.8094  (119s)
+  [edm] it   4000 loss   0.9766  (295s)
+  [edm] it   6000 loss   0.8370  (412s)
+  [edm] it   8000 loss   0.8292  (511s)
+  [edm] it  10000 loss   0.7598  (610s)
+  [edm] it  11999 loss   0.9042  (709s)
+[train] pooled-h512-ci-s0 done in 709s, params 1175104
+[train] fam1-h32-ci-s0: bank (720, 4096, 1), 10 systems, 12000 steps
+  [edm] it      0 loss   0.9821  (0s)
+  [edm] it   2000 loss   0.8891  (84s)
+  [edm] it   4000 loss   0.8685  (167s)
+  [edm] it   6000 loss   0.9634  (248s)
+  [edm] it   8000 loss   0.8367  (332s)
+  [edm] it  10000 loss   0.7588  (414s)
+  [edm] it  11999 loss   0.8201  (496s)
+[train] fam1-h32-ci-s0 done in 496s, params 990784
+[train] fam1-h512-ci-s0: bank (720, 4096, 1), 10 systems, 12000 steps
+  [edm] it      0 loss   0.9527  (0s)
+  [edm] it   2000 loss   0.8686  (113s)
+  [edm] it   4000 loss   0.8418  (226s)
+  [edm] it   6000 loss   0.8961  (340s)
+  [edm] it   8000 loss   0.7836  (455s)
+  [edm] it  10000 loss   0.7677  (562s)
+  [edm] it  11999 loss   0.8491  (661s)
+[train] fam1-h512-ci-s0 done in 662s, params 1175104
+[train] rand1-h32-ci-s0: bank (720, 4096, 1), 10 systems, 12000 steps
+  [edm] it      0 loss   0.9673  (0s)
+  [edm] it   2000 loss   0.8095  (83s)
+  [edm] it   4000 loss   1.0929  (168s)
+  [edm] it   6000 loss   0.8097  (252s)
+  [edm] it   8000 loss   0.7131  (336s)
+  [edm] it  10000 loss   1.1003  (418s)
+  [edm] it  11999 loss   0.8218  (502s)
+[train] rand1-h32-ci-s0 done in 502s, params 990784
+[train] rand1-h512-ci-s0: bank (720, 4096, 1), 10 systems, 12000 steps
+  [edm] it      0 loss   0.9530  (0s)
+  [edm] it   2000 loss   0.8744  (99s)
+  [edm] it   4000 loss   1.2305  (197s)
+  [edm] it   6000 loss   0.7785  (297s)
+  [edm] it   8000 loss   0.7796  (395s)
+  [edm] it  10000 loss   0.9626  (493s)
+  [edm] it  11999 loss   0.8143  (592s)
+[train] rand1-h512-ci-s0 done in 592s, params 1175104
+[train] pooled-h512-mv-s0: bank (1092, 4096, 3), 46 systems, 12000 steps
+  [edm] it      0 loss   1.1245  (0s)
+  [edm] it   2000 loss   0.8898  (160s)
+  [edm] it   4000 loss   0.8955  (322s)
+  [edm] it   6000 loss   0.8804  (481s)
+  [edm] it   8000 loss   0.8319  (642s)
+  [edm] it  10000 loss   0.9216  (803s)
+  [edm] it  11999 loss   0.8868  (965s)
+[train] pooled-h512-mv-s0 done in 966s, params 1667520
+[train] fam1-h512-mv-s0: bank (240, 4096, 3), 10 systems, 12000 steps
+  [edm] it      0 loss   0.9099  (0s)
+  [edm] it   2000 loss   0.9744  (159s)
+  [edm] it   4000 loss   0.8394  (319s)
+  [edm] it   6000 loss   0.8535  (478s)
+  [edm] it   8000 loss   0.7920  (637s)
+  [edm] it  10000 loss   0.7329  (796s)
+  [edm] it  11999 loss   0.8792  (956s)
+[train] fam1-h512-mv-s0 done in 956s, params 1667520
+
+===== D: held-out denoising loss on dev windows (lower = better in-distribution; history_gain = relative loss drop from seeing the history = how much it USES it) =====
+            model  dev_loss  dev_loss_no_history  history_gain
+ pooled-h32-ci-s0    0.8704               0.8753        0.0056
+pooled-h512-ci-s0    0.9302               0.9147       -0.0169
+   fam1-h32-ci-s0    1.3499               1.3569        0.0052
+  fam1-h512-ci-s0    1.3886               1.2275       -0.1313
+  rand1-h32-ci-s0    0.9422               0.9468        0.0048
+ rand1-h512-ci-s0    0.9747               0.9982        0.0235
+pooled-h512-mv-s0    1.0292               1.0303        0.0011
+  fam1-h512-mv-s0    2.4671               2.4409       -0.0107
+-------- cell 7 ok in 5471s
+
+######## CELL 8 ########
+135 rollouts to evaluate (each = 28 chunks closed loop + the standard metrics; roughly 0.5-1 min each on a CPU) -- already-cached arms are skipped
+AnishchenkoAstakhov             53s  flatcal: D_stsp 7.67 D_H 0.581 h4cor: D_stsp 7.92 D_H 0.580   [pooled-h32-ci-s0]
+AtmosphericRegime               48s  flatcal: D_stsp 10.40 D_H 0.572 h4cor: D_stsp 10.18 D_H 0.540   [pooled-h32-ci-s0]
+BateHilker                      35s  flatcal: D_stsp 5.34 D_H 0.421 h4cor: D_stsp 5.74 D_H 0.398   [pooled-h32-ci-s0]
+BeerRNN                         58s  flatcal: D_stsp 10.99 D_H 0.620 h4cor: D_stsp 11.22 D_H 0.605   [pooled-h32-ci-s0]
+Bouali2                         35s  flatcal: D_stsp 6.07 D_H 0.461 h4cor: D_stsp 5.67 D_H 0.409   [pooled-h32-ci-s0]
+CaTwoPlusQuasiperiodic          61s  flatcal: D_stsp 9.77 D_H 0.616 h4cor: D_stsp 9.02 D_H 0.576   [pooled-h32-ci-s0]
+CarrollRossler                  50s  flatcal: D_stsp 11.59 D_H 0.617 h4cor: D_stsp 10.46 D_H 0.544   [pooled-h32-ci-s0]
+CellCycle                       77s  flatcal: D_stsp 3.25 D_H 0.346 h4cor: D_stsp 3.26 D_H 0.338   [pooled-h32-ci-s0]
+Chua                            42s  flatcal: D_stsp 10.29 D_H 0.460 h4cor: D_stsp 10.23 D_H 0.427   [pooled-h32-ci-s0]
+CoevolvingPredatorPrey          35s  flatcal: D_stsp 7.61 D_H 0.284 h4cor: D_stsp 7.41 D_H 0.278   [pooled-h32-ci-s0]
+ConsecutiveReactionCSTR         54s  flatcal: D_stsp 9.23 D_H 0.624 h4cor: D_stsp 6.92 D_H 0.573   [pooled-h32-ci-s0]
+Lorenz96                        49s  flatcal: D_stsp 9.18 D_H 0.313 h4cor: D_stsp 8.95 D_H 0.297   [pooled-h32-ci-s0]
+AnishchenkoAstakhov             54s  flatcal: D_stsp 7.84 D_H 0.563 h4cor: D_stsp 8.02 D_H 0.572   [pooled-h512-ci-s0]
+AtmosphericRegime               49s  flatcal: D_stsp 10.42 D_H 0.552 h4cor: D_stsp 10.24 D_H 0.526   [pooled-h512-ci-s0]
+BateHilker                      36s  flatcal: D_stsp 5.32 D_H 0.407 h4cor: D_stsp 5.54 D_H 0.378   [pooled-h512-ci-s0]
+BeerRNN                         62s  flatcal: D_stsp 11.10 D_H 0.609 h4cor: D_stsp 11.29 D_H 0.595   [pooled-h512-ci-s0]
+Bouali2                         37s  flatcal: D_stsp 5.93 D_H 0.471 h4cor: D_stsp 5.81 D_H 0.423   [pooled-h512-ci-s0]
+CaTwoPlusQuasiperiodic          57s  flatcal: D_stsp 9.80 D_H 0.608 h4cor: D_stsp 9.12 D_H 0.558   [pooled-h512-ci-s0]
+CarrollRossler                  45s  flatcal: D_stsp 11.47 D_H 0.604 h4cor: D_stsp 10.53 D_H 0.538   [pooled-h512-ci-s0]
+CellCycle                       78s  flatcal: D_stsp 3.24 D_H 0.335 h4cor: D_stsp 3.29 D_H 0.322   [pooled-h512-ci-s0]
+Chua                            42s  flatcal: D_stsp 10.39 D_H 0.461 h4cor: D_stsp 10.17 D_H 0.427   [pooled-h512-ci-s0]
+CoevolvingPredatorPrey          37s  flatcal: D_stsp 7.63 D_H 0.291 h4cor: D_stsp 7.30 D_H 0.277   [pooled-h512-ci-s0]
+ConsecutiveReactionCSTR         53s  flatcal: D_stsp 9.05 D_H 0.599 h4cor: D_stsp 6.85 D_H 0.550   [pooled-h512-ci-s0]
+Lorenz96                        50s  flatcal: D_stsp 9.16 D_H 0.305 h4cor: D_stsp 8.95 D_H 0.286   [pooled-h512-ci-s0]
+AnishchenkoAstakhov             27s  flatcal: D_stsp 7.52 D_H 0.437   [fam1-h32-ci-s0]
+AtmosphericRegime               25s  flatcal: D_stsp 10.21 D_H 0.507   [fam1-h32-ci-s0]
+BateHilker                      39s  flatcal: D_stsp 5.29 D_H 0.439 h4cor: D_stsp 5.41 D_H 0.398   [fam1-h32-ci-s0]
+BeerRNN                         29s  flatcal: D_stsp 11.10 D_H 0.549   [fam1-h32-ci-s0]
+Bouali2                         21s  flatcal: D_stsp 5.89 D_H 0.541   [fam1-h32-ci-s0]
+CaTwoPlusQuasiperiodic          28s  flatcal: D_stsp 9.63 D_H 0.540   [fam1-h32-ci-s0]
+CarrollRossler                  48s  flatcal: D_stsp 11.53 D_H 0.530 h4cor: D_stsp 10.37 D_H 0.459   [fam1-h32-ci-s0]
+CellCycle                       84s  flatcal: D_stsp 3.13 D_H 0.399 h4cor: D_stsp 3.16 D_H 0.391   [fam1-h32-ci-s0]
+Chua                            23s  flatcal: D_stsp 10.46 D_H 0.516   [fam1-h32-ci-s0]
+CoevolvingPredatorPrey          40s  flatcal: D_stsp 7.61 D_H 0.385 h4cor: D_stsp 7.30 D_H 0.360   [fam1-h32-ci-s0]
+ConsecutiveReactionCSTR         27s  flatcal: D_stsp 9.08 D_H 0.493   [fam1-h32-ci-s0]
+Lorenz96                        56s  flatcal: D_stsp 9.04 D_H 0.418 h4cor: D_stsp 9.02 D_H 0.388   [fam1-h32-ci-s0]
+AnishchenkoAstakhov             28s  flatcal: D_stsp 7.69 D_H 0.404   [fam1-h512-ci-s0]
+AtmosphericRegime               26s  flatcal: D_stsp 10.22 D_H 0.473   [fam1-h512-ci-s0]
+BateHilker                      42s  flatcal: D_stsp 5.16 D_H 0.416 h4cor: D_stsp 5.40 D_H 0.386   [fam1-h512-ci-s0]
+BeerRNN                         30s  flatcal: D_stsp 11.20 D_H 0.535   [fam1-h512-ci-s0]
+Bouali2                         20s  flatcal: D_stsp 5.88 D_H 0.502   [fam1-h512-ci-s0]
+CaTwoPlusQuasiperiodic          28s  flatcal: D_stsp 9.61 D_H 0.516   [fam1-h512-ci-s0]
+CarrollRossler                  49s  flatcal: D_stsp 11.59 D_H 0.508 h4cor: D_stsp 10.48 D_H 0.447   [fam1-h512-ci-s0]
+CellCycle                       85s  flatcal: D_stsp 3.08 D_H 0.393 h4cor: D_stsp 3.02 D_H 0.408   [fam1-h512-ci-s0]
+Chua                            23s  flatcal: D_stsp 10.41 D_H 0.499   [fam1-h512-ci-s0]
+CoevolvingPredatorPrey          41s  flatcal: D_stsp 7.57 D_H 0.390 h4cor: D_stsp 7.33 D_H 0.352   [fam1-h512-ci-s0]
+ConsecutiveReactionCSTR         27s  flatcal: D_stsp 9.08 D_H 0.454   [fam1-h512-ci-s0]
+Lorenz96                        57s  flatcal: D_stsp 9.08 D_H 0.408 h4cor: D_stsp 9.07 D_H 0.390   [fam1-h512-ci-s0]
+BateHilker                      33s  flatcal: D_stsp 5.30 D_H 0.422 h4cor: D_stsp 5.58 D_H 0.392   [rand1-h32-ci-s0]
+CarrollRossler                  44s  flatcal: D_stsp 11.50 D_H 0.633 h4cor: D_stsp 10.44 D_H 0.561   [rand1-h32-ci-s0]
+CellCycle                       75s  flatcal: D_stsp 3.35 D_H 0.332 h4cor: D_stsp 3.31 D_H 0.324   [rand1-h32-ci-s0]
+CoevolvingPredatorPrey          34s  flatcal: D_stsp 7.66 D_H 0.288 h4cor: D_stsp 7.66 D_H 0.277   [rand1-h32-ci-s0]
+Lorenz96                        46s  flatcal: D_stsp 9.23 D_H 0.292 h4cor: D_stsp 9.17 D_H 0.281   [rand1-h32-ci-s0]
+BateHilker                      37s  flatcal: D_stsp 5.30 D_H 0.409 h4cor: D_stsp 5.55 D_H 0.381   [rand1-h512-ci-s0]
+CarrollRossler                  46s  flatcal: D_stsp 11.46 D_H 0.605 h4cor: D_stsp 10.37 D_H 0.540   [rand1-h512-ci-s0]
+CellCycle                       81s  flatcal: D_stsp 3.24 D_H 0.322 h4cor: D_stsp 3.38 D_H 0.314   [rand1-h512-ci-s0]
+CoevolvingPredatorPrey          36s  flatcal: D_stsp 7.94 D_H 0.272 h4cor: D_stsp 7.83 D_H 0.273   [rand1-h512-ci-s0]
+Lorenz96                        49s  flatcal: D_stsp 9.18 D_H 0.288 h4cor: D_stsp 9.05 D_H 0.273   [rand1-h512-ci-s0]
+AnishchenkoAstakhov             56s  flatcal: D_stsp 7.94 D_H 0.628 h4cor: D_stsp 8.08 D_H 0.621   [pooled-h512-mv-s0]
+AtmosphericRegime               46s  flatcal: D_stsp 10.38 D_H 0.607 h4cor: D_stsp 10.37 D_H 0.578   [pooled-h512-mv-s0]
+BateHilker                      34s  flatcal: D_stsp 5.40 D_H 0.462 h4cor: D_stsp 5.64 D_H 0.425   [pooled-h512-mv-s0]
+BeerRNN                         58s  flatcal: D_stsp 11.33 D_H 0.652 h4cor: D_stsp 11.46 D_H 0.632   [pooled-h512-mv-s0]
+Bouali2                         33s  flatcal: D_stsp 6.39 D_H 0.445 h4cor: D_stsp 6.12 D_H 0.408   [pooled-h512-mv-s0]
+CaTwoPlusQuasiperiodic          54s  flatcal: D_stsp 9.89 D_H 0.652 h4cor: D_stsp 9.06 D_H 0.601   [pooled-h512-mv-s0]
+CarrollRossler                  43s  flatcal: D_stsp 11.55 D_H 0.640 h4cor: D_stsp 10.58 D_H 0.575   [pooled-h512-mv-s0]
+Chua                            39s  flatcal: D_stsp 10.37 D_H 0.438 h4cor: D_stsp 10.28 D_H 0.403   [pooled-h512-mv-s0]
+CoevolvingPredatorPrey          35s  flatcal: D_stsp 7.56 D_H 0.282 h4cor: D_stsp 7.51 D_H 0.255   [pooled-h512-mv-s0]
+ConsecutiveReactionCSTR         56s  flatcal: D_stsp 9.01 D_H 0.663 h4cor: D_stsp 7.15 D_H 0.616   [pooled-h512-mv-s0]
+AnishchenkoAstakhov             27s  flatcal: D_stsp 7.46 D_H 0.556   [fam1-h512-mv-s0]
+AtmosphericRegime               24s  flatcal: D_stsp 10.19 D_H 0.519   [fam1-h512-mv-s0]
+BateHilker                      37s  flatcal: D_stsp 5.20 D_H 0.422 h4cor: D_stsp 5.48 D_H 0.392   [fam1-h512-mv-s0]
+BeerRNN                         28s  flatcal: D_stsp 10.92 D_H 0.589   [fam1-h512-mv-s0]
+Bouali2                         19s  flatcal: D_stsp 5.97 D_H 0.486   [fam1-h512-mv-s0]
+CaTwoPlusQuasiperiodic          33s  flatcal: D_stsp 9.82 D_H 0.608   [fam1-h512-mv-s0]
+CarrollRossler                  48s  flatcal: D_stsp 11.55 D_H 0.580 h4cor: D_stsp 10.59 D_H 0.504   [fam1-h512-mv-s0]
+Chua                            23s  flatcal: D_stsp 10.55 D_H 0.468   [fam1-h512-mv-s0]
+CoevolvingPredatorPrey          40s  flatcal: D_stsp 7.66 D_H 0.331 h4cor: D_stsp 7.55 D_H 0.313   [fam1-h512-mv-s0]
+ConsecutiveReactionCSTR         29s  flatcal: D_stsp 9.13 D_H 0.599   [fam1-h512-mv-s0]
+evaluation done
+-------- cell 8 ok in 3343s
+
+######## CELL 9 ########
+[nvar] fitted nvar-pooled: k=2 s=4 lam=1e-01 val 0.924 (5s)
+AnishchenkoAstakhov          nvar-pooled    29s fail 0/12  D_stsp 9.11 D_H 0.732
+AtmosphericRegime            nvar-pooled    26s fail 0/12  D_stsp 11.32 D_H 0.565
+BateHilker                   nvar-pooled    18s fail 0/12  D_stsp 10.72 D_H 0.332
+BeerRNN                      nvar-pooled    28s fail 0/12  D_stsp 11.35 D_H 0.651
+Bouali2                      nvar-pooled    14s fail 0/12  D_stsp 7.22 D_H 0.530
+CaTwoPlusQuasiperiodic       nvar-pooled    27s fail 0/12  D_stsp 10.94 D_H 0.727
+CarrollRossler               nvar-pooled    22s fail 0/12  D_stsp 11.34 D_H 0.696
+Chua                         nvar-pooled    17s fail 0/12  D_stsp 10.82 D_H 0.377
+CoevolvingPredatorPrey       nvar-pooled    16s fail 0/12  D_stsp 9.87 D_H 0.289
+ConsecutiveReactionCSTR      nvar-pooled    24s fail 0/12  D_stsp 9.81 D_H 0.750
+[nvar] fitted nvar-fam1: k=2 s=4 lam=1e-01 val 0.891 (2s)
+BateHilker                   nvar-fam1      18s fail 0/12  D_stsp 9.30 D_H 0.247
+CarrollRossler               nvar-fam1      24s fail 0/12  D_stsp 10.57 D_H 0.566
+CoevolvingPredatorPrey       nvar-fam1      17s fail 0/12  D_stsp 8.41 D_H 0.334
+[nvar] fitted sys:AnishchenkoAstakhov: k=1 s=1 lam=1e-08 val 1.002 (0s)
+AnishchenkoAstakhov          nvar-sys       10s fail 0/12  D_stsp 5.45 D_H 0.146
+[nvar] fitted sys:AtmosphericRegime: k=1 s=1 lam=1e-08 val 2.228 (1s)
+AtmosphericRegime            nvar-sys       24s fail 12/12  D_stsp 12.22 D_H 0.502
+[nvar] fitted sys:BateHilker: FAILED (no admissible configuration) (0s)
+[nvar] fitted sys:BeerRNN: k=2 s=2 lam=1e-08 val 1.067 (1s)
+BeerRNN                      nvar-sys       18s fail 12/12  D_stsp 10.92 D_H 0.513
+[nvar] fitted sys:Bouali2: k=1 s=1 lam=1e-01 val 1.823 (1s)
+Bouali2                      nvar-sys        9s fail 0/12  D_stsp 10.15 D_H 0.310
+[nvar] fitted sys:CaTwoPlusQuasiperiodic: FAILED (no admissible configuration) (0s)
+[nvar] fitted sys:CarrollRossler: FAILED (no admissible configuration) (0s)
+[nvar] fitted sys:CellCycle: FAILED (no admissible configuration) (0s)
+[nvar] fitted sys:Chua: k=3 s=4 lam=1e-01 val 0.406 (1s)
+Chua                         nvar-sys       10s fail 0/12  D_stsp 8.18 D_H 0.143
+[nvar] fitted sys:CoevolvingPredatorPrey: k=1 s=1 lam=1e-01 val 0.778 (1s)
+CoevolvingPredatorPrey       nvar-sys       10s fail 0/12  D_stsp 7.90 D_H 0.243
+[nvar] fitted sys:ConsecutiveReactionCSTR: FAILED (no admissible configuration) (0s)
+[nvar] fitted sys:Lorenz96: FAILED (no admissible configuration) (0s)
+NVAR baselines done
+-------- cell 9 ok in 376s
+
+######## CELL 10 ########
+==================== confirm12 read-out | seeds (0,) | steps 12000 | ctx lens (32, 512) | dev systems 12 | families {'fam1': (10, 5)} (pretrain systems, in-family dev systems) ====================
+
+Reminder: seed spread (earlier runs) D_stsp 0.21, D_H 0.024, kl 0.42; the rule threshold is 0.5 nat (about 2.4x the D_stsp seed spread).  n per family is small: read effect sizes and the per-system tables, not p-values.
+
+===== R1 (conditioning): pooled, channel-independent: history 512 vs 32 samples, generator regime (flatcal), all dev systems =====
+  pooled-ci: h512 vs h32                                     D_stsp : b lower on 6/12, median diff +0.005 CI [-0.07, +0.06] -> not met
+  pooled-ci: h512 vs h32                                     D_H    : b lower on 9/12, median diff -0.011 CI [-0.02, -0.00] -> not met
+  pooled-ci: h512 vs h32                                     kl_rg  : b lower on 7/12, median diff -0.010 CI [-0.13, +0.05] -> not met
+  pooled-ci: h512 vs h32                                     cd_err : b lower on 2/12, median diff +0.014 CI [+0.01, +0.02] -> not met
+  pooled-ci: h512 vs h32                                     SWD    : b lower on 12/12, median diff -0.015 CI [-0.02, -0.01] -> not met
+R1 -> conditioning on the full context does NOT clearly improve the generator's state-space fidelity as pre-stated (>= 0.5 nat, >= 70% of systems)
+history use (relative denoising-loss drop from seeing the history; cell 7): {'pooled-h32-ci-s0': 0.006, 'pooled-h512-ci-s0': -0.017, 'fam1-h32-ci-s0': 0.005, 'fam1-h512-ci-s0': -0.131, 'rand1-h32-ci-s0': 0.005, 'rand1-h512-ci-s0': 0.024, 'pooled-h512-mv-s0': 0.001, 'fam1-h512-mv-s0': -0.011}
+
+===== R2 (training distribution) fam1 vs pooled, in-family dev systems ['BateHilker', 'CarrollRossler', 'CellCycle', 'CoevolvingPredatorPrey', 'Lorenz96'] =====
+  h32: fam1 vs pooled                                        D_stsp : b lower on 4/5, median diff -0.055 CI [-0.13, +0.00] -> not met
+  h32: fam1 vs pooled                                        D_H    : b lower on 1/5, median diff +0.053 CI [-0.09, +0.10] -> not met
+  h32: fam1 vs pooled                                        kl_rg  : b lower on 5/5, median diff -0.599 CI [-2.00, -0.15] -> RULE MET
+  h32: fam1 vs pooled                                        cd_err : b lower on 1/5, median diff +0.048 CI [-0.01, +0.10] -> not met
+  h32: fam1 vs pooled                                        SWD    : b lower on 5/5, median diff -0.053 CI [-0.07, -0.04] -> not met
+  h512: fam1 vs pooled                                       D_stsp : b lower on 4/5, median diff -0.076 CI [-0.16, +0.12] -> not met
+  h512: fam1 vs pooled                                       D_H    : b lower on 1/5, median diff +0.059 CI [-0.10, +0.10] -> not met
+  h512: fam1 vs pooled                                       kl_rg  : b lower on 5/5, median diff -0.435 CI [-4.02, -0.21] -> not met
+  h512: fam1 vs pooled                                       cd_err : b lower on 0/5, median diff +0.015 CI [+0.00, +0.08] -> not met
+  h512: fam1 vs pooled                                       SWD    : b lower on 5/5, median diff -0.033 CI [-0.07, -0.02] -> not met
+
+===== R3 (is the family label better than a random group of the same size?) fam1 vs rand1, in-family dev systems =====
+  h32: fam1 vs rand1                                         D_stsp : b lower on 4/5, median diff -0.054 CI [-0.22, +0.04] -> not met
+  h32: fam1 vs rand1                                         D_H    : b lower on 1/5, median diff +0.067 CI [-0.10, +0.13] -> not met
+  h32: fam1 vs rand1                                         kl_rg  : b lower on 5/5, median diff -0.862 CI [-3.57, -0.07] -> RULE MET
+  h512: fam1 vs rand1                                        D_stsp : b lower on 4/5, median diff -0.137 CI [-0.37, +0.13] -> not met
+  h512: fam1 vs rand1                                        D_H    : b lower on 1/5, median diff +0.072 CI [-0.10, +0.12] -> not met
+  h512: fam1 vs rand1                                        kl_rg  : b lower on 5/5, median diff -0.710 CI [-5.03, -0.25] -> RULE MET
+
+===== R4 (does transfer FAIL outside the family?) fam1 vs pooled on the 7 OUT-of-family dev systems (b = fam1; a POSITIVE diff means the family model is worse there) =====
+  h32: fam1 minus pooled on out-of-family systems: median -0.15 nat, family model worse on 2/7 -> no clear failure outside the family
+  h512: fam1 minus pooled on out-of-family systems: median -0.05 nat, family model worse on 3/7 -> no clear failure outside the family
+R2/R3 -> specialising on fam1 at h512: vs pooled not met; vs a random group of equal size not met  (a family claim needs BOTH)
+
+===== R5 (cross-channel conditioning): mv (one D=3 model) vs ci (per-channel), history 512 , D=3 dev systems ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR'] =====
+  pooled: mv vs ci                                           D_stsp : b lower on 4/10, median diff +0.085 CI [-0.04, +0.16] -> not met
+  pooled: mv vs ci                                           D_H    : b lower on 3/10, median diff +0.043 CI [-0.01, +0.06] -> not met
+  pooled: mv vs ci                                           kl_rg  : b lower on 0/10, median diff +0.399 CI [+0.24, +0.72] -> not met
+  pooled: mv vs ci                                           cd_err : b lower on 8/10, median diff -0.035 CI [-0.04, +0.01] -> not met
+  pooled: mv vs ci                                           SWD    : b lower on 0/10, median diff +0.033 CI [+0.02, +0.04] -> not met
+  fam1: mv vs ci                                             D_stsp : b lower on 1/3, median diff +0.040 CI [-0.04, +0.09] -> not met
+  fam1: mv vs ci                                             D_H    : b lower on 1/3, median diff +0.006 CI [-0.06, +0.07] -> not met
+  fam1: mv vs ci                                             kl_rg  : b lower on 0/3, median diff +0.135 CI [+0.10, +1.52] -> not met
+  fam1: mv vs ci                                             cd_err : b lower on 3/3, median diff -0.017 CI [-0.05, -0.02] -> not met
+  fam1: mv vs ci                                             SWD    : b lower on 0/3, median diff +0.049 CI [+0.04, +0.06] -> not met
+
+===== R6 (the bar): an arm clears it if it is lower than h4_iaaft on D_stsp, D_H, kl_rg AND cd_err on >= 70% of its systems with copy >= 0.5 =====
+  pooled-h32-ci          flatcal : beats h4_iaaft on all four on 0/12 systems
+  pooled-h32-ci          h4cor   : beats h4_iaaft on all four on 0/12 systems
+  pooled-h512-ci         flatcal : beats h4_iaaft on all four on 0/12 systems
+  pooled-h512-ci         h4cor   : beats h4_iaaft on all four on 0/12 systems
+  fam1-h32-ci            flatcal : beats h4_iaaft on all four on 0/5 systems
+  fam1-h32-ci            h4cor   : beats h4_iaaft on all four on 0/5 systems
+  fam1-h512-ci           flatcal : beats h4_iaaft on all four on 0/5 systems
+  fam1-h512-ci           h4cor   : beats h4_iaaft on all four on 0/5 systems
+  rand1-h32-ci           flatcal : beats h4_iaaft on all four on 0/5 systems
+  rand1-h32-ci           h4cor   : beats h4_iaaft on all four on 0/5 systems
+  rand1-h512-ci          flatcal : beats h4_iaaft on all four on 0/5 systems
+  rand1-h512-ci          h4cor   : beats h4_iaaft on all four on 0/5 systems
+  pooled-h512-mv         flatcal : beats h4_iaaft on all four on 0/10 systems
+  pooled-h512-mv         h4cor   : beats h4_iaaft on all four on 0/10 systems
+  fam1-h512-mv           flatcal : beats h4_iaaft on all four on 0/3 systems
+  fam1-h512-mv           h4cor   : beats h4_iaaft on all four on 0/3 systems
+R6 -> NO arm clears the bar (as pre-stated: none expected)
+
+===== R7 (pointwise, chunk 1 only, cached Panda chunk): median MSE ratio vs raw Panda over systems (and the fraction of systems with ratio <= 1.05); tw01/ode01 = gentle refinement at sigma0 0.1; meanread = mean of 16 generator samples =====
+         model   method    vs  med@32  med@64  med@96  med@128  frac_le_1_05_min  n
+ pooled-h32-ci     tw01 panda   1.003   1.007   1.000    0.999             0.750 12
+ pooled-h32-ci    ode01 panda   1.193   1.069   1.053    1.031             0.083 12
+ pooled-h32-ci meanread panda  18.255   8.488   4.740    3.926             0.000 12
+ pooled-h32-ci meanread  hold   0.596   0.651   0.665    0.655             0.750 12
+pooled-h512-ci     tw01 panda   1.002   1.009   1.000    0.999             0.917 12
+pooled-h512-ci    ode01 panda   1.204   1.071   1.060    1.031             0.083 12
+pooled-h512-ci meanread panda  19.654   8.444   4.044    3.375             0.000 12
+pooled-h512-ci meanread  hold   0.631   0.666   0.680    0.673             0.750 12
+   fam1-h32-ci     tw01 panda   1.003   1.003   0.999    1.005             0.800  5
+   fam1-h32-ci    ode01 panda   1.254   1.079   1.054    1.036             0.000  5
+   fam1-h32-ci meanread panda  21.025  16.788   8.177    4.976             0.000  5
+   fam1-h32-ci meanread  hold   0.681   0.635   0.601    0.644             0.800  5
+  fam1-h512-ci     tw01 panda   1.012   1.000   1.000    1.001             0.800  5
+  fam1-h512-ci    ode01 panda   1.248   1.086   1.069    1.037             0.000  5
+  fam1-h512-ci meanread panda  34.390  19.127  10.334    5.799             0.000  5
+  fam1-h512-ci meanread  hold   0.772   0.721   0.619    0.630             0.800  5
+  rand1-h32-ci     tw01 panda   1.011   0.996   1.004    1.001             0.800  5
+  rand1-h32-ci    ode01 panda   1.210   1.069   1.050    1.030             0.000  5
+  rand1-h32-ci meanread panda  18.173  14.987   8.987    5.219             0.000  5
+  rand1-h32-ci meanread  hold   0.568   0.651   0.580    0.649             0.800  5
+ rand1-h512-ci     tw01 panda   1.016   1.002   1.002    1.000             0.800  5
+ rand1-h512-ci    ode01 panda   1.232   1.082   1.056    1.031             0.000  5
+ rand1-h512-ci meanread panda  20.652  15.743   8.874    4.943             0.000  5
+ rand1-h512-ci meanread  hold   0.601   0.663   0.584    0.640             0.800  5
+pooled-h512-mv     tw01 panda   1.008   1.014   1.005    0.999             0.700 10
+pooled-h512-mv    ode01 panda   1.245   1.107   1.060    1.046             0.200 10
+pooled-h512-mv meanread panda  27.860  15.138   7.072    4.859             0.000 10
+pooled-h512-mv meanread  hold   0.661   0.698   0.715    0.704             0.700 10
+  fam1-h512-mv     tw01 panda   1.025   1.025   1.029    1.026             0.667  3
+  fam1-h512-mv    ode01 panda   1.283   1.144   1.119    1.104             0.000  3
+  fam1-h512-mv meanread panda  35.572  20.448  12.912    8.871             0.000  3
+  fam1-h512-mv meanread  hold   0.575   0.672   0.651    0.653             0.667  3
+
+R7 do-no-harm check (gentle refinement, >= 70% of systems with ratio <= 1.05 at EVERY h): pooled-h32-ci/tw01: PASS; pooled-h32-ci/ode01: fail; pooled-h512-ci/tw01: PASS; pooled-h512-ci/ode01: fail; fam1-h32-ci/tw01: PASS; fam1-h32-ci/ode01: fail; fam1-h512-ci/tw01: PASS; fam1-h512-ci/ode01: fail; rand1-h32-ci/tw01: PASS; rand1-h32-ci/ode01: fail; rand1-h512-ci/tw01: PASS; rand1-h512-ci/ode01: fail; pooled-h512-mv/tw01: PASS; pooled-h512-mv/ode01: fail; fam1-h512-mv/tw01: fail; fam1-h512-mv/ode01: fail
+R7 mean read-out vs Panda at h=128 (a ratio < 1 would be a pointwise GAIN from a generator's mean): {'pooled-h32-ci': 3.926, 'pooled-h512-ci': 3.375, 'fam1-h32-ci': 4.976, 'fam1-h512-ci': 5.799, 'rand1-h32-ci': 5.219, 'rand1-h512-ci': 4.943, 'pooled-h512-mv': 4.859, 'fam1-h512-mv': 8.871}
+
+===== R8 (reviewer's objection): purpose-trained NVAR on the same data vs the best model arm (D_stsp) =====
+  in-family systems of fam1: nvar-fam1    minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +0.85 nat; NVAR lower on 1/3
+  in-family systems of fam1: nvar-pooled  minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +2.32 nat; NVAR lower on 1/3
+  in-family systems of fam1: nvar-sys     minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +0.35 nat; NVAR lower on 0/1
+  in-family systems of fam1: nvar_noisy   minus best model arm [pooled-h512-mv, median D_stsp 7.56]: median +2.56 nat; NVAR lower on 0/3
+
+===== medians over systems (seed-averaged model arms; lower is better except copy ~ not 1) =====
+cell3:43: RuntimeWarning: Mean of empty slice
+-- in-family dev systems of fam1 (5 systems)
+                                  n  D_stsp    D_H   kl_rg  cd_err    SWD    copy  nrmse128
+panda                           5.0  11.207  0.243  57.151   0.918    NaN   4.746     0.401
+iaaft (multichannel)            5.0   7.398  0.066   1.031   0.386    NaN   6.041     1.407
+h4_iaaft (the bar)              5.0   7.219  0.063   1.072   0.394  0.109   5.968     0.401
+h4_iaaft, independent channels  5.0   7.340  0.065   1.921   0.515  0.161  10.284     0.401
+floor (real trajectory)         5.0   2.138  0.023   0.130   0.042  0.055   1.029     1.382
+nvar-pooled                     3.0  10.717  0.332   4.447   1.127  0.322  13.492     1.469
+nvar-sys                        1.0   7.901  0.243   2.008   0.980  0.449   5.914     1.297
+nvar-fam1                       3.0   9.303  0.334   2.025   1.055  0.295  12.456     1.404
+pooled-h32-ci_flatcal           5.0   7.607  0.346   2.562   0.507  0.257  11.171     1.551
+pooled-h32-ci_h4cor             5.0   7.410  0.338   2.870   0.464  0.246  10.221     0.401
+pooled-h512-ci_flatcal          5.0   7.631  0.335   2.013   0.531  0.233  11.880     1.519
+pooled-h512-ci_h4cor            5.0   7.296  0.322   2.906   0.454  0.237  10.796     0.401
+fam1-h32-ci_flatcal             5.0   7.607  0.418   1.621   0.500  0.190  13.115     1.386
+fam1-h32-ci_h4cor               5.0   7.302  0.391   1.707   0.457  0.207  13.323     0.401
+fam1-h512-ci_flatcal            5.0   7.569  0.408   1.579   0.535  0.177  13.437     1.278
+fam1-h512-ci_h4cor              5.0   7.328  0.390   1.647   0.510  0.171  13.579     0.401
+rand1-h32-ci_flatcal            5.0   7.661  0.332   2.601   0.515  0.250  11.214     1.520
+rand1-h32-ci_h4cor              5.0   7.661  0.324   3.865   0.437  0.270  10.700     0.401
+rand1-h512-ci_flatcal           5.0   7.940  0.322   2.327   0.540  0.260  10.762     1.496
+rand1-h512-ci_h4cor             5.0   7.829  0.314   2.647   0.452  0.262  10.545     0.401
+pooled-h512-mv_flatcal          3.0   7.555  0.462   1.522   0.222  0.260  12.531     1.682
+pooled-h512-mv_h4cor            3.0   7.512  0.425   1.435   0.222  0.253  12.009     0.353
+fam1-h512-mv_flatcal            3.0   7.657  0.422   1.135   0.213  0.222  12.961     1.326
+fam1-h512-mv_h4cor              3.0   7.546  0.392   1.117   0.237  0.218  12.975     0.353
+cell3:43: RuntimeWarning: Mean of empty slice
+-- all dev systems (family models only partly present) (12 systems)
+                                   n  D_stsp    D_H   kl_rg  cd_err    SWD    copy  nrmse128
+panda                           12.0  11.691  0.219  59.650   1.598    NaN   6.793     0.514
+iaaft (multichannel)            12.0   7.199  0.067   1.134   0.492    NaN   6.571     1.406
+h4_iaaft (the bar)              12.0   7.132  0.065   1.131   0.487  0.107   6.588     0.514
+h4_iaaft, independent channels  12.0   8.376  0.066   1.714   0.629  0.178  10.574     0.514
+floor (real trajectory)         12.0   1.832  0.021   0.055   0.023  0.029   0.994     1.258
+nvar-pooled                     10.0  10.766  0.608   2.945   1.074  0.292  13.062     1.510
+nvar-sys                         6.0   9.165  0.277   2.868   0.760  0.462   6.361     1.441
+nvar-fam1                        3.0   9.303  0.334   2.025   1.055  0.295  12.456     1.404
+pooled-h32-ci_flatcal           12.0   9.203  0.516   2.048   0.646  0.258  11.729     1.588
+pooled-h32-ci_h4cor             12.0   8.434  0.484   2.206   0.630  0.263  11.147     0.514
+pooled-h512-ci_flatcal          12.0   9.103  0.511   2.006   0.665  0.236  12.117     1.548
+pooled-h512-ci_h4cor            12.0   8.483  0.476   2.022   0.640  0.247  11.555     0.514
+fam1-h32-ci_flatcal             12.0   9.061  0.500   1.694   0.675  0.199  12.626     1.387
+fam1-h32-ci_h4cor                5.0   7.302  0.391   1.707   0.457  0.207  13.323     0.401
+fam1-h512-ci_flatcal            12.0   9.083  0.464   1.669   0.687  0.196  12.615     1.337
+fam1-h512-ci_h4cor               5.0   7.328  0.390   1.647   0.510  0.171  13.579     0.401
+rand1-h32-ci_flatcal             5.0   7.661  0.332   2.601   0.515  0.250  11.214     1.520
+rand1-h32-ci_h4cor               5.0   7.661  0.324   3.865   0.437  0.270  10.700     0.401
+rand1-h512-ci_flatcal            5.0   7.940  0.322   2.327   0.540  0.260  10.762     1.496
+rand1-h512-ci_h4cor              5.0   7.829  0.314   2.647   0.452  0.262  10.545     0.401
+pooled-h512-mv_flatcal          10.0   9.448  0.618   2.252   0.585  0.260  12.447     1.602
+pooled-h512-mv_h4cor            10.0   8.568  0.576   2.067   0.568  0.279  12.064     0.401
+fam1-h512-mv_flatcal            10.0   9.474  0.537   1.844   0.598  0.231  12.539     1.317
+fam1-h512-mv_h4cor               3.0   7.546  0.392   1.117   0.237  0.218  12.975     0.353
+
+written: results_confirm12\c12_summary.txt
+-------- cell 10 ok in 32s
+ALL CELLS OK

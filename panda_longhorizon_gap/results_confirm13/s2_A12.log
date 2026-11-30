@@ -1,0 +1,134 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 8s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+  [A1 Bouali] iaaft_ctx  D_stsp   0.04 D_H 0.045 kl_rg   1.14 cd_err 0.57 vpt     0 nrmse128 1.43 (7s)
+  [A1 Bouali] ar         D_stsp   7.61 D_H 0.241 kl_rg  62.98 cd_err 1.70 vpt     5 nrmse128 0.98 (14s)
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\DynaMix-python/src/dynamix/metrics/metrics.py:74: RuntimeWarning: invalid value encountered in divide
+  x_ =  (x - x.mean()) / x.std()
+  [A1 Bouali] hold       D_stsp  15.08 D_H 0.886 kl_rg  75.11 cd_err 1.70 vpt     3 nrmse128 1.10 (21s)
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.06 s per call (D=3)
+  [A1 Bouali] panda      D_stsp   4.12 D_H 0.227 kl_rg  61.71 cd_err 1.66 vpt    12 nrmse128 0.69 (54s)
+  [A1 Bouali] R          D_stsp   0.78 D_H 0.151 kl_rg  46.81 cd_err 1.50 vpt    91 nrmse128 0.13 (61s)
+  [A1 Bouali] R_proj     D_stsp   0.03 D_H 0.106 kl_rg   1.98 cd_err 0.57 vpt     5 nrmse128 0.85 (68s)
+  [A1 Bouali] W2         D_stsp   0.31 D_H 0.161 kl_rg   6.62 cd_err 1.06 vpt    15 nrmse128 0.60 (86s)
+  [A1 Bouali] W2_proj    D_stsp   0.03 D_H 0.106 kl_rg   1.95 cd_err 0.52 vpt     2 nrmse128 1.02 (93s)
+  [A1 Bouali] W2s0.25    D_stsp   0.07 D_H 0.064 kl_rg   1.08 cd_err 0.78 vpt     3 nrmse128 1.38 (109s)
+  [A1 Bouali] W2s0.5     D_stsp   0.11 D_H 0.073 kl_rg   1.05 cd_err 0.63 vpt     2 nrmse128 1.38 (124s)
+  [A1 Bouali] W2s1.0     D_stsp   0.20 D_H 0.089 kl_rg   1.79 cd_err 0.37 vpt     4 nrmse128 1.33 (140s)
+  [A1 Bouali] RC         D_stsp   0.15 D_H 0.272 kl_rg   3.41 cd_err 0.91 vpt    34 nrmse128 0.22 (156s)
+  [A1 Bouali] RC_proj    D_stsp   0.03 D_H 0.106 kl_rg   1.12 cd_err 0.58 vpt     2 nrmse128 0.66 (163s)
+  [A1 Bouali] RCmean     D_stsp   0.63 D_H 0.139 kl_rg  29.40 cd_err 1.45 vpt    91 nrmse128 0.12 (170s)
+  [A1 Bouali] h4R_iaaft  D_stsp   0.04 D_H 0.043 kl_rg   1.14 cd_err 0.57 vpt    91 nrmse128 0.13 (177s)
+  [A1 Bouali] h4R_W2     D_stsp   0.23 D_H 0.139 kl_rg   5.18 cd_err 0.99 vpt    91 nrmse128 0.13 (191s)
+  [A2 Rabinovich] iaaft_ctx  D_stsp   0.09 D_H 0.085 kl_rg   1.47 cd_err 0.80 vpt     0 nrmse128 1.58 (7s)
+  [A2 Rabinovich] ar         D_stsp  10.52 D_H 0.283 kl_rg  63.83 cd_err 1.46 vpt     6 nrmse128 0.98 (14s)
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\DynaMix-python/src/dynamix/metrics/metrics.py:74: RuntimeWarning: invalid value encountered in divide
+  x_ =  (x - x.mean()) / x.std()
+  [A2 Rabinovich] hold       D_stsp  15.87 D_H 0.594 kl_rg 105.87 cd_err 1.46 vpt     4 nrmse128 1.20 (21s)
+  [A2 Rabinovich] panda      D_stsp   4.79 D_H 0.225 kl_rg  63.42 cd_err 1.42 vpt    79 nrmse128 0.48 (43s)
+  [A2 Rabinovich] R          D_stsp   2.08 D_H 0.378 kl_rg  23.81 cd_err 0.17 vpt    50 nrmse128 0.63 (50s)
+  [A2 Rabinovich] R_proj     D_stsp   0.08 D_H 0.173 kl_rg   1.66 cd_err 0.75 vpt     0 nrmse128 1.22 (57s)
+  [A2 Rabinovich] W2         D_stsp   0.11 D_H 0.260 kl_rg   2.12 cd_err 0.57 vpt     3 nrmse128 1.43 (74s)
+  [A2 Rabinovich] W2_proj    D_stsp   0.08 D_H 0.173 kl_rg   1.35 cd_err 0.76 vpt     0 nrmse128 1.55 (80s)
+  [A2 Rabinovich] W2s0.25    D_stsp   0.03 D_H 0.079 kl_rg   1.23 cd_err 0.71 vpt     0 nrmse128 1.51 (96s)
+  [A2 Rabinovich] W2s0.5     D_stsp   0.03 D_H 0.091 kl_rg   1.11 cd_err 0.77 vpt     0 nrmse128 1.49 (111s)
+  [A2 Rabinovich] W2s1.0     D_stsp   0.04 D_H 0.121 kl_rg   1.26 cd_err 0.73 vpt     0 nrmse128 1.52 (127s)
+  [A2 Rabinovich] RC         D_stsp   0.32 D_H 0.173 kl_rg   4.20 cd_err 0.60 vpt    16 nrmse128 1.08 (142s)
+  [A2 Rabinovich] RC_proj    D_stsp   0.08 D_H 0.173 kl_rg   1.50 cd_err 0.80 vpt     0 nrmse128 1.31 (149s)
+  [A2 Rabinovich] RCmean     D_stsp   1.86 D_H 0.393 kl_rg  23.26 cd_err 0.18 vpt    50 nrmse128 0.63 (156s)
+  [A2 Rabinovich] h4R_iaaft  D_stsp   0.08 D_H 0.080 kl_rg   1.47 cd_err 0.80 vpt    50 nrmse128 0.63 (163s)
+  [A2 Rabinovich] h4R_W2     D_stsp   0.44 D_H 0.274 kl_rg   6.03 cd_err 0.50 vpt    50 nrmse128 0.63 (177s)
+
+===== MAE on EV windows (median over 24 windows; ratio to Panda in brackets) =====
+  Bouali       h32: panda 0.302 (1.00x)  R 0.091 (0.30x)  ar 0.718 (2.37x)  hold 1.024 (3.39x)  W2mean 0.205 (0.68x)  RCmean 0.094 (0.31x)  RCsamp5 0.123 (0.41x)
+  Bouali       h128: panda 0.529 (1.00x)  R 0.117 (0.22x)  ar 0.730 (1.38x)  hold 0.953 (1.80x)  W2mean 0.336 (0.63x)  RCmean 0.119 (0.23x)  RCsamp5 0.156 (0.30x)
+  Rabinovich   h32: panda 0.113 (1.00x)  R 0.292 (2.58x)  ar 0.740 (6.53x)  hold 0.847 (7.48x)  W2mean 0.769 (6.79x)  RCmean 0.295 (2.60x)  RCsamp5 0.314 (2.77x)
+  Rabinovich   h128: panda 0.348 (1.00x)  R 0.475 (1.37x)  ar 0.742 (2.13x)  hold 0.819 (2.35x)  W2mean 0.820 (2.36x)  RCmean 0.476 (1.37x)  RCsamp5 0.520 (1.49x)
+
+===== medians per arm per system =====
+           arm      system  D_stsp    D_H    kl_rg  psd_hel2  cd_err   vpt  nrmse128  mae128   copy
+0   iaaft_ctx      Bouali   0.044  0.045    1.137     0.012   0.574   0.0     1.426   1.039  7.323
+1          ar      Bouali   7.608  0.241   62.982     0.589   1.701   5.0     0.978   0.734  8.664
+2        hold      Bouali  15.078  0.886   75.106     1.000   1.701   3.0     1.103   0.844  5.218
+3       panda      Bouali   4.123  0.227   61.710     0.358   1.664  12.0     0.688   0.490  8.339
+4           R      Bouali   0.778  0.151   46.814     0.189   1.498  91.0     0.128   0.079  7.036
+5      R_proj      Bouali   0.033  0.106    1.976     0.108   0.570   5.0     0.853   0.648  7.777
+6          W2      Bouali   0.308  0.161    6.623     0.082   1.055  15.0     0.597   0.397  5.688
+7     W2_proj      Bouali   0.033  0.106    1.946     0.103   0.519   2.0     1.019   0.716  8.067
+8     W2s0.25      Bouali   0.070  0.064    1.080     0.015   0.782   3.0     1.384   1.041  5.171
+9      W2s0.5      Bouali   0.115  0.073    1.054     0.020   0.632   2.0     1.378   1.016  4.522
+10     W2s1.0      Bouali   0.199  0.089    1.786     0.029   0.373   4.0     1.335   0.959  5.267
+11         RC      Bouali   0.150  0.272    3.410     0.177   0.914  34.0     0.219   0.147  9.866
+12    RC_proj      Bouali   0.033  0.106    1.115     0.111   0.580   2.0     0.665   0.479  8.420
+13     RCmean      Bouali   0.632  0.139   29.403     0.135   1.446  91.0     0.125   0.078  9.410
+14  h4R_iaaft      Bouali   0.039  0.043    1.137     0.012   0.574  91.0     0.128   0.079  7.323
+15     h4R_W2      Bouali   0.226  0.139    5.179     0.116   0.986  91.0     0.128   0.079  6.325
+16  iaaft_ctx  Rabinovich   0.088  0.085    1.467     0.025   0.802   0.0     1.578   1.159  6.029
+17         ar  Rabinovich  10.519  0.283   63.829     0.284   1.461   6.0     0.976   0.690  3.661
+18       hold  Rabinovich  15.868  0.594  105.874     1.000   1.461   4.0     1.196   0.751  7.357
+19      panda  Rabinovich   4.787  0.225   63.423     0.456   1.423  79.0     0.480   0.287  5.393
+20          R  Rabinovich   2.084  0.378   23.807     0.176   0.170  50.0     0.634   0.325  5.703
+21     R_proj  Rabinovich   0.077  0.173    1.663     0.042   0.746   0.0     1.222   0.876  5.218
+22         W2  Rabinovich   0.107  0.260    2.120     0.060   0.571   3.0     1.426   1.000  8.881
+23    W2_proj  Rabinovich   0.077  0.173    1.352     0.036   0.757   0.0     1.548   1.098  5.711
+24    W2s0.25  Rabinovich   0.028  0.079    1.228     0.025   0.706   0.0     1.514   1.165  5.546
+25     W2s0.5  Rabinovich   0.035  0.091    1.113     0.028   0.773   0.0     1.491   1.189  5.287
+26     W2s1.0  Rabinovich   0.043  0.121    1.257     0.033   0.732   0.0     1.524   1.133  5.400
+27         RC  Rabinovich   0.318  0.173    4.201     0.061   0.596  16.0     1.084   0.524  6.228
+28    RC_proj  Rabinovich   0.077  0.173    1.499     0.037   0.800   0.0     1.315   0.963  5.632
+29     RCmean  Rabinovich   1.855  0.393   23.258     0.190   0.181  50.0     0.635   0.333  5.545
+30  h4R_iaaft  Rabinovich   0.078  0.080    1.467     0.025   0.802  50.0     0.634   0.325  6.029
+31     h4R_W2  Rabinovich   0.438  0.274    6.034     0.103   0.504  50.0     0.634   0.325  8.944
+
+----- L1: arm beats iaaft_ctx on D_stsp AND D_H AND kl_rg (system medians) -----
+  R          beats the bar on 0 of 2: []
+  R_proj     beats the bar on 0 of 2: []
+  W2         beats the bar on 0 of 2: []
+  W2_proj    beats the bar on 0 of 2: []
+  W2s0.25    beats the bar on 1 of 2: ['Rabinovich']
+  W2s0.5     beats the bar on 0 of 2: []
+  W2s1.0     beats the bar on 0 of 2: []
+  RC         beats the bar on 0 of 2: []
+  RC_proj    beats the bar on 0 of 2: []
+  RCmean     beats the bar on 0 of 2: []
+  h4R_iaaft  beats the bar on 0 of 2: []
+  h4R_W2     beats the bar on 0 of 2: []
+----- L3: denoiser arms vs R_proj (D_stsp lower by >= 0.5 nat on how many systems) -----
+  W2         lower by >= 0.5 on 0 of 2  (diffs [-0.27, -0.03])
+  W2s0.25    lower by >= 0.5 on 0 of 2  (diffs [-0.04, 0.05])
+  W2s0.5     lower by >= 0.5 on 0 of 2  (diffs [-0.08, 0.04])
+  W2s1.0     lower by >= 0.5 on 0 of 2  (diffs [-0.17, 0.03])
+  RC         lower by >= 0.5 on 0 of 2  (diffs [-0.12, -0.24])
+  RCmean     lower by >= 0.5 on 0 of 2  (diffs [-0.6, -1.78])
+s2 done
+-------- cell 4 ok in 384s
+ALL CELLS OK

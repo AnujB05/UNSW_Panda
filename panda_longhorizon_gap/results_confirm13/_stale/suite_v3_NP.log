@@ -1,0 +1,8 @@
+[data] T1: train 30000 stop 3000 eval 24192 windows, 42 eval series
+[data] T2: train 30000 stop 3000 eval 8640 windows, 12 eval series
+[data] T3: train 30000 stop 3000 eval 1176 windows, 49 eval series
+
+=== NP S_T1 seed 0: params 248176 types ['T1'] ===
+C:\Users\user\Desktop\UNSW_Panda\panda_longhorizon_gap\suite.py:140: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  loss = (arm.run(arm.net, ctx, fc, has, tid) - yt).abs().mean(); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(arm.net.parameters(), 1.0); opt.step(); run = 0.98 * run + 0.02 * float(loss) if it > 1 else float(loss)

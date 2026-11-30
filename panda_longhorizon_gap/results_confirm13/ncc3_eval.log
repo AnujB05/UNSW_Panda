@@ -1,0 +1,104 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 8s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 15s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.15 s per call (D=3)
+ETTh1 scored (52s)
+ETTh2 scored (31s)
+ETTm1 scored (31s)
+ETTm2 scored (31s)
+
+===== ETT MAE, horizon 96 =====
+set    ETTh1  ETTh2  ETTm1  ETTm2
+arm                              
+BL30   0.406  0.335  0.327  0.265
+CPs0   0.413  0.354  0.302  0.258
+CPs1   0.402  0.352  0.308  0.251
+LIN    0.414  0.333  0.336  0.265
+NPs0   0.411  0.347  0.299  0.254
+NPs1   0.415  0.344  0.304  0.258
+R_E    0.389  0.338  0.290  0.250
+hold   0.708  0.415  0.592  0.316
+panda  0.437  0.370  0.380  0.330
+smean  0.385  0.345  0.364  0.369
+
+===== ETT MAE, horizon 192 =====
+set    ETTh1  ETTh2  ETTm1  ETTm2
+arm                              
+BL30   0.415  0.347  0.367  0.297
+CPs0   0.430  0.366  0.357  0.296
+CPs1   0.420  0.365  0.352  0.293
+LIN    0.421  0.347  0.375  0.300
+NPs0   0.425  0.357  0.351  0.293
+NPs1   0.426  0.358  0.353  0.294
+R_E    0.402  0.348  0.336  0.288
+hold   0.713  0.429  0.652  0.359
+panda  0.461  0.380  0.439  0.357
+smean  0.401  0.355  0.374  0.365
+
+===== ETT MAE, horizon 336 =====
+set    ETTh1  ETTh2  ETTm1  ETTm2
+arm                              
+BL30   0.426  0.374  0.394  0.326
+CPs0   0.443  0.389  0.389  0.321
+CPs1   0.438  0.393  0.387  0.322
+LIN    0.428  0.377  0.401  0.332
+NPs0   0.435  0.384  0.386  0.319
+NPs1   0.439  0.387  0.382  0.319
+R_E    0.415  0.373  0.372  0.313
+hold   0.715  0.455  0.674  0.396
+panda  0.487  0.407  0.497  0.377
+smean  0.410  0.380  0.390  0.368
+
+===== ETT MAE, horizon 720 =====
+set    ETTh1  ETTh2  ETTm1  ETTm2
+arm                              
+BL30   0.468  0.428  0.428  0.377
+CPs0   0.498  0.443  0.436  0.374
+CPs1   0.498  0.445  0.433  0.373
+LIN    0.469  0.431  0.434  0.381
+NPs0   0.476  0.432  0.419  0.369
+NPs1   0.477  0.436  0.415  0.368
+R_E    0.451  0.420  0.404  0.364
+hold   0.729  0.490  0.688  0.454
+panda  0.559  0.464  0.555  0.420
+smean  0.439  0.430  0.422  0.404
+
+===== A1-A3 read-out (NP / CP2, mean of seeds 0,1) =====
+  h336 NP/CP ratio per set ['ETTh1', 'ETTh2', 'ETTm1', 'ETTm2']: [0.992, 0.986, 0.99, 0.991] | seed spread NP [0.007, 0.007, 0.01, 0.001] CP [0.012, 0.008, 0.007, 0.001]
+  h720 NP/CP ratio per set ['ETTh1', 'ETTh2', 'ETTm1', 'ETTm2']: [0.956, 0.979, 0.96, 0.988] | seed spread NP [0.001, 0.009, 0.01, 0.002] CP [0.001, 0.005, 0.005, 0.003]
+  h336: A1 sets met [] | A2 sets met ['ETTh1', 'ETTh2', 'ETTm1', 'ETTm2']
+  h720: A1 sets met [] | A2 sets met ['ETTh1', 'ETTh2', 'ETTm1', 'ETTm2']
+  A3 h336: NP/E [1.053, 1.032, 1.034, 1.02] | CP/E [1.061, 1.047, 1.044, 1.029] | NP/Panda [0.898, 0.946, 0.774, 0.845]
+  A3 h720: NP/E [1.055, 1.033, 1.033, 1.013] | CP/E [1.103, 1.056, 1.076, 1.025] | NP/Panda [0.853, 0.936, 0.752, 0.877]
+ncc3 eval done
+-------- cell 4 ok in 150s
+ALL CELLS OK

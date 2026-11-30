@@ -1,0 +1,38 @@
+{
+ "P0": {
+  "lorenz63": false,
+  "rossler": true,
+  "vdp": true
+ },
+ "P2": {
+  "lorenz63": true,
+  "rossler": true,
+  "vdp": true
+ },
+ "P3": {
+  "lorenz63": true,
+  "rossler": true,
+  "vdp": true
+ },
+ "P5": {
+  "lorenz63": {
+   "auroc": 0.9995081018518518,
+   "kept": 1.0,
+   "frac": 1.0,
+   "mae_ratio": 0.8652749061584473
+  },
+  "rossler": {
+   "auroc": 1.0,
+   "kept": 1.0,
+   "frac": 1.0,
+   "mae_ratio": 0.6869789958000183
+  },
+  "vdp": {
+   "auroc": 1.0,
+   "kept": 1.0,
+   "frac": 1.0,
+   "mae_ratio": 0.10221420973539352
+  }
+ },
+ "P6": "3/3 systems with NND ratio >= 1.25"
+}

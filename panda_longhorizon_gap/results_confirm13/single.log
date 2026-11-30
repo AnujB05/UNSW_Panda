@@ -1,0 +1,59 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 23s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 8s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 23s
+
+######## CELL 4 ########
+candidates: 46 [('Arneodo', (24, 4096, 3)), ('AzizAlaouiLeslieGower', (24, 4096, 3)), ('Bouali', (24, 4096, 3)), ('BurkeShaw', (24, 4096, 3)), ('CaTwoPlus', (24, 4096, 3)), ('ChenLee', (24, 4096, 3))]
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train/held series: {'Bouali': (57, 15), 'Rabinovich': (57, 15), 'SprottH': (57, 15)}
+[arm A1] train on ['Bouali'] | params 248176 steps 4000
+    step 1000/4000 loss 0.3455 (472s)
+[snapshot A1 step 1000] loss 0.3455 | h32 in-system true/surr 0.870 true/shuf 0.861 | cross-system true/surr 1.060 true/shuf 1.026  (eval 24s, elapsed 508s)
+    step 2000/4000 loss 0.2816 (969s)
+[snapshot A1 step 2000] loss 0.2816 | h32 in-system true/surr 0.825 true/shuf 0.757 | cross-system true/surr 1.053 true/shuf 1.026  (eval 24s, elapsed 1005s)
+    step 3000/4000 loss 0.2485 (1461s)
+    step 4000/4000 loss 0.2456 (1940s)
+[snapshot A1 step 4000] loss 0.2456 | h32 in-system true/surr 0.682 true/shuf 0.619 | cross-system true/surr 1.039 true/shuf 1.011  (eval 23s, elapsed 1976s)
+[arm A2] train on ['Rabinovich'] | params 248176 steps 4000
+    step 1000/4000 loss 0.3055 (480s)
+[snapshot A2 step 1000] loss 0.3055 | h32 in-system true/surr 1.061 true/shuf 0.924 | cross-system true/surr 1.025 true/shuf 1.055  (eval 24s, elapsed 2480s)
+    step 2000/4000 loss 0.2547 (989s)
+[snapshot A2 step 2000] loss 0.2547 | h32 in-system true/surr 1.040 true/shuf 0.907 | cross-system true/surr 1.004 true/shuf 1.028  (eval 24s, elapsed 2989s)
+    step 3000/4000 loss 0.2326 (1510s)
+    step 4000/4000 loss 0.2270 (2009s)
+[snapshot A2 step 4000] loss 0.2270 | h32 in-system true/surr 1.077 true/shuf 0.939 | cross-system true/surr 1.002 true/shuf 1.027  (eval 24s, elapsed 4009s)
+[arm A3] train on ['SprottH'] | params 248176 steps 4000
+    step 1000/4000 loss 0.2976 (575s)
+[snapshot A3 step 1000] loss 0.2976 | h32 in-system true/surr 0.938 true/shuf 1.010 | cross-system true/surr 1.074 true/shuf 1.004  (eval 43s, elapsed 4627s)
+    step 2000/4000 loss 0.2644 (3305s)
+[snapshot A3 step 2000] loss 0.2644 | h32 in-system true/surr 0.929 true/shuf 0.994 | cross-system true/surr 1.056 true/shuf 0.993  (eval 24s, elapsed 7339s)
+    step 3000/4000 loss 0.2472 (3826s)
+    step 4000/4000 loss 0.2434 (4314s)
+[snapshot A3 step 4000] loss 0.2434 | h32 in-system true/surr 0.910 true/shuf 0.964 | cross-system true/surr 1.044 true/shuf 0.981  (eval 24s, elapsed 8347s)
+[arm P3] train on ['Bouali', 'Rabinovich', 'SprottH'] | params 248176 steps 4000
+    step 1000/4000 loss 0.3810 (488s)
+[snapshot P3 step 1000] loss 0.3810 | h32 in-system true/surr 0.969 true/shuf 0.959 | cross-system true/surr nan true/shuf nan  (eval 25s, elapsed 8860s)
+    step 2000/4000 loss 0.3269 (1002s)
+[snapshot P3 step 2000] loss 0.3269 | h32 in-system true/surr 1.003 true/shuf 0.933 | cross-system true/surr nan true/shuf nan  (eval 24s, elapsed 9374s)
+    step 3000/4000 loss 0.2991 (1514s)
+    step 4000/4000 loss 0.2947 (1876s)
+[snapshot P3 step 4000] loss 0.2947 | h32 in-system true/surr 0.987 true/shuf 0.924 | cross-system true/surr nan true/shuf nan  (eval 14s, elapsed 10237s)
+single done
+-------- cell 4 ok in 10239s
+ALL CELLS OK

@@ -1,0 +1,54 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 9s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 3s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 17s
+
+######## CELL 4 ########
+systems: ['Bouali', 'Rabinovich', 'SprottH'] | trajectories x T x D: [(24, 4096, 3), (24, 4096, 3), (24, 4096, 3)]
+train series / held series per level: {'Bouali': (57, {1: 3, 3: 9, 9: 3}), 'Rabinovich': (57, {1: 3, 3: 9, 9: 3}), 'SprottH': (57, {1: 3, 3: 9, 9: 3})}
+variant W2 | resume: arms complete: []
+[W2 arm A1 seed 0] train on ['Bouali'] | params 248176 steps 4000
+    step 1000/4000 loss 0.4049 (698s)
+[W2 snapshot A1 s0 step 1000] loss 0.4049 | h32 in-system CRPS true/surr 0.480 true/shuf 0.324 | MAE-of-mean true/shuf 0.420 true/AR 0.562 true/hold 0.394 true/orc 9.549  (eval 26s, elapsed 728s)
+    step 2000/4000 loss 0.3112 (1244s)
+[W2 snapshot A1 s0 step 2000] loss 0.3112 | h32 in-system CRPS true/surr 0.324 true/shuf 0.213 | MAE-of-mean true/shuf 0.285 true/AR 0.382 true/hold 0.268 true/orc 6.492  (eval 26s, elapsed 1273s)
+    step 3000/4000 loss 0.2754 (1868s)
+    step 4000/4000 loss 0.2620 (2393s)
+[W2 snapshot A1 s0 step 4000] loss 0.2620 | h32 in-system CRPS true/surr 0.236 true/shuf 0.155 | MAE-of-mean true/shuf 0.215 true/AR 0.286 true/hold 0.200 true/orc 4.856  (eval 33s, elapsed 2430s)
+saved ckpt
+[W2 arm A2 seed 0] train on ['Rabinovich'] | params 248176 steps 4000
+    step 1000/4000 loss 0.5372 (535s)
+[W2 snapshot A2 s0 step 1000] loss 0.5372 | h32 in-system CRPS true/surr 0.846 true/shuf 0.878 | MAE-of-mean true/shuf 0.910 true/AR 1.199 true/hold 1.047 true/orc 2.053  (eval 27s, elapsed 2992s)
+    step 2000/4000 loss 0.4733 (1159s)
+[W2 snapshot A2 s0 step 2000] loss 0.4733 | h32 in-system CRPS true/surr 0.812 true/shuf 0.825 | MAE-of-mean true/shuf 0.874 true/AR 1.138 true/hold 0.994 true/orc 1.950  (eval 26s, elapsed 3615s)
+    step 3000/4000 loss 0.4470 (1721s)
+    step 4000/4000 loss 0.4283 (2265s)
+[W2 snapshot A2 s0 step 4000] loss 0.4283 | h32 in-system CRPS true/surr 0.764 true/shuf 0.762 | MAE-of-mean true/shuf 0.800 true/AR 1.039 true/hold 0.908 true/orc 1.781  (eval 44s, elapsed 4740s)
+saved ckpt
+[W2 arm A3 seed 0] train on ['SprottH'] | params 248176 steps 4000
+    step 1000/4000 loss 0.5089 (2335s)
+[W2 snapshot A3 s0 step 1000] loss 0.5089 | h32 in-system CRPS true/surr 1.117 true/shuf 0.859 | MAE-of-mean true/shuf 0.913 true/AR 1.202 true/hold 0.816 true/orc 6.487  (eval 25s, elapsed 7100s)
+    step 2000/4000 loss 0.4656 (2840s)
+[W2 snapshot A3 s0 step 2000] loss 0.4656 | h32 in-system CRPS true/surr 1.000 true/shuf 0.749 | MAE-of-mean true/shuf 0.822 true/AR 1.118 true/hold 0.759 true/orc 6.033  (eval 24s, elapsed 7604s)
+    step 3000/4000 loss 0.4456 (3342s)
+    step 4000/4000 loss 0.4310 (3738s)
+[W2 snapshot A3 s0 step 4000] loss 0.4310 | h32 in-system CRPS true/surr 0.978 true/shuf 0.719 | MAE-of-mean true/shuf 0.720 true/AR 1.067 true/hold 0.725 true/orc 5.760  (eval 14s, elapsed 8491s)
+saved ckpt
+wide done
+-------- cell 4 ok in 8496s
+ALL CELLS OK

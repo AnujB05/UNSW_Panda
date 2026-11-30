@@ -1,0 +1,293 @@
+
+######## CELL 1 ########
+config ok | steps 3000 | v4 96 3 | variants ['L1ch', 'L2ch', 'L3ch', 'L2mx'] | out results_confirm13 | L,K = 128 28
+-------- cell 1 ok in 8s
+
+######## CELL 2 ########
+systems with stored v2/acal rollouts: 10
+dev systems used: 12 | ['AnishchenkoAstakhov', 'AtmosphericRegime', 'BateHilker', 'BeerRNN', 'Bouali2', 'CaTwoPlusQuasiperiodic', 'CarrollRossler', 'CellCycle', 'Chua', 'CoevolvingPredatorPrey', 'ConsecutiveReactionCSTR', 'Lorenz96']
+dims: {3: 10, 6: 1, 4: 1}
+pretraining systems: 52 | by dimension: {3: 46, 6: 1, 4: 5}
+metric module: dm_metrics
+estimators ready | D_stsp bins by D: {1: 30, 2: 30, 3: 30, 4: 12, 6: 5}
+swd ready
+-------- cell 2 ok in 2s
+
+######## CELL 3 ########
+systems with confirm10 caches: 12 of 12 | with stored acal_ref: 10 | with hybrids: 12
+accessors ready: val(system, arm, metric), tabof, eval_new, rollout_of, paired_tab
+-------- cell 3 ok in 10s
+
+######## CELL 4 ########
+  threads 2: 0.300 s/step
+  threads 4: 0.311 s/step
+using 2 threads (0.300 s/step => ~15 min per model at STEPS=3000)
+training bank: chaotic series (3276, 4096, 1), synthetic non-chaotic (400, 4096, 1)
+[train] L1ch: whiten=False data=chaos params=248176 steps=3000
+    step 500/3000 loss 0.5508 (142s)
+    step 1000/3000 loss 0.4612 (286s)
+    step 1500/3000 loss 0.4332 (429s)
+    step 2000/3000 loss 0.4115 (572s)
+    step 2500/3000 loss 0.3958 (715s)
+    step 3000/3000 loss 0.3900 (858s)
+[train] L1ch done in 858s
+[train] L2ch: whiten=False data=chaos params=248176 steps=3000
+    step 500/3000 loss 0.5434 (143s)
+    step 1000/3000 loss 0.4493 (286s)
+    step 1500/3000 loss 0.4235 (428s)
+    step 2000/3000 loss 0.3999 (572s)
+    step 2500/3000 loss 0.3933 (721s)
+    step 3000/3000 loss 0.3916 (870s)
+[train] L2ch done in 870s
+[train] L3ch: whiten=True data=chaos params=248176 steps=3000
+    step 500/3000 loss 1.3615 (148s)
+    step 1000/3000 loss 1.1522 (297s)
+    step 1500/3000 loss 1.1136 (450s)
+    step 2000/3000 loss 1.0584 (601s)
+    step 2500/3000 loss 1.0783 (753s)
+    step 3000/3000 loss 1.0761 (905s)
+[train] L3ch done in 905s
+[train] L2mx: whiten=False data=mixed params=248176 steps=3000
+    step 500/3000 loss 0.6018 (139s)
+    step 1000/3000 loss 0.5198 (282s)
+    step 1500/3000 loss 0.4963 (421s)
+    step 2000/3000 loss 0.4799 (569s)
+    step 2500/3000 loss 0.4714 (708s)
+    step 3000/3000 loss 0.4647 (846s)
+[train] L2mx done in 846s
+
+===== T: held-out dev denoising loss (whitened models live in another space: compare within the whiten flag only) =====
+model  dev_loss
+ L1ch    0.3722
+ L2ch    0.3667
+ L3ch    0.9863
+ L2mx    0.3786
+-------- cell 4 ok in 3492s
+
+######## CELL 5 ########
+AnishchenkoAstakhov            181s  arms 39
+AtmosphericRegime              177s  arms 39
+BateHilker                     178s  arms 39
+BeerRNN                        178s  arms 39
+Bouali2                        176s  arms 39
+CaTwoPlusQuasiperiodic         179s  arms 39
+CarrollRossler                 184s  arms 39
+CellCycle                      347s  arms 39
+Chua                           179s  arms 39
+CoevolvingPredatorPrey         179s  arms 39
+ConsecutiveReactionCSTR        178s  arms 39
+Lorenz96                       232s  arms 39
+
+===== P: CRPS (MAE for deterministic arms), k=1, horizon 32, median over series (lower is better) =====
+                          hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|ar_shuf  L2ch|panda  L2ch|panda_shuf  L3ch|ar  L2mx|ar  L2mx|panda
+AnishchenkoAstakhov      0.951  0.689  0.214  0.510      0.510         0.516      0.522    0.515         0.516       0.515            0.519    0.577    0.525       0.526
+AtmosphericRegime        1.017  0.614  0.423  0.559      0.581         0.589      0.576    0.574         0.574       0.582            0.582    0.593    0.572       0.574
+BateHilker               1.160  0.703  0.103  0.536      0.511         0.512      0.502    0.501         0.501       0.504            0.502    0.562    0.508       0.509
+BeerRNN                  1.028  0.415  0.287  0.523      0.538         0.529      0.552    0.552         0.549       0.552            0.551    0.528    0.538       0.538
+Bouali2                  0.381  0.205  0.070  0.474      0.418         0.458      0.399    0.403         0.402       0.381            0.377    0.470    0.418       0.415
+CaTwoPlusQuasiperiodic   0.792  0.607  0.105  0.383      0.406         0.406      0.415    0.409         0.409       0.410            0.415    0.490    0.410       0.407
+CarrollRossler           0.959  0.290  0.082  0.508      0.530         0.547      0.542    0.545         0.544       0.544            0.544    0.601    0.557       0.559
+CellCycle                0.814  0.650  0.173  0.472      0.528         0.542      0.524    0.516         0.519       0.509            0.511    0.570    0.534       0.525
+Chua                     0.643  0.404  0.136  0.524      0.527         0.571      0.508    0.517         0.543       0.514            0.530    0.528    0.533       0.532
+CoevolvingPredatorPrey   0.726  0.515  0.094  0.489      0.375         0.511      0.352    0.366         0.384       0.361            0.372    0.519    0.367       0.368
+ConsecutiveReactionCSTR  1.485  0.471  0.193  0.519      0.489         0.495      0.503    0.501         0.500       0.502            0.503    0.505    0.510       0.511
+Lorenz96                 0.778  0.668  0.173  0.549      0.508         0.594      0.513    0.524         0.518       0.514            0.513    0.546    0.492       0.491
+medians over systems: {'hold': 0.882, 'ar': 0.561, 'panda': 0.154, 'surr': 0.514, 'L1ch|nofc': 0.51, 'L1ch|shufctx': 0.522, 'L2ch|nofc': 0.511, 'L2ch|ar': 0.516, 'L2ch|ar_shuf': 0.517, 'L2ch|panda': 0.511, 'L2ch|panda_shuf': 0.512, 'L3ch|ar': 0.537, 'L2mx|ar': 0.518, 'L2mx|panda': 0.518}
+
+===== P: CRPS (MAE for deterministic arms), k=1, horizon 128, median over series (lower is better) =====
+                          hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|ar_shuf  L2ch|panda  L2ch|panda_shuf  L3ch|ar  L2mx|ar  L2mx|panda
+AnishchenkoAstakhov      0.923  0.757  0.441  0.526      0.523         0.539      0.522    0.523         0.524       0.522            0.522    0.576    0.526       0.525
+AtmosphericRegime        0.826  0.729  0.383  0.516      0.530         0.536      0.524    0.523         0.523       0.523            0.522    0.575    0.530       0.528
+BateHilker               1.002  0.753  0.174  0.512      0.547         0.540      0.544    0.538         0.539       0.544            0.543    0.575    0.534       0.534
+BeerRNN                  0.988  0.646  0.580  0.560      0.567         0.574      0.571    0.572         0.572       0.572            0.572    0.571    0.573       0.573
+Bouali2                  0.664  0.491  0.084  0.357      0.349         0.393      0.352    0.348         0.350       0.344            0.346    0.463    0.356       0.348
+CaTwoPlusQuasiperiodic   0.923  0.763  0.145  0.480      0.545         0.550      0.546    0.545         0.545       0.543            0.544    0.583    0.538       0.537
+CarrollRossler           0.979  0.334  0.145  0.466      0.514         0.522      0.509    0.513         0.514       0.514            0.514    0.571    0.512       0.512
+CellCycle                0.886  0.761  0.556  0.494      0.516         0.536      0.513    0.501         0.502       0.505            0.504    0.570    0.510       0.506
+Chua                     0.928  0.702  0.466  0.541      0.573         0.596      0.580    0.573         0.562       0.577            0.580    0.602    0.574       0.576
+CoevolvingPredatorPrey   0.980  0.745  0.239  0.479      0.505         0.527      0.497    0.493         0.494       0.491            0.493    0.588    0.511       0.507
+ConsecutiveReactionCSTR  1.593  0.678  0.241  0.564      0.538         0.540      0.543    0.539         0.539       0.538            0.537    0.547    0.547       0.548
+Lorenz96                 0.933  0.795  0.491  0.567      0.566         0.577      0.566    0.560         0.561       0.558            0.558    0.567    0.566       0.564
+medians over systems: {'hold': 0.93, 'ar': 0.737, 'panda': 0.312, 'surr': 0.514, 'L1ch|nofc': 0.534, 'L1ch|shufctx': 0.539, 'L2ch|nofc': 0.533, 'L2ch|ar': 0.531, 'L2ch|ar_shuf': 0.531, 'L2ch|panda': 0.531, 'L2ch|panda_shuf': 0.53, 'L3ch|ar': 0.573, 'L2mx|ar': 0.532, 'L2mx|panda': 0.531}
+
+===== P: CRPS (MAE for deterministic arms), k=16, horizon 32, median over series (lower is better) =====
+                          hold     ar   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|ar_shuf  L3ch|ar  L2mx|ar
+AnishchenkoAstakhov      1.161  0.723  0.579      0.598         0.592      0.580    0.574         0.574    0.623    0.600
+AtmosphericRegime        1.187  0.545  0.496      0.531         0.540      0.532    0.528         0.528    0.606    0.545
+BateHilker               0.817  0.497  0.465      0.475         0.484      0.479    0.451         0.452    0.483    0.452
+BeerRNN                  1.162  0.374  0.552      0.544         0.546      0.548    0.548         0.546    0.552    0.543
+Bouali2                  0.296  0.220  0.534      0.406         0.490      0.398    0.409         0.410    0.519    0.431
+CaTwoPlusQuasiperiodic   0.972  0.442  0.418      0.443         0.435      0.442    0.439         0.439    0.524    0.437
+CarrollRossler           0.944  0.239  0.525      0.570         0.585      0.577    0.575         0.575    0.675    0.594
+CellCycle                0.850  0.683  0.504      0.438         0.541      0.437    0.447         0.452    0.530    0.443
+Chua                     0.755  0.365  0.574      0.552         0.536      0.550    0.552         0.541    0.595    0.562
+CoevolvingPredatorPrey   0.349  0.448  0.363      0.390         0.381      0.374    0.380         0.377    0.524    0.398
+ConsecutiveReactionCSTR  0.965  0.492  0.533      0.494         0.500      0.487    0.484         0.484    0.607    0.496
+Lorenz96                 0.908  0.752  0.650      0.534         0.578      0.538    0.555         0.558    0.557    0.556
+medians over systems: {'hold': 0.926, 'ar': 0.47, 'panda': nan, 'surr': 0.529, 'L1ch|nofc': 0.512, 'L1ch|shufctx': 0.538, 'L2ch|nofc': 0.51, 'L2ch|ar': 0.506, 'L2ch|ar_shuf': 0.506, 'L2ch|panda': nan, 'L2ch|panda_shuf': nan, 'L3ch|ar': 0.555, 'L2mx|ar': 0.52, 'L2mx|panda': nan}
+
+===== P: CRPS (MAE for deterministic arms), k=16, horizon 128, median over series (lower is better) =====
+                          hold     ar   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|ar_shuf  L3ch|ar  L2mx|ar
+AnishchenkoAstakhov      1.067  0.765  0.550      0.556         0.541      0.553    0.550         0.550    0.599    0.552
+AtmosphericRegime        1.021  0.720  0.523      0.539         0.549      0.545    0.539         0.539    0.619    0.544
+BateHilker               0.928  0.756  0.477      0.544         0.520      0.547    0.547         0.546    0.588    0.551
+BeerRNN                  1.103  0.640  0.541      0.559         0.571      0.561    0.563         0.563    0.589    0.559
+Bouali2                  0.798  0.582  0.514      0.437         0.434      0.434    0.447         0.442    0.526    0.449
+CaTwoPlusQuasiperiodic   1.263  0.635  0.513      0.555         0.555      0.560    0.556         0.556    0.591    0.551
+CarrollRossler           0.928  0.223  0.452      0.565         0.549      0.566    0.563         0.563    0.581    0.562
+CellCycle                0.873  0.786  0.518      0.515         0.556      0.513    0.515         0.512    0.612    0.515
+Chua                     1.151  0.782  0.526      0.605         0.631      0.592    0.589         0.606    0.610    0.591
+CoevolvingPredatorPrey   0.784  0.740  0.524      0.548         0.529      0.536    0.538         0.536    0.608    0.545
+ConsecutiveReactionCSTR  1.044  0.683  0.562      0.553         0.555      0.551    0.552         0.552    0.600    0.553
+Lorenz96                 0.951  0.798  0.548      0.567         0.575      0.566    0.562         0.561    0.575    0.568
+medians over systems: {'hold': 0.986, 'ar': 0.73, 'panda': nan, 'surr': 0.524, 'L1ch|nofc': 0.554, 'L1ch|shufctx': 0.552, 'L2ch|nofc': 0.552, 'L2ch|ar': 0.551, 'L2ch|ar_shuf': 0.551, 'L2ch|panda': nan, 'L2ch|panda_shuf': nan, 'L3ch|ar': 0.595, 'L2mx|ar': 0.551, 'L2mx|panda': nan}
+-------- cell 5 ok in 2368s
+
+######## CELL 6 ########
+AnishchenkoAstakhov            219s  L1ch_h4: D_stsp 9.06 D_H 0.500 L2ch_h4: D_stsp 9.15 D_H 0.493 L2ch_roll0: D_stsp 8.20 D_H 0.268 L3ch_h4: D_stsp 10.05 D_H 0.479 L2mx_h4: D_stsp 9.17 D_H 0.543
+AtmosphericRegime              200s  L1ch_h4: D_stsp 10.75 D_H 0.484 L2ch_h4: D_stsp 10.83 D_H 0.469 L2ch_roll0: D_stsp 11.47 D_H 0.465 L3ch_h4: D_stsp 10.62 D_H 0.492 L2mx_h4: D_stsp 10.85 D_H 0.484
+BateHilker                     166s  L1ch_h4: D_stsp 10.62 D_H 0.310 L2ch_h4: D_stsp 10.62 D_H 0.299 L2ch_roll0: D_stsp 10.09 D_H 0.286 L3ch_h4: D_stsp 10.30 D_H 0.295 L2mx_h4: D_stsp 10.55 D_H 0.295
+BeerRNN                        214s  L1ch_h4: D_stsp 11.64 D_H 0.509 L2ch_h4: D_stsp 11.63 D_H 0.495 L2ch_roll0: D_stsp 11.76 D_H 0.466 L3ch_h4: D_stsp 11.59 D_H 0.570 L2mx_h4: D_stsp 11.67 D_H 0.518
+Bouali2                        166s  L1ch_h4: D_stsp 6.60 D_H 0.389 L2ch_h4: D_stsp 6.49 D_H 0.382 L2ch_roll0: D_stsp 7.60 D_H 0.447 L3ch_h4: D_stsp 7.98 D_H 0.512 L2mx_h4: D_stsp 6.62 D_H 0.384
+CaTwoPlusQuasiperiodic         211s  L1ch_h4: D_stsp 9.63 D_H 0.415 L2ch_h4: D_stsp 9.58 D_H 0.380 L2ch_roll0: D_stsp 10.43 D_H 0.399 L3ch_h4: D_stsp 9.71 D_H 0.544 L2mx_h4: D_stsp 9.68 D_H 0.423
+CarrollRossler                 189s  L1ch_h4: D_stsp 10.20 D_H 0.458 L2ch_h4: D_stsp 10.40 D_H 0.437 L2ch_roll0: D_stsp 11.25 D_H 0.462 L3ch_h4: D_stsp 10.24 D_H 0.533 L2mx_h4: D_stsp 10.30 D_H 0.443
+CellCycle                      351s  L1ch_h4: D_stsp 5.62 D_H 0.229 L2ch_h4: D_stsp 5.63 D_H 0.224 L2ch_roll0: D_stsp 5.75 D_H 0.219 L3ch_h4: D_stsp 5.63 D_H 0.243 L2mx_h4: D_stsp 5.65 D_H 0.222
+Chua                           174s  L1ch_h4: D_stsp 10.90 D_H 0.368 L2ch_h4: D_stsp 10.87 D_H 0.376 L2ch_roll0: D_stsp 10.97 D_H 0.396 L3ch_h4: D_stsp 10.71 D_H 0.477 L2mx_h4: D_stsp 10.92 D_H 0.360
+CoevolvingPredatorPrey         165s  L1ch_h4: D_stsp 9.36 D_H 0.259 L2ch_h4: D_stsp 9.54 D_H 0.254 L2ch_roll0: D_stsp 10.48 D_H 0.260 L3ch_h4: D_stsp 9.90 D_H 0.285 L2mx_h4: D_stsp 9.44 D_H 0.268
+ConsecutiveReactionCSTR        206s  L1ch_h4: D_stsp 7.27 D_H 0.431 L2ch_h4: D_stsp 7.10 D_H 0.414 L2ch_roll0: D_stsp 9.63 D_H 0.427 L3ch_h4: D_stsp 7.87 D_H 0.578 L2mx_h4: D_stsp 7.11 D_H 0.432
+Lorenz96                       215s  L1ch_h4: D_stsp 10.54 D_H 0.200 L2ch_h4: D_stsp 10.55 D_H 0.196 L2ch_roll0: D_stsp 10.83 D_H 0.233 L3ch_h4: D_stsp 10.51 D_H 0.274 L2mx_h4: D_stsp 10.55 D_H 0.186
+
+===== R: medians over the dev systems (lower is better; bar = h4_iaaft) =====
+                          D_stsp    D_H   kl_rg  cd_err     copy
+panda                     11.691  0.219  59.650   1.598    6.793
+h4_iaaft                   7.132  0.065   1.131   0.487    6.588
+pooled-h32-ci-s0_flatcal   9.203  0.516   2.048   0.646   11.729
+v4_L1ch_h4                 9.912  0.402   4.316   0.853   12.586
+v4_L2ch_h4                 9.987  0.381   4.504   0.837   12.387
+v4_L2ch_roll0             10.453  0.398   3.802   0.987   12.788
+v4_L3ch_h4                10.144  0.485  34.680   1.032  431.440
+v4_L2mx_h4                 9.989  0.403   4.396   0.876   12.512
+-------- cell 6 ok in 2477s
+
+######## CELL 7 ########
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0154   |first step - last context| 0.0645
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0146   |first step - last context| 0.0716
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0146; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.06 s per call (D=3)
+ETTh1: 446s, 168 series
+ETTh2: 451s, 168 series
+ETTm1: 447s, 168 series
+ETTm2: 440s, 168 series
+
+===== E: ETT test segment, MAE (train-standardised units; deterministic arms: MAE; models: mean read-out MAE), horizon 32 =====
+        hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|panda  L2ch|panda_shuf  L3ch|panda  L2mx|nofc  L2mx|ar  L2mx|panda  L2mx|panda_shuf
+ETTh1  0.562  0.489  0.412  0.565      0.531         0.544      0.525    0.525       0.525            0.525       0.650      0.530    0.531       0.531            0.531
+ETTh2  0.361  0.305  0.338  0.438      0.374         0.439      0.370    0.374       0.376            0.378       0.431      0.365    0.367       0.368            0.369
+ETTm1  0.523  0.467  0.402  0.627      0.560         0.673      0.556    0.560       0.558            0.562       0.664      0.559    0.562       0.559            0.563
+ETTm2  0.287  0.262  0.246  0.396      0.335         0.420      0.333    0.337       0.337            0.342       0.368      0.329    0.332       0.332            0.336
+
+===== E: ETT test segment, MAE (train-standardised units; deterministic arms: MAE; models: mean read-out MAE), horizon 128 =====
+        hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|panda  L2ch|panda_shuf  L3ch|panda  L2mx|nofc  L2mx|ar  L2mx|panda  L2mx|panda_shuf
+ETTh1  0.616  0.555  0.493  0.598      0.579         0.588      0.572    0.572       0.573            0.573       0.663      0.578    0.579       0.579            0.579
+ETTh2  0.467  0.376  0.417  0.447      0.413         0.458      0.410    0.412       0.414            0.415       0.457      0.411    0.412       0.413            0.414
+ETTm1  0.628  0.525  0.455  0.602      0.581         0.633      0.579    0.579       0.579            0.580       0.636      0.584    0.586       0.585            0.586
+ETTm2  0.371  0.311  0.301  0.362      0.333         0.391      0.332    0.335       0.334            0.336       0.374      0.333    0.334       0.333            0.335
+
+===== E: ETT test segment, CRPS (train-standardised units; deterministic arms: MAE; models: CRPS), horizon 32 =====
+        hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|panda  L2ch|panda_shuf  L3ch|panda  L2mx|nofc  L2mx|ar  L2mx|panda  L2mx|panda_shuf
+ETTh1  0.562  0.489  0.412  0.356      0.343         0.354      0.343    0.343       0.343            0.343       0.438      0.342    0.342       0.342            0.342
+ETTh2  0.361  0.305  0.338  0.306      0.247         0.307      0.245    0.249       0.250            0.251       0.291      0.242    0.244       0.244            0.244
+ETTm1  0.523  0.467  0.402  0.424      0.363         0.459      0.363    0.366       0.364            0.368       0.442      0.362    0.363       0.361            0.364
+ETTm2  0.287  0.262  0.246  0.265      0.216         0.291      0.215    0.218       0.217            0.220       0.246      0.214    0.217       0.216            0.218
+
+===== E: ETT test segment, CRPS (train-standardised units; deterministic arms: MAE; models: CRPS), horizon 128 =====
+        hold     ar  panda   surr  L1ch|nofc  L1ch|shufctx  L2ch|nofc  L2ch|ar  L2ch|panda  L2ch|panda_shuf  L3ch|panda  L2mx|nofc  L2mx|ar  L2mx|panda  L2mx|panda_shuf
+ETTh1  0.616  0.555  0.493  0.386      0.381         0.390      0.381    0.381       0.382            0.382       0.444      0.379    0.380       0.380            0.380
+ETTh2  0.467  0.376  0.417  0.308      0.278         0.318      0.277    0.278       0.279            0.280       0.306      0.277    0.278       0.278            0.279
+ETTm1  0.628  0.525  0.455  0.400      0.378         0.423      0.379    0.378       0.378            0.379       0.429      0.378    0.378       0.378            0.378
+ETTm2  0.371  0.311  0.301  0.241      0.219         0.274      0.219    0.220       0.220            0.221       0.246      0.220    0.220       0.220            0.221
+-------- cell 7 ok in 1820s
+
+######## CELL 8 ########
+======== confirm13 read-out (dev systems only; one seed; test split untouched) ========
+
+--- P1: does the full-context generator USE its context beyond spectrum+marginal? (L1ch no forecast; CRPS ratios, lower = better; <= 0.9 on >= 70% = yes)
+  L1ch / IAAFT surrogate (no-information null)                           k=1  h=32  median ratio 1.003 | <= 0.9: 17% | >= 1.11: 8% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=1  h=32  median ratio 0.980 | <= 0.9: 17% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=1  h=128 median ratio 1.035 | <= 0.9: 0% | >= 1.11: 8% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=1  h=128 median ratio 0.983 | <= 0.9: 8% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=16 h=32  median ratio 1.004 | <= 0.9: 25% | >= 1.11: 0% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=16 h=32  median ratio 0.985 | <= 0.9: 17% | >= 1.11: 0% (n=12)
+  L1ch / IAAFT surrogate (no-information null)                           k=16 h=128 median ratio 1.035 | <= 0.9: 8% | >= 1.11: 25% (n=12)
+  L1ch true context / shuffled context (intervention)                    k=16 h=128 median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+P1 reading (k=1, h=32): NOT shown to use context beyond the nulls (at least one null is within 10% on > 30% of systems)
+
+--- P2: does the forecast-conditioned model USE the forecast? (true vs shuffled forecast; vs no forecast)
+  L2ch true ar fc / shuffled ar fc                                       k=1  h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=1  h=32  median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=1  h=128 median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=1  h=128 median ratio 0.992 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=16 h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=16 h=32  median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true ar fc / shuffled ar fc                                       k=16 h=128 median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with ar fc / same net without fc                                  k=16 h=128 median ratio 0.998 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true panda fc / shuffled panda fc                                 k=1  h=32  median ratio 0.999 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with panda fc / same net without fc                               k=1  h=32  median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch true panda fc / shuffled panda fc                                 k=1  h=128 median ratio 1.000 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+  L2ch with panda fc / same net without fc                               k=1  h=128 median ratio 0.995 | <= 0.9: 0% | >= 1.11: 0% (n=12)
+
+--- P3: does the posterior ADD skill over the forecast it was given? (MAE of the 16-sample mean / MAE of the input forecast; <= 1.0 = no harm, gain <= 0.95, harm >= 1.05)
+  L2ch|ar mean read-out / ar                                             k=1  h=32  median ratio 1.340 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=1  h=128 median ratio 1.138 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=16 h=32  median ratio 1.589 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|ar mean read-out / ar                                             k=16 h=128 median ratio 1.197 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|panda mean read-out / panda                                       k=1  h=32  median ratio 5.480 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L2ch|panda mean read-out / panda                                       k=1  h=128 median ratio 2.786 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  (and L1ch, no forecast at all, vs ridge-AR and vs hold:)
+  L1ch|nofc mean read-out / ar                                           k=1  h=32  median ratio 1.339 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=1  h=32  median ratio 0.860 | <= 0.95: 67% | >= 1.05: 17% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=1  h=128 median ratio 1.140 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=1  h=128 median ratio 0.901 | <= 0.95: 75% | >= 1.05: 0% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=16 h=32  median ratio 1.604 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=16 h=32  median ratio 0.939 | <= 0.95: 58% | >= 1.05: 25% (n=12)
+  L1ch|nofc mean read-out / ar                                           k=16 h=128 median ratio 1.188 | <= 0.95: 0% | >= 1.05: 100% (n=12)
+  L1ch|nofc mean read-out / hold                                         k=16 h=128 median ratio 0.852 | <= 0.95: 75% | >= 1.05: 8% (n=12)
+
+--- P4: whitening (L3ch vs L2ch)
+  L3ch|ar / L2ch|ar  (CRPS)                                              k=1  h=128 median ratio 1.084 | <= 0.95: 0% | >= 1.05: 67% (n=12)
+  L3ch|ar / L2ch|ar  (CRPS)                                              k=16 h=128 median ratio 1.081 | <= 0.95: 0% | >= 1.05: 67% (n=12)
+  rollout D_H  L3ch_h4 / L2ch_h4: median 1.187, <= 0.7 on 0% (n=12)
+  rollout D_stsp L3ch_h4 minus L2ch_h4: median -0.02 nat, lower by >= 0.5 on 0%
+
+--- P5: training distribution (L2mx vs L2ch)
+  L2mx|ar / L2ch|ar on CHAOTIC dev (<= 1.05 = no harm)                   k=1  h=128 median ratio 1.008 | <= 1.05: 100% | >= 0.95: 100% (n=12)
+  L2mx|ar / L2ch|ar on CHAOTIC dev (<= 1.05 = no harm)                   k=16 h=128 median ratio 1.003 | <= 1.05: 100% | >= 0.95: 100% (n=12)
+  ETT ETTh1: MAE h128  hold 0.616 ar 0.555 panda 0.493 | L2ch|panda 0.573 L2mx|panda 0.579 | L2ch|panda_shuf 0.573 L2mx|panda_shuf 0.579 | CRPS L2ch 0.382 L2mx 0.380 surr 0.386
+  ETT ETTh2: MAE h128  hold 0.467 ar 0.376 panda 0.417 | L2ch|panda 0.414 L2mx|panda 0.413 | L2ch|panda_shuf 0.415 L2mx|panda_shuf 0.414 | CRPS L2ch 0.279 L2mx 0.278 surr 0.308
+  ETT ETTm1: MAE h128  hold 0.628 ar 0.525 panda 0.455 | L2ch|panda 0.579 L2mx|panda 0.585 | L2ch|panda_shuf 0.580 L2mx|panda_shuf 0.586 | CRPS L2ch 0.378 L2mx 0.378 surr 0.400
+  ETT ETTm2: MAE h128  hold 0.371 ar 0.311 panda 0.301 | L2ch|panda 0.334 L2mx|panda 0.333 | L2ch|panda_shuf 0.336 L2mx|panda_shuf 0.335 | CRPS L2ch 0.220 L2mx 0.220 surr 0.241
+  E1 do-no-harm on ETT: L2ch|panda MAE / Panda MAE at h128: 1.161, 0.992, 1.272, 1.109  (rule: <= 1.05 on >= 3 of 4)
+  E1 do-no-harm on ETT: L2mx|panda MAE / Panda MAE at h128: 1.174, 0.991, 1.285, 1.108  (rule: <= 1.05 on >= 3 of 4)
+
+--- P6: closed-loop distribution metrics vs the bar h4_iaaft (rule: lower than h4_iaaft on D_stsp, D_H, kl_rg AND cd_err on >= 70% of systems, copy >= 0.5)
+  v4_L1ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.912, 'D_H': 0.402, 'kl_rg': 4.316, 'cd_err': 0.853}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.987, 'D_H': 0.381, 'kl_rg': 4.504, 'cd_err': 0.837}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2ch_roll0      clears the bar on 0% of 12 systems | medians {'D_stsp': 10.453, 'D_H': 0.398, 'kl_rg': 3.802, 'cd_err': 0.987}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L3ch_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 10.144, 'D_H': 0.485, 'kl_rg': 34.68, 'cd_err': 1.032}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+  v4_L2mx_h4         clears the bar on 0% of 12 systems | medians {'D_stsp': 9.989, 'D_H': 0.403, 'kl_rg': 4.396, 'cd_err': 0.876}  (bar: {'D_stsp': 7.132, 'D_H': 0.065, 'kl_rg': 1.131, 'cd_err': 0.487})
+
+--- P7: visible-context length (L1ch; CRPS ratio full 512 / limited; <= 0.95 on >= 70% = long history helps)
+  L1ch 512 visible / only last 32 visible                                k=1  h=128 median ratio 0.838 | <= 0.95: 100% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 128 visible                               k=1  h=128 median ratio 0.960 | <= 0.95: 42% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 32 visible                                k=16 h=128 median ratio 0.860 | <= 0.95: 92% | >= 1.05: 0% (n=12)
+  L1ch 512 visible / only last 128 visible                               k=16 h=128 median ratio 0.961 | <= 0.95: 25% | >= 1.05: 0% (n=12)
+
+written results_confirm13\c13_summary.txt
+-------- cell 8 ok in 0s
+ALL CELLS OK

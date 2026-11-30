@@ -1,0 +1,34 @@
+[26-11-2026  9:33:50.71] dn dry start 
+[device] nets on cpu, Panda on cpu
+[eval] T1: 504 windows, 42 series (sha d58b827256)
+  [ck] loaded RP_S_C_s0
+[data RO] C: train 12000 (sha 9e96374960) stop 2000 (sha 4c52b40c9e)
+  [triples] train: n 6000 | mean|B-Panda| 0.0752 | mean|Y-Panda| 0.6792 | mean|Y-B| 0.6657 | ratio |B-F|/|Y-F| 0.1107
+  [triples] stop: n 1200 | mean|B-Panda| 0.0667 | mean|Y-Panda| 0.6870 | mean|Y-B| 0.6849 | ratio |B-F|/|Y-F| 0.0971
+C:\Users\user\panda_env\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.13 s per call (D=3)
+  [roll] B s-1: 1 rollouts 25s
+  [roll] boot s-1: 2 rollouts 35s
+  [ref] handoff_B done
+    [D s0] it 0 train 1.1677 | stop (cond) 0.7517 (uncond) 0.7517 | 0s
+    [D s0] it 149 train 0.9897 | stop (cond) 0.7273 (uncond) 0.7339 | 11s
+  [roll] D_A s0: 2 rollouts 34s
+  [roll] D_A0 s0: 2 rollouts 33s
+  [roll] D_RF s0: 2 rollouts 33s
+  [roll] D_Aunc s0: 2 rollouts 1s
+    [D s1] it 0 train 1.0199 | stop (cond) 0.7517 (uncond) 0.7517 | 0s
+    [D s1] it 149 train 0.9459 | stop (cond) 0.7268 (uncond) 0.7343 | 11s
+  [roll] D_A s1: 2 rollouts 34s
+  [roll] D_A0 s1: 2 rollouts 36s
+  [roll] D_RF s1: 2 rollouts 33s
+  [roll] D_Aunc s1: 2 rollouts 1s
+dn chaos DONE
+[26-11-2026  9:39:04.03] dn dry DONE 
