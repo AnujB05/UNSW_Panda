@@ -1,0 +1,32 @@
+dev qualifying: 28 selected ('seasonal', 0.8, 0.4) dev mean c -0.0269 max c 0.026 meanQ 0.526
+TEST (15 cells) COMBO: c<=.02 12/15 mean c -0.0910 max c +0.059 | meanQ 0.456 Q<=.8 0.93
+  OURS alone SEQ.4: mean c +0.0015 meanQ 0.526 | PARTNER alone: mean c -0.1177 meanQ 0.658
+E1 False  E2 True  E3 False  E4 False
+  electricityB1_panda    COMBO c -0.209 Q 0.30 | OURS c +0.008 Q 0.44 | PART c -0.242 Q 0.43
+  electricityB2_seasonal COMBO c +0.059 Q 0.57 | OURS c +0.059 Q 0.57 | PART c -0.000 Q 1.00
+  electricityB3_ridge    COMBO c -0.043 Q 0.42 | OURS c -0.002 Q 0.52 | PART c -0.088 Q 0.62
+  electricityB4_s0       COMBO c -0.059 Q 0.43 | OURS c -0.007 Q 0.53 | PART c -0.104 Q 0.64
+  electricityB5_chronos  COMBO c -0.043 Q 0.53 | OURS c +0.010 Q 0.57 | PART c -0.073 Q 0.76
+  solar      B1_panda    COMBO c -0.282 Q 0.41 | OURS c -0.006 Q 0.48 | PART c -0.272 Q 0.48
+  solar      B2_seasonal COMBO c +0.024 Q 0.85 | OURS c +0.024 Q 0.85 | PART c -0.000 Q 1.00
+  solar      B3_ridge    COMBO c -0.236 Q 0.35 | OURS c -0.108 Q 0.46 | PART c -0.225 Q 0.43
+  solar      B4_s0       COMBO c -0.131 Q 0.46 | OURS c -0.062 Q 0.55 | PART c -0.120 Q 0.57
+  solar      B5_chronos  COMBO c -0.211 Q 0.26 | OURS c +0.038 Q 0.34 | PART c -0.209 Q 0.31
+  traffic    B1_panda    COMBO c -0.183 Q 0.30 | OURS c +0.006 Q 0.43 | PART c -0.217 Q 0.45
+  traffic    B2_seasonal COMBO c +0.049 Q 0.55 | OURS c +0.049 Q 0.55 | PART c -0.000 Q 1.00
+  traffic    B3_ridge    COMBO c +0.002 Q 0.40 | OURS c +0.011 Q 0.49 | PART c -0.040 Q 0.63
+  traffic    B4_s0       COMBO c -0.067 Q 0.37 | OURS c -0.031 Q 0.49 | PART c -0.105 Q 0.59
+  traffic    B5_chronos  COMBO c -0.037 Q 0.64 | OURS c +0.035 Q 0.62 | PART c -0.073 Q 0.97
+E5 downstream COMBO/base (median over test cells): ds_peak: 0.48  ds_exc: 0.78  ds_ramp: 0.36  ds_f1: 1.02
+
+DEV top5 by Q among qualifying:
+  ('seasonal', 0.8, 0.4) c -0.0269 maxc 0.026 Q 0.526
+  ('seasonal', 0.6, 0.4) c -0.0238 maxc 0.022 Q 0.532
+  ('seasonal', 0.4, 0.4) c -0.0197 maxc 0.020 Q 0.542
+  ('seasonal', 0.8, 0.3) c -0.0322 maxc 0.018 Q 0.552
+  ('mix2', 0.6, 0.4) c -0.0161 maxc 0.022 Q 0.552
+
+SENSITIVITY on test (not for selection): chosen partner, other (w,a)
+  w 0.4 a 0.4: mean c -0.0659 max c +0.059 meanQ 0.491
+  w 0.6 a 0.4: mean c -0.0806 max c +0.059 meanQ 0.472
+  w 0.4 a 0.3: mean c -0.0738 max c +0.034 meanQ 0.549

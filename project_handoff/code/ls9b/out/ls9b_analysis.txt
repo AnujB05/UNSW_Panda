@@ -1,0 +1,52 @@
+
+=== E: stop frontier ===
+a=0.05: c +0.000 Q 0.895 Pinc 0.98 Pac 0.93
+a=0.1: c +0.001 Q 0.809 Pinc 0.94 Pac 0.86
+a=0.15: c +0.004 Q 0.736 Pinc 0.90 Pac 0.81
+a=0.2: c +0.006 Q 0.675 Pinc 0.85 Pac 0.78
+a=0.25: c +0.010 Q 0.620 Pinc 0.80 Pac 0.75
+a=0.3: c +0.015 Q 0.573 Pinc 0.74 Pac 0.72
+a=0.35: c +0.020 Q 0.531 Pinc 0.69 Pac 0.70
+a=0.4: c +0.026 Q 0.494 Pinc 0.63 Pac 0.69
+a=0.45: c +0.033 Q 0.462 Pinc 0.58 Pac 0.68
+a=0.5: c +0.040 Q 0.434 Pinc 0.53 Pac 0.67
+a=0.6: c +0.056 Q 0.392 Pinc 0.45 Pac 0.66
+a=0.7: c +0.075 Q 0.367 Pinc 0.40 Pac 0.65
+a=0.8: c +0.095 Q 0.357 Pinc 0.38 Pac 0.65
+a=0.9: c +0.116 Q 0.359 Pinc 0.39 Pac 0.65
+a=1.0: c +0.140 Q 0.370 Pinc 0.43 Pac 0.65
+selected a 0.2
+
+=== W: stop frontier ===
+a=0.05: c -0.001 Q 0.948 Pinc 0.99 Pac 0.93
+a=0.1: c -0.000 Q 0.880 Pinc 0.96 Pac 0.87
+a=0.15: c +0.000 Q 0.817 Pinc 0.92 Pac 0.83
+a=0.2: c +0.001 Q 0.762 Pinc 0.88 Pac 0.80
+a=0.25: c +0.002 Q 0.717 Pinc 0.85 Pac 0.77
+a=0.3: c +0.004 Q 0.680 Pinc 0.81 Pac 0.75
+a=0.35: c +0.006 Q 0.650 Pinc 0.78 Pac 0.74
+a=0.4: c +0.009 Q 0.626 Pinc 0.75 Pac 0.72
+a=0.45: c +0.012 Q 0.607 Pinc 0.73 Pac 0.71
+a=0.5: c +0.015 Q 0.593 Pinc 0.71 Pac 0.70
+a=0.6: c +0.023 Q 0.576 Pinc 0.72 Pac 0.68
+a=0.7: c +0.033 Q 0.569 Pinc 0.74 Pac 0.67
+a=0.8: c +0.044 Q 0.568 Pinc 0.78 Pac 0.66
+a=0.9: c +0.057 Q 0.572 Pinc 0.84 Pac 0.67
+a=1.0: c +0.071 Q 0.580 Pinc 0.86 Pac 0.63
+selected a 0.4
+
+=== E TEST a=0.2 vs BASE: c +0.004 Q 0.688 psd 0.49 marg 0.96 Pinc 0.86 Pac 0.83
+ V1 c<=0.02 & temporal<=1.10: True
+ V2 Q<= 0.65: False; LS7a RP_S pipeline ref c -0.010 Q 0.621; |dQ|=0.067 (V4 <=0.05: False)
+ MAE ratio pipeline/Panda 0.877; BASE/Panda 0.873; pipeline/SEAS 0.949; Panda/SEAS 1.083
+ V3 vs Panda 95% CI [0.834,0.920] (n=28 series)
+   ETTh1: c +0.001 Q 0.695 vsPanda 0.836
+   ETTh2: c +0.005 Q 0.688 vsPanda 0.956
+   ETTm1: c +0.001 Q 0.687 vsPanda 0.813
+   ETTm2: c +0.010 Q 0.683 vsPanda 0.910
+
+=== W TEST a=0.4 vs BASE: c -0.003 Q 0.630 psd 0.44 marg 0.91 Pinc 0.68 Pac 0.76
+ V1 c<=0.02 & temporal<=1.10: True
+ V2 Q<= 0.8: True; LS7a RP_S pipeline ref c -0.003 Q 0.810; |dQ|=0.180 (V4 <=0.05: False)
+ MAE ratio pipeline/Panda 0.869; BASE/Panda 0.872; pipeline/SEAS 1.005; Panda/SEAS 1.157
+ V3 vs Panda 95% CI [0.808,0.931] (n=21 series)

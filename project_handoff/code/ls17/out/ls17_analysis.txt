@@ -1,0 +1,25 @@
+dev stats:
+   (0.4, 0) c -0.0273 maxc 0.006 Q 0.684 QUAL
+   (0.4, 1) c -0.0307 maxc 0.001 Q 0.734 QUAL
+   (0.4, 2) c -0.0329 maxc -0.000 Q 0.776 QUAL
+   (0.6, 0) c -0.0183 maxc 0.015 Q 0.658 QUAL
+   (0.6, 1) c -0.0261 maxc 0.005 Q 0.714 QUAL
+   (0.6, 2) c -0.0316 maxc 0.000 Q 0.762 QUAL
+selected (0.6, 0)
+TEST ROUTER: c<=.02 10/12 max +0.052 mean c -0.0715 meanQ 0.570 Q<=.8 0.83
+  FIX a=.4: mean c -0.0782 meanQ 0.498 | SEL only: c -0.0822 Q 0.815
+G6 False  seasonal-base c: [np.float64(0.02), np.float64(0.052), np.float64(0.007)]
+G1 False  G2 False  G3 rho -0.552 -> True  G4 False  G5 False (0.08)
+  electricityB1_panda    ROUTE c -0.191 Q 0.30 | FIX.4 c -0.209 Q 0.33 | SEL c -0.226 | frontierQ 0.28
+  electricityB2_seasonal ROUTE c +0.020 Q 0.90 | FIX.4 c +0.053 Q 0.62 | SEL c +0.004 | frontierQ 0.77
+  electricityB3_ridge    ROUTE c -0.006 Q 0.48 | FIX.4 c -0.027 Q 0.46 | SEL c -0.059 | frontierQ 0.41
+  electricityB4_s0       ROUTE c -0.023 Q 0.50 | FIX.4 c -0.045 Q 0.48 | SEL c -0.074 | frontierQ 0.42
+  solar      B1_panda    ROUTE c -0.254 Q 0.45 | FIX.4 c -0.243 Q 0.45 | SEL c -0.199 | frontierQ 0.42
+  solar      B2_seasonal ROUTE c +0.052 Q 1.00 | FIX.4 c +0.066 Q 0.96 | SEL c +0.118 | frontierQ 0.90
+  solar      B3_ridge    ROUTE c -0.216 Q 0.41 | FIX.4 c -0.217 Q 0.39 | SEL c -0.169 | frontierQ 0.39
+  solar      B4_s0       ROUTE c -0.056 Q 0.69 | FIX.4 c -0.085 Q 0.52 | SEL c -0.036 | frontierQ 0.72
+  traffic    B1_panda    ROUTE c -0.165 Q 0.27 | FIX.4 c -0.194 Q 0.32 | SEL c -0.214 | frontierQ 0.24
+  traffic    B2_seasonal ROUTE c +0.007 Q 0.80 | FIX.4 c +0.024 Q 0.58 | SEL c -0.019 | frontierQ 0.65
+  traffic    B3_ridge    ROUTE c +0.020 Q 0.51 | FIX.4 c +0.002 Q 0.45 | SEL c -0.030 | frontierQ 0.40
+  traffic    B4_s0       ROUTE c -0.047 Q 0.53 | FIX.4 c -0.064 Q 0.43 | SEL c -0.084 | frontierQ 0.37
+dev rho (diagnostic): -0.079

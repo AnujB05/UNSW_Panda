@@ -1,0 +1,49 @@
+== dataset sizes: {'beijing': 20, 'melbourne': 20} series; clusters {'beijing': 12, 'melbourne': 20}
+
+== C1 REALISM: Q(V1 vs A) and c; [95% CI by series | by station(Beijing)]
+beijing    V1: Q 0.576 [0.562,0.589] (cluster [0.564,0.585]) c +0.021 | V0: Q 0.568 c +0.017 | M: Q 0.772 D: Q 0.838
+melbourne  V1: Q 0.563 [0.548,0.579] (cluster [0.548,0.578]) c +0.031 | V0: Q 0.536 c +0.017 | M: Q 0.966 D: Q 0.906
+median Q 0.569 => C1 True
+
+== C2/C3 decision tasks: relative cost reduction (positive=better), pooled equal weight, 95% CI (series bootstrap)
+T1 peak capacity      V1 vs A +0.348 [+0.332,+0.366] | vs D +0.258 [+0.238,+0.277] | vs M -0.001 [-0.010,+0.009] || V0 vs A +0.350
+T2 reserve r=.5       V1 vs A -0.037 [-0.046,-0.028] | vs D -0.073 [-0.083,-0.063] | vs M +0.028 [-0.039,+0.087] || V0 vs A -0.029
+T3 storage range      V1 vs A +0.085 [+0.065,+0.107] | vs D +0.066 [+0.049,+0.084] | vs M -0.001 [-0.015,+0.014] || V0 vs A -0.094
+T4 overload duration  V1 vs A +0.267 [+0.233,+0.308] | vs D +0.242 [+0.216,+0.274] | vs M -0.055 [-0.110,-0.002] || V0 vs A +0.242
+T5 ramp reserve       V1 vs A +0.343 [+0.325,+0.364] | vs D +0.311 [+0.289,+0.335] | vs M +0.281 [+0.259,+0.308] || V0 vs A +0.343
+T6 level-free fluct.  V1 vs A +0.374 [+0.357,+0.392] | vs D +0.233 [+0.212,+0.254] | vs M -0.267 [-0.337,-0.207] || V0 vs A +0.374
+C2 NO-HARM (V1 vs A >= -2% on all six tasks, pooled): False {'T1': np.float64(0.348), 'T2': np.float64(-0.037), 'T3': np.float64(0.085), 'T4': np.float64(0.267), 'T5': np.float64(0.343), 'T6': np.float64(0.374)}
+
+== per dataset (V1 vs A / vs D / vs M) [CI series], and Beijing by-station CI
+beijing    T1 A +0.340 [+0.313,+0.369]  D +0.202 [+0.166,+0.235]  M +0.025 [+0.010,+0.043]
+beijing    T2 A -0.036 [-0.047,-0.026]  D -0.021 [-0.033,-0.012]  M +0.027 [+0.006,+0.050]
+beijing    T3 A +0.054 [+0.037,+0.082]  D +0.032 [+0.021,+0.052]  M +0.013 [+0.004,+0.022]
+beijing    T4 A +0.190 [+0.145,+0.253]  D +0.151 [+0.124,+0.191]  M +0.089 [+0.060,+0.113]
+beijing    T5 A +0.370 [+0.341,+0.403]  D +0.309 [+0.275,+0.349]  M +0.267 [+0.230,+0.312]
+beijing    T6 A +0.374 [+0.348,+0.403]  D +0.166 [+0.131,+0.203]  M -0.117 [-0.198,-0.030]
+melbourne  T1 A +0.356 [+0.338,+0.378]  D +0.314 [+0.297,+0.334]  M -0.027 [-0.040,-0.019]
+melbourne  T2 A -0.038 [-0.053,-0.023]  D -0.125 [-0.142,-0.107]  M +0.029 [-0.107,+0.140]
+melbourne  T3 A +0.116 [+0.077,+0.152]  D +0.100 [+0.066,+0.129]  M -0.015 [-0.044,+0.012]
+melbourne  T4 A +0.344 [+0.295,+0.393]  D +0.334 [+0.287,+0.384]  M -0.198 [-0.307,-0.103]
+melbourne  T5 A +0.317 [+0.294,+0.347]  D +0.312 [+0.288,+0.342]  M +0.294 [+0.270,+0.326]
+melbourne  T6 A +0.374 [+0.355,+0.397]  D +0.300 [+0.280,+0.320]  M -0.416 [-0.542,-0.331]
+
+C3a ramp reserve (T5) V1 beats D and M by >=5% with CI>0 on datasets: ['beijing', 'melbourne']  =>  True | C3b peak (T1) V1 vs A >= 5%: True 0.348
+Beijing T5 by-STATION CI: vs D [0.309 0.273 0.344] vs M [0.267 0.237 0.301]
+
+== C4 accuracy: c of FB+V1 forecast vs seasonal mean (mae720 ratio -1), and Panda for reference
+beijing    V1 vs seasonal c +0.006 [-0.002,+0.014] | A(FB, no realism) vs seasonal -0.015 | Panda vs seasonal +0.020 | median per-series +0.008
+melbourne  V1 vs seasonal c +0.068 [+0.058,+0.080] | A(FB, no realism) vs seasonal +0.036 | Panda vs seasonal +0.588 | median per-series +0.062
+median c across datasets 0.037 => within +/-3%: False
+
+mean cost T5/T1 by arm per dataset:
+T1
+arm             A       D      M     V0     V1
+ds                                            
+beijing    12.933  10.697  8.760  8.705  8.538
+melbourne  10.927  10.255  6.852  6.852  7.038
+T5
+arm             A       D       M      V0      V1
+ds                                               
+beijing    17.846  16.273  15.344  11.244  11.244
+melbourne  14.540  14.441  14.067   9.930   9.930

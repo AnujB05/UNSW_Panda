@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.75cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\newcommand{\ci}{c_{\text{ctx}}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\last}{x_{\text{last}}}
+\begin{document}
+\fontsize{10.5}{12.6}\selectfont
+
+\begin{center}
+{\Large\bfseries Reliable Long-Horizon Forecasting with Pretrained Forecasters: Type-Specific Correction, Statistics Projection and a Bridge Between Them}\\[5pt]
+ISP-I \quad Anuj Bhadbhade \quad 23904\\
+Supervisors -- Prof.\ Chiranjib Bhattacharyya (IISc) and Prof.\ Flora Salim (UNSW) \quad Status: 28 November 2026
+\end{center}
+
+\section{Introduction and summary}
+Pretrained forecasters such as Chronos \cite{ansari2024chronos}, TimesFM \cite{das2024timesfm} and \emph{Panda} \cite{lai2026panda} are used zero-shot, but each has a finite horizon; longer forecasts are made by feeding predictions back as context (\emph{chaining}), which lets errors compound. \textbf{Question:} can a pretrained forecaster's long rollouts be made reliable on real series, and if not, why? \textbf{Method:} a small per-type net trained on its own rollouts, then a distribution stage that projects the forecast onto statistics of the context and blends it with the point forecast. Routing between types is planned.
+
+\textbf{Status} (dev data and one seed unless stated). (1) Chained Panda is beaten by a seasonal average at long horizons on ETT and weather. (2) A net trained on its own rollouts closes the gap ($\approx$13\% lower MAE than Panda) and does not need Panda's forecast. (3) On chaotic series the net adds no accuracy and Panda's forecast is essential. (4) Projecting the forecast onto the context's value distribution and spectrum, keeping its phases, repairs the distribution on chaotic series at about 13\% MAE cost. (5) Learned denoisers and correctors tried did not beat the projection. (6) A per-type blend of point and projected tails is the best bridge found; richer operators did not beat it. (7) On ETT and weather the remaining gap is mostly information not in the context. (8) Comparison with published correctors is not done yet.
+
+\section{Background}
+\textbf{Panda} \cite{lai2026panda} treats patches as delay vectors (cf.\ Takens \cite{takens1981}), applies a fixed random polynomial/Fourier lift (cf.\ eDMD \cite{williams2015edmd}) and uses temporal and channel attention; it forecasts unseen chaotic systems zero-shot \cite{zhang2025zeroshot}. Simple linear models rival Transformers on ETT and weather \cite{zeng2023dlinear}. Models trained on clean inputs drift when fed their own outputs; remedies include scheduled sampling \cite{bengio2015scheduled}, DAgger \cite{ross2011dagger} and multi-step training \cite{venkatraman2015multistep}. Surrogates such as IAAFT \cite{schreiber1996iaaft} preserve the value distribution exactly and the spectrum approximately but forecast poorly pointwise, while regression gives low MAE but over-smooth forecasts, a perception--distortion tradeoff \cite{blau2018perception}.
+
+\section{The gap and the net}
+\textbf{Setup.} ETTh1/h2, ETTm1/m2 (28 series) and weather (21 series); context 512, rollout 768 steps = 6 chained chunks of 128; MAE in context-sd units; 95\% CIs by bootstrap over series. \emph{Seasonal mean} averages the last 3 periods (periods given to it) \cite{hyndman2021fpp3}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.78\linewidth]{fig_gap.pdf}
+\caption{Long-rollout MAE (mean over series). Panda is worse than the seasonal mean at all horizons on ETT and at $h{\ge}336$ on weather.}\label{fig:gap}
+\end{figure}
+Seasonal-mean MAE / Panda MAE is $0.92$ [0.88, 0.96] (ETT, $h{=}336$) and $0.90$ [0.82, 0.99] (weather). \textbf{Method.} A 248k-parameter patch transformer (L1 loss, early stopping on held-out series) is trained with the \emph{rollout loss} $\mathcal{L}_{\mathrm{roll}}=\tfrac1K\sum_{k}\E\|f_\theta(\hat c_k)-y_k\|_1$, $\hat c_{k+1}=[\hat c_k]_{H+1:}\oplus\mathrm{sg}(f_\theta(\hat c_k))$, $K{=}3$, i.e.\ on its own contexts (DAgger-like \cite{ross2011dagger}), as $\hat y=x_{\text{last}}+g(c-x_{\text{last}})+\Delta_\theta$ with a ridge forecaster $g$; a Panda-anchored variant takes Panda's forecast as base. Panda's run-to-run variation is $\approx$0.6\%, so effects below 3\% are not interpreted.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{MAE ratios at $h{=}336/720$ (below 1 is better); \textbf{bold}: 95\% CI below 1. $\rho$: spread ratio (truth $=1$). ETT 28 series, weather 21; rollout nets: mean of 2 seeds.}\label{tab:main}
+\begin{tabular}{@{}l cccc c cccc c@{}}
+\toprule
+& \multicolumn{5}{c}{ETT} & \multicolumn{5}{c}{Weather}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Arm & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$ & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$\\
+ & 336 & 720 & 336 & 720 & & 336 & 720 & 336 & 720 & \\
+\midrule
+Panda (chained) & 1 & 1 & 1.08 & 1.10 & 0.18 & 1 & 1 & 1.11 & 1.16 & 0.47 \\
+Seasonal mean & 0.92 & 0.91 & 1 & 1 & 0.75 & 0.90 & 0.86 & 1 & 1 & 0.82 \\
+Rollout net, own type & \textbf{0.88} & \textbf{0.87} & \textbf{0.95} & \textbf{0.96} & 0.41 & \textbf{0.86} & \textbf{0.87} & 0.95 & 1.00 & 0.63 \\
+Rollout net, pooled & \textbf{0.90} & \textbf{0.90} & 0.98 & 0.98 & 0.38 & \textbf{0.88} & \textbf{0.89} & 0.97 & 1.03 & 0.59 \\
+Panda-anchored net & 1.00 & 0.99 & 1.08 & 1.09 & 0.65 & \textbf{0.89} & \textbf{0.91} & 0.98 & 1.06 & 0.79 \\
+Net trained on other type & 1.12 & 1.06 & 1.22 & 1.16 & 0.25 & 1.00 & 0.98 & 1.10 & 1.13 & 0.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Reading.} Rollout training closes the gap on ETT and weather and Panda's forecast is not needed (Panda-anchored net $\approx$ Panda on ETT); per-type nets are about 2.6\% better than a pooled net, and a wrong-type net is no better than Panda. All forecasts stay too smooth ($\rho$ 0.4--0.8), so the remaining error is distributional.
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.8\linewidth]{fig_res.pdf}
+\caption{MAE ratio to Panda at $h{=}720$, 95\% CIs over series. Dashed: seasonal mean. The Panda-anchored net is no better than Panda on ETT; the rollout net is.}\label{fig:res}
+\end{figure}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Baselines: series-level MAE ratio to chained Panda at $h{=}336/720$ (below 1 = better than Panda).}\label{tab:base}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{ETT} & \multicolumn{2}{c}{Weather}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Baseline & 336 & 720 & 336 & 720\\
+\midrule
+Hold-last-value & 1.33 & 1.25 & 0.93 & 0.99\\
+Seasonal naive & 1.04 & 1.00 & 0.94 & 0.91\\
+Seasonal mean & 0.92 & 0.91 & 0.90 & 0.86\\
+AR(16) ridge & 1.05 & 1.02 & 1.11 & 1.08\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chaotic series, projection and the bridge}\label{sec:chaos}
+\textbf{Metrics.} Distribution on steps 336--768: \emph{psd} (log$_{10}$ Welch spectral distance), \emph{marg} (1-D Wasserstein distance of value distributions), spread. Operators are compared as ratios to the regression tail $R$: $c=$ MAE($h{=}720$) ratio $-1$ (the price) and $Q=\sqrt{\text{psd}\times\text{marg}}$ (lower is better); increment and autocorrelation probes must stay within 1.10$\times$.
+
+\textbf{Chaotic series (42 systems).} The net adds no accuracy over Panda ($1.03$ at $h{=}96$, $1.00$ at $h{=}336/720$; Panda-free net $1.3\times$ worse), so Panda's forecast is essential here. Panda's spread is $0.31$ of truth. Projecting Panda's tail onto the context's value distribution and spectrum \emph{keeping Panda's phases} (the projection $P$) gives MAE $1.13$ [1.11, 1.15], marg $0.19$, psd $0.60$, spread $0.98$ without training; random phases or another window's phases give $1.28$--$1.29$, so the phases carry window-specific information (medium--high confidence). On ETT the same projection gives psd $0.27$, marg $0.80$ at $+4\%$ MAE; on weather it only helps marg ($0.84$) and overshoots spread ($1.42$) unless the statistics come from the last 256 steps, which signals that the stationarity assumption matters.
+
+\textbf{What is bridged.} $R$ is a conditional-mean-like summary: its value distribution is shrunk and its spectrum lacks high frequencies. The target is the value distribution and spectrum of the unobserved true future, estimated from the context; this is justified only if the future is stationary with the context. We bridge path statistics, not laws over paths: a true sample would pay about twice the squared error of the mean \cite{blau2018perception}, so matching statistics must cost some MAE. For the value distribution the blend $(1-\alpha)R+\alpha P$ is the optimal-transport interpolation when $P$ is a monotone map of $R$ (our short derivation, approximate here).
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Blend selected on held-out stop windows under a cost cap, tested on evaluation sets (ratios to $R$).}\label{tab:blend}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Type & cap & $\alpha$ & $c$ & $Q$ & full proj.\ $c$ & full proj.\ $Q$\\
+\midrule
+Chaotic & 0.10 & 0.7 & +0.060 & 0.502 & +0.130 & 0.339\\
+ETT & 0.01 & 0.4 & $-$0.010 & 0.621 & +0.043 & 0.463\\
+Weather & 0.01 & 0.6 & $-$0.003 & 0.810 & +0.027 & 0.868\\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Results.} The weight is type specific (chaotic series need a strong blend and pay 3--13\% MAE; ETT and weather get much of the gain at about zero cost). Ramped, band-wise, quantile-mapping and residual-only operators did not beat the plain blend under pre-registered rules. Learned stages did not beat projection either: a chunk-level denoiser leaves the distribution unchanged or worsens it (sampler from noise: marg $3.1\times$ worse), and six proper-scoring-loss correctors give better CRPS-type scores but worse single-trajectory marg/psd than projection (single seed, $\approx$0.7M parameters; this does not show no learned corrector could match it). A corrected proximal operator reaches $Q=0.735$ at $c=+0.005$ on weather against 0.81 for the blend, equal on ETT, but fails the temporal-structure probes by 15--19\% and is not converged on chaotic series (Figure~\ref{fig:front}); it is not yet a demonstrated gain.
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\linewidth]{fig_frontier.pdf}
+\caption{Test-set MAE cost vs.\ distribution error for the blend and the proximal operator (single seed; chaotic proximal points are not converged).}\label{fig:front}
+\end{figure}
+\textbf{Why ETT and weather stay limited.} An oracle that gives the projection the true future's statistics (a leak, so an upper bound) lowers $Q$ from 0.339 to 0.251 (chaotic), 0.463 to 0.127 (ETT) and 0.868 to 0.219 (weather), and lowers MAE on ETT and weather. The \emph{level} is the largest single factor (38\% of the gain on ETT, 31\% on weather) and the only one that also moves MAE, but the context did not predict level or scale better than constant baselines on any type, and predicted targets did not beat the blend (weather $Q$ 0.82--0.83 vs.\ 0.81). \emph{Reading} (medium confidence): the gap is information not in the context. Alternatives: underpowered predictors, a partly tautological oracle, noisy selection.
+
+\section{Evidence status and published correctors}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Claims, support and confidence (dev data, one seed unless stated; ETT and weather evaluation windows were reused, so they are not a clean held-out set).}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Claim & Confidence & Main caveat\\
+\midrule
+Chained Panda loses to a seasonal mean on ETT and weather at long horizons. & Medium & One checkpoint; overlapping windows; baseline is given the period.\\
+A rollout-trained net closes the gap and does not need Panda's forecast on ETT and weather. & Medium & Two seeds; few independent sources (ETTh/ETTm pairs share series).\\
+On chaotic series regression adds no accuracy; forecast phases plus context statistics repair the distribution at about 13\% MAE. & Medium--high & Dev systems only; gain concentrated in about half of the series.\\
+A type-specific blend of point and projected tails is the best bridge found. & Medium & Operator list not exhaustive; weather selection transfers weakly (stop $Q$ 0.73, test 0.81).\\
+Learned denoisers or correctors beat projection. & Not supported & Small scale; says nothing about larger models.\\
+Context targets limit ETT and weather; the level is the key component. & Medium & Oracle leaks the answer; predictors may be underpowered.\\
+The method is competitive with published correctors. & Untested & Section~\ref{sec:exist}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Not yet done:} untouched test split; more seeds; a second forecaster (Chronos); a router. Panda is the only base so far, and on ETT and weather its contribution is small, so ``a corrector for Panda'' is, for those types, closer to ``an in-context corrector with Panda as one input''.
+
+\textbf{Published correctors.}\label{sec:exist} ECHO \cite{echo2026} retrieves historical analogues and learns a frequency-domain residual correction online (reported mean-squared-error gains of about 5--14\% over several frozen forecasters, small MAE gains); ELF \cite{elf2025} combines the frozen forecast with an online-learned forecaster through a learned weighter; $\delta$-Adapter \cite{deltaadapter2026} adds bounded adapters and conformal calibration; TSDiff \cite{tsdiff2023} refines a base forecast with diffusion. From their abstracts these target pointwise error and calibration; none is described as targeting spectrum or value-distribution fidelity or chaotic systems, and Panda is not among their reported backbones. This rests on summaries, not on the full papers, and has to be verified. A fair comparison needs the same windows, base and metrics, both axes reported, and each baseline tuned on the same stop windows; re-implementations will be labelled ``style of'' the original. The cheapest first step is the in-context baselines that already beat Panda on ETT and weather (seasonal mean, ridge, a fixed blend of Panda with ridge and seasonal naive).
+
+\Needspace{9\baselineskip}
+\section{Next experiments}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\captionof{table}{Progress and next steps.}\label{tab:next}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Step & Status & Question\\
+\midrule
+Gap, rollout net, chaotic series, projection, blend, learned stages & Complete (dev) & As in Sections 3--4.\\
+Proximal-operator ablation & Running & Is the spectrum gain from target alignment, the spectral term, or a soft-constraint trade of temporal structure?\\
+Routing study & Next & Does choosing a recipe per series pay against the best single recipe (context-only features, grouped cross-validation)?\\
+Comparison with published correctors & Next & Match them on MAE and beat them on distribution; in-context baselines first.\\
+Untouched test split; Chronos; more seeds & Next & Do the findings survive clean evaluation and a second forecaster?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

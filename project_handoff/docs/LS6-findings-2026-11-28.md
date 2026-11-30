@@ -1,0 +1,38 @@
+# LS6 findings: cheap structured operators vs the linear blend (2026-11-28)
+Pre-registration: LS6-preregistration-2026-11-28 + amendment A1. One seed, dev data, no training (run time 157 s). Same 13 sets, BASE/PROJ tails as LS5. Ratios to BASE (geometric mean over series); c = mae720 ratio - 1; Q = sqrt(psd*marg); P-INC, P-AC are the increment and autocorrelation probes (lower is better). C/E/W eval windows are not clean held-out. Analysis code was validated with a null control (0 wins) and a positive control (planted win detected) before the run.
+
+## Observations
+S1 (existing data, disclosed in A1): s = c_PROJ / c_H3 on the 10 new sets: median 0.885 (exchange 1.12, RW 0.92, TREND 0.97, REGIME 1.01, STATSEAS 1.03, SPIKY 0.85; solar 0.11, electricity 0.41, traffic 0.60, CHPER 0.44).
+S2 (band subsets, add Delta=PROJ-BASE restricted to a band; L = period > 192 incl. DC, M = 48-192, H = < 48):
+- The high band carries most of the psd gain on all 11 sets with c_PROJ > 0.03 (e.g. TREND H alone: psd 0.107, Q 0.33; RW 0.160; exchange 0.228; electricity 0.135; traffic 0.118).
+- Where the MAE cost sits differs by set: low band on exchange (L alone c 0.043 of 0.045), RW (0.054 of 0.063), TREND (0.401 of 0.400); mid band on REGIME and SPIKY; high band on C, E, electricity, traffic, CHPER, STATSEAS (H alone c 0.109 of 0.110 on CHPER, 0.207 of 0.213 on STATSEAS).
+- On exchange, RW and TREND the high band alone gives c = 0.001, 0.003, 0.006 with Q 0.48, 0.40, 0.33 (full projection: c 0.045, 0.063, 0.400, Q 0.48, 0.40, 0.43). The low band is the MAE cost there; its marginal effect is a harm on TREND (marg 1.52).
+RESID (residual-only projection, 96-step moving-average trend kept from BASE), strength 1.0: TREND c 0.004, psd 0.10, marg 1.00, P-INC 0.17, P-AC 0.66; RW c 0.007, Q 0.31; exchange c 0.002, Q 0.42; REGIME c 0.064, Q 0.23 (same as blend at that cost); traffic/electricity/CHPER/STATSEAS/SPIKY/C/E/W: no better than the blend (e.g. STATSEAS c 0.214 Q 0.104 vs blend c 0.213 Q 0.101).
+HRAMP (alpha ramp 0 -> a_max over the tail): small differences vs the blend (Q differences -0.04 to -0.24 against an interpolated blend curve).
+QM (quantile mapping of BASE tail towards the context quantile function): lower Q than the blend only on E, solar, electricity under the literal rule; on the Pareto-frontier reading 0/13. C: QM_0.5 c 0.034 Q 0.73 vs blend c 0.028 Q 0.62.
+BAND (weights (0, 0.5, 0.5), chosen on even-index series, reported on odd-index series).
+
+## Pre-registered readings (literal rule) and a robustness check
+- LS6-FLOOR: TRUE (median s 0.885; prior 30%).
+- LS6-LOCALISED: FALSE (cost and gain bands differ on 5/11 eligible sets = 45% < 60%; prior 40%). The five are exchange, RW, TREND, REGIME, SPIKY.
+- LS6-OP-WIN, literal interpolation of the blend over the 5-point alpha grid: BAND 5/13 false; HRAMP 10/13 TRUE; QM 3/13 false; RESID 8/13 TRUE. Priors BAND 30, HRAMP 25, QM 15, RESID 25.
+- Robustness check (post-hoc, NOT pre-registered): the literal rule interpolates linearly between blend points sorted by cost, but the blend's cost is not monotone in alpha (c < 0 at 0.25 on several sets) and its Q is strongly convex at low alpha, so the interpolated blend curve is too high between alpha = 0 and 0.25 and flatters any operator with c near 0. Re-running with the Pareto frontier of the blend: BAND 4/13 (exchange, RW, TREND, REGIME), HRAMP 8/13, QM 0/13, RESID 4/13 (exchange, RW, TREND, REGIME); all four false except HRAMP 8/13 (=8, true by count). HRAMP's wins are small and many bootstrap CIs include 0 (C [-0.17, +0.02], RW [-0.18, +0.05], REGIME [-0.28, +0.07]); the coarse blend grid at low alpha is the probable cause (HRAMP a_max = 0.25 has effective mean alpha 0.125, where we measured no blend point). Unresolved without a finer blend grid.
+- LS6-QM-MARG (A1 rule): FALSE (QM 5/10, blend 5/10).
+- LS6-TREND-FIX: TRUE on TREND (RESID Q < 1 at c <= 0.03; the blend fails), also true on RW and exchange (as for the blend).
+- LS6-TEMPORAL: FAILS for BAND and RESID (mean P-AC ratio vs blend 1.19-1.37), passes for HRAMP (0.75-0.76) and QM (0.94). Per set: on exchange and RW, RESID_1.0 / BAND high-band worsen P-AC to 1.3-3.9x BASE while the blend improves it to 0.72-0.86; on TREND RESID improves P-AC (0.66), P-INC (0.17) and psd with c 0.004 and marg unchanged.
+
+## Inference (separated from observation)
+1. On trending, random-walk-like and drifting series the MAE cost of projection sits in the low band (level/trend) and the distribution gain in the high band; protecting the base's low-frequency part removes the cost. Alternatives: (a) the projection moves the level to the context's stationary distribution, which is wrong for these series (the level-drift hypothesis from LS4); (b) the base is already good at low frequencies so any change there only hurts; (c) the effect partly reflects the moving-average trend being a better estimate of the future level than the context quantile function. Confidence: medium-high for TREND (c 0.004, P-INC/P-AC/psd all improve, marg neutral); low-medium for exchange/RW, where P-AC gets much worse.
+2. On exchange and RW the near-free psd gain is partly a high-frequency fix that worsens autocorrelation: the psd/marg composite is not enough there. This supports the review's warning that matching marginals and spectra alone can be gamed. Confidence: medium (one probe, one seed).
+3. On periodic/seasonal series (traffic, electricity, STATSEAS, CHPER, C, E) no operator reliably beats the blend at equal cost; the cost is in the high band together with the gain, which fits the unavoidable-variance-cost reading (S1 partly supports: s 0.4-1.0). Confidence: medium-low.
+4. Nonlinear marginal correction by quantile mapping does not beat signal blending at equal cost (QM worse on the frontier reading; QM-MARG false). Alternatives: monotone mapping only inflates the variance of a smooth path, which costs MAE like any variance inflation; or the context quantile function is the wrong target for these series. Confidence: medium that QM does not help at this scale.
+5. A single ramp (HRAMP) may help but is not established: its measured advantage disappears or becomes uncertain once the blend is compared more fairly. Confidence: low.
+
+## Caveats
+One seed; no clean held-out for C/E/W; selection of the BAND weight vector was on even-index series of overlapping windows of the same datasets (not independent); the Pareto-frontier reading was chosen after seeing the literal results; the blend grid is too coarse below alpha = 0.25; the trend filter (96-step moving average) was not tuned; effects <3% are noise; RESID, BAND and quantile operators were compared with a blend whose psd/marg composite is our own metric.
+
+## What this does and does not say
+It does not show that a structured operator beats the blend in general, and the HRAMP result is unresolved. It does show that on trend-like series a residual-only projection removes the MAE cost with all three distribution measures improving or neutral, which is the strongest result so far for those series, and that a cheap nonlinear marginal correction (QM) is not a substitute for projection. It also shows the composite metric can hide worse autocorrelation (exchange, RW).
+
+## Next steps (not started)
+(A2, control) add blend arms at alpha in {0.05, 0.1, 0.15, 0.2, 0.3, 0.4} so that HRAMP and the other operators are compared with the blend at equal cost; (A3, trend-estimator sensitivity) RESID with trend windows 48/96/192; check P-AC and a larger probe set before any claim about exchange/RW; replicate TREND on other trending series and on a Chronos base.

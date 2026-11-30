@@ -1,0 +1,37 @@
+STACK       mean c -0.1136 mean Q 0.925 Q<=.8 0.42
+STACK_OURS  mean c -0.1116 mean Q 0.513 Q<=.8 0.92
+JOINT       mean c -0.2199 mean Q 0.548 Q<=.8 0.92
+J1 True (c diff +0.1083, Q diff +0.035)  J2 True  J3 True (1.00)  J4 True seasonal c [np.float64(-0.002), np.float64(-0.005), np.float64(-0.049)]
+
+cell: JOINT c,Q | STACK+OURS c,Q | STACK c,Q
+  electricityB1_panda    -0.397,0.37 | -0.338,0.32 | -0.362,0.58
+  electricityB2_seasonal -0.002,0.76 | +0.096,0.66 | +0.056,1.19
+  electricityB3_ridge    -0.131,0.53 | -0.046,0.47 | -0.081,0.84
+  electricityB4_s0       -0.154,0.55 | -0.071,0.48 | -0.105,0.86
+  solar      B1_panda    -0.523,0.39 | -0.388,0.44 | -0.339,0.78
+  solar      B2_seasonal -0.005,0.95 | +0.275,1.07 | +0.377,1.92
+  solar      B3_ridge    -0.474,0.34 | -0.326,0.38 | -0.272,0.68
+  solar      B4_s0       -0.299,0.48 | -0.101,0.55 | -0.030,0.98
+  traffic    B1_panda    -0.336,0.37 | -0.293,0.30 | -0.327,0.55
+  traffic    B2_seasonal -0.049,0.77 | +0.012,0.62 | -0.035,1.14
+  traffic    B3_ridge    -0.093,0.55 | -0.035,0.44 | -0.080,0.81
+  traffic    B4_s0       -0.176,0.52 | -0.123,0.42 | -0.165,0.77
+       dataset   lam      a  train_mae  val_mae    gap
+0  electricity  0.02  0.198      0.465    0.445  0.956
+1      traffic  0.02  0.153      0.391    0.345  0.881
+2        solar  0.05  0.179      0.345    0.237  0.689
+CONTROL L1STACK       mean c -0.2236 mean Q 0.681 Q<=.8 0.75
+CONTROL L1STACK_OURS  mean c -0.1932 mean Q 0.444 Q<=.8 0.92
+JOINT vs L1STACK_OURS: c diff +0.0267  Q diff +0.104  | seasonal c L1STACK_OURS: [np.float64(0.037), np.float64(0.02), np.float64(-0.014)]
+  electricityB1_panda    L1STACK_OURS -0.374,0.30 | L1STACK -0.405,0.51
+  electricityB2_seasonal L1STACK_OURS +0.037,0.61 | L1STACK -0.015,1.04
+  electricityB3_ridge    L1STACK_OURS -0.097,0.43 | L1STACK -0.143,0.73
+  electricityB4_s0       L1STACK_OURS -0.121,0.44 | L1STACK -0.166,0.75
+  solar      B1_panda    L1STACK_OURS -0.511,0.35 | L1STACK -0.518,0.41
+  solar      B2_seasonal L1STACK_OURS +0.020,0.85 | L1STACK +0.005,1.01
+  solar      B3_ridge    L1STACK_OURS -0.461,0.30 | L1STACK -0.469,0.36
+  solar      B4_s0       L1STACK_OURS -0.281,0.43 | L1STACK -0.292,0.51
+  traffic    B1_panda    L1STACK_OURS -0.311,0.27 | L1STACK -0.342,0.48
+  traffic    B2_seasonal L1STACK_OURS -0.014,0.57 | L1STACK -0.057,1.00
+  traffic    B3_ridge    L1STACK_OURS -0.060,0.40 | L1STACK -0.101,0.71
+  traffic    B4_s0       L1STACK_OURS -0.146,0.38 | L1STACK -0.183,0.67

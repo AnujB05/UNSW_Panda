@@ -1,0 +1,494 @@
+
+
+\begin{frame}\titlepage\end{frame}
+
+% ============ PROBLEM ============
+\begin{frame}{Problem: a frozen chaotic forecaster loses the attractor at long horizon}
+\small
+\textbf{Setting.} Frozen forecaster $f$ (Panda: 21M parameters, pretrained on synthetic chaotic ODEs, zero-shot). Rolled out in 128-step chunks from a 512-step context; 28 chunks = 3584 steps.
+\[ \tilde x_k=f(\mathrm{ctx}_k),\qquad \mathrm{ctx}_{k+1}=[\mathrm{ctx}_k,\tilde x_k] \]
+\textbf{Chaos limits accuracy.} Errors grow like $e^{\lambda_1 t}$. The achievable long-horizon goal is a valid \emph{statistical} rollout (attractor, amplitude, spectrum): \emph{fidelity}, on top of short-horizon \emph{accuracy}.
+
+\smallskip
+\textbf{Measured (6 chaotic systems, 3584 steps).}
+\begin{itemize}
+\item Panda flat-lines: tail KL $4.0$--$17.0$ (real-data level $0.04$--$1.7$); tail std ratio $0.06$--$0.63$ (1 = real).
+\item One native long call collapses the same way: not a chunking effect.
+\end{itemize}
+\begin{block}{Problem statement}
+Given a frozen forecaster and real trajectories of the target system, produce long rollouts that keep short-horizon accuracy and long-horizon fidelity, without changing the forecaster's weights.
+\end{block}
+\end{frame}
+
+\begin{frame}{Why it matters}
+\begin{itemize}
+\item Foundation forecasters (Panda, Chronos) are used far beyond their native horizon.
+\item Retraining is often impossible: frozen weights, or too costly per domain.
+\item Chaos caps accuracy, so realistic rollouts (attractor, amplitude, spectrum) are the achievable goal for downstream simulation and statistics.
+\item Chaotic systems give a precise correctness check: the attractor.
+\end{itemize}
+\medskip
+\textbf{Core question.} Can a small model trained on real data only repair a frozen forecaster's rollouts, without retraining it?
+
+\smallskip
+\textbf{Narrowed after the long-horizon runs:} the surviving gap is fidelity collapse (flat-lining beyond about 1000 steps), not only accuracy loss.
+\end{frame}
+
+\begin{frame}{Why it is a gap}
+\small
+\begin{itemize}
+\item \textbf{Documented, not fixed.} Panda's paper reports a long-horizon deficit: tail KL $15.25$ vs $7.00$ (Chronos-SFT) and $3.50$ (DynaMix). The authors blame mean regression (untested).
+\item \textbf{Current responses.} Train a new model (DynaMix, ChaosNexus), copy the context (parroting, DynaBase), or retrain with new losses (multistep penalty). None repairs a \emph{frozen} forecaster after the fact.
+\item \textbf{Post-hoc correctors exist elsewhere.} Thermalizer: 2D turbulence, no foundation model. ECHO: real series, MSE gains $5.6$--$14.4\%$, no chaotic data.
+\end{itemize}
+\begin{block}{Surviving gap (search-limited)}
+No paper found uses an unconditional, real-data-trained score prior to repair long-horizon rollouts of a frozen zero-shot chaotic foundation model.
+\end{block}
+\textbf{Not a gap:} short-horizon accuracy (in-system baselines and fine-tuning match our gain).\\
+\textbf{Falsifier:} parroting or DynaBase plus a short hand-off matches the corrector.
+\end{frame}
+
+% ============ PAPERS ============
+\begin{frame}{Papers read (1/3): foundation models and baselines}
+\scriptsize
+\begin{tabular}{@{}p{0.17\textwidth}p{0.40\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Paper & What it does & Relevance / what it lacks \\
+\midrule
+Panda (ICLR 2026) & Patch transformer, pretrained on synthetic chaotic ODEs, zero-shot & Our subject; long-horizon mean regression acknowledged, not fixed \\
+ChaosNexus$^\dagger$ & New ODE-chaos foundation model, multi-scale; beats Panda on its benchmark & New model, not a repair of a frozen one \\
+DynaMix & 10k-parameter mixture of almost-linear RNNs; keeps long-term statistics zero-shot & Trains a new model; Panda not compared \\
+DynaBase & DynaMix as a recursive affine nearest-neighbour map; $\alpha{=}0$ is parroting, $\alpha\approx1.01$ chaotic & Zero-shot baseline for us; unstable for $\alpha>1$ in our runs \\
+Context parroting & Copies the best-matching context motif; beats several foundation models on 135 dysts systems & Baseline, not a repair; can ``game'' metrics \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}{\tiny Main text read, except $^\dagger$ (searched only). Some appendices not read.}
+\end{frame}
+
+\begin{frame}{Papers read (2/3): stability, correction, design choices}
+\scriptsize
+\begin{tabular}{@{}p{0.17\textwidth}p{0.40\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Paper & What it does & Relevance / what it lacks \\
+\midrule
+Thermalizer & Unconditional state denoiser plus noise-level gate repairs autoregressive emulators & Closest in spirit; 2D fields only, no ODE, no foundation model \\
+ECHO & Corrector for frozen time-series foundation models: analogue retrieval, gated residual map & Real series, small MSE gains; no chaos; learns from paired errors \\
+Multistep penalty losses & Training-side fix for drift in FNO/U-Net 2D-turbulence emulators & Needs weights; not a foundation model \\
+Implicit biases of TSFM design$^\dagger$ & Studies biases from design choices of time-series foundation models & Possible source of flat-lining; untested by us \\
+Position: dynamical systems view$^\dagger$ & Argues time-series modelling should use dynamical-systems reconstruction & Exposure bias only for teacher forcing; no post-hoc correctors found \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}{\tiny $^\dagger$Searched only, not read in full.}
+\end{frame}
+
+\begin{frame}{Papers (3/3): earlier review from the problem statement}
+\scriptsize
+\begin{tabular}{@{}p{0.27\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Line of work & What it does & What it lacks \\
+\midrule
+Scheduled sampling, Self Forcing, ChaosNexus & Retrain on own rollouts or add a distribution loss & Needs weights; unusable on a frozen model \\
+DRIFT-Net & Windowed attention against drift & Model change, not a post-hoc fix \\
+TSDiff & Diffusion on real data refines any forecaster & Applied to every prediction; ordinary data only \\
+CGFM, Neural CDE corrector, $\delta$-Adapter & Correct a frozen forecaster after training & Paired errors, per-model fit; no selectivity \\
+PromptIR, AirNet, AdaIR, TS-Diff & Shared model plus small add-ons & Images, not dynamical systems \\
+Concept-drift detection, RAPT & Monitor and trigger action & Different timescale or setting \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}{\tiny From the original review; not re-read in this phase. The original four-way gap claim built on it was not supported once Thermalizer and ECHO were read in full.}
+\end{frame}
+
+% ============ METHOD ============
+\begin{frame}{Proposal and hypotheses (as set at the start)}
+\small
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Four intended properties}
+\begin{enumerate}
+\item \textbf{Real-data only:} trained on real windows, not on flawed/clean pairs.
+\item \textbf{Shared:} one model across systems, small per-system add-ons.
+\item \textbf{Selective:} applied only when a chunk looks inconsistent (a gate).
+\item \textbf{Frozen-friendly:} forecaster not retrained.
+\end{enumerate}
+\column{0.48\textwidth}
+\textbf{Hypotheses}
+\begin{itemize}
+\item H1: Panda is worse on its own outputs than on truth.
+\item H2: a real-data corrector repairs rollouts.
+\item H3: unpaired beats paired training.
+\item H4: one shared model serves new systems.
+\item H5: a gate picks the chunks to correct.
+\end{itemize}
+\end{columns}
+\medskip
+Rival explanations kept open: (a) manifold repair; (b) in-system information that zero-shot Panda lacks; (c) an objective effect. \emph{Statuses: Conclusions slide.}
+\end{frame}
+
+\begin{frame}{Method 1: the corrector is a denoiser trained on real windows}
+\small
+\textbf{Symbols.} $x_0$: real chunk; $h_{\text{last}}$: last observed sample; $C$: orthonormal DCT; $\sigma$: noise level; $s$: std of each DCT coefficient in real chunks.
+\medskip
+
+\textbf{Training sample.} $x_0\leftarrow x_0-h_{\text{last}}$, $c_0=Cx_0$, $\ln\sigma\sim\mathcal N(-1,1.4^2)$, $c_\sigma=c_0+\sigma\varepsilon$.
+\[
+D(c_\sigma;\sigma)=c_{\text{skip}}\,c_\sigma+c_{\text{out}}\,F_\theta(c_{\text{in}}c_\sigma,\ \text{history},\ h_{\text{last}},\ \sigma)
+\]
+\[
+c_{\text{skip}}=\tfrac{s^2}{\sigma^2+s^2},\ \ c_{\text{out}}=\tfrac{\sigma s}{\sqrt{\sigma^2+s^2}},\ \ c_{\text{in}}=\tfrac{1}{\sqrt{\sigma^2+s^2}},\qquad
+\mathcal L=\mathbb E\!\left[\Big(\tfrac{D-c_0}{c_{\text{out}}}\Big)^{2}\right]
+\]
+\begin{itemize}
+\item Skip path = Wiener shrinkage; $F_\theta$ (MLP, 3 FiLM blocks, about 1.1M parameters) learns the rest; history dropped with prob.\ $0.25$.
+\item Tweedie: $D=\mathbb E[x_0\mid x_\sigma]=x+\sigma^2\nabla\log p_\sigma(x)$, so $D$ encodes the score of real chunks.
+\item Never sees a predictor's output: \textbf{unpaired, predictor-blind}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Method 2: applying the corrector}
+\small
+Treat Panda's flawed chunk $\tilde x$ as a sample at noise level $\sigma_0$ (no noise added) and integrate the probability-flow ODE (Heun, 20 steps, Karras spacing) down to $\sigma_{\min}{=}0.005$:
+\[
+\frac{dx}{d\sigma}=\frac{x-D(x;\sigma)}{\sigma},\qquad x(\sigma_0)=\tilde x-h_{\text{last}}
+\]
+Add $h_{\text{last}}$ back and feed the chunk forward as context.
+\begin{itemize}
+\item $\sigma_0$: $1.0$ in the first runs; picked on validation from $1$--$3$ in the long-horizon runs.
+\item Alternatives tested: one-step Tweedie $x\leftarrow D(\tilde x;\sigma_0)$, and a reverse SDE (48 steps).
+\end{itemize}
+\textbf{Assumption (not proved).} A flawed chunk behaves like a noisy real chunk at level $\sigma_0$. Panda's error is not Gaussian, so experiments test whether the heuristic works.
+\end{frame}
+
+\begin{frame}{Method 3: the gate and the metrics}
+\small
+\textbf{Gate.}
+\[ g(x)=\frac{\lVert x-D(x;0.15)\rVert^2}{0.15^2\cdot\dim},\qquad \text{fire if } g(x)>\text{95th percentile on real chunks} \]
+Later found unusable on Panda: it fires on every Panda chunk.
+
+\medskip
+\textbf{Metrics}
+\begin{itemize}
+\item \textbf{Accuracy:} MAE; VPT (Lyapunov times until RMS error $>0.5$).
+\item \textbf{Fidelity, phase 1:} NND (distance to a held-out attractor sample, real $=1$); MMD$^2$; std ratio. \emph{c1} = chunk 1 (true context), \emph{late} = chunks 3--6.
+\item \textbf{Fidelity, phase 2:} tail KL (last 2048 steps; compare arms only); PSD Hellinger$^2$; tail std ratio (flat-line detector).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Worked example with an actual vector ($L{=}4$, one channel; illustrative)}
+\small
+Take $h_{\text{last}}=0$. True and Panda chunks: $x^*=[0.20,0.45,0.55,0.40]$, $\ \tilde x=[0.10,0.16,0.18,0.19]$.
+\begin{itemize}
+\item Accuracy: $\mathrm{MAE}=(0.10+0.29+0.37+0.21)/4=0.2425$.
+\item Fidelity: $\mathrm{std}(\tilde x)/\mathrm{std}(x^*)=0.035/0.127=0.27$: too flat.
+\item DCT: $Cx^*=[0.800,-0.158,-0.200,0.011]$, $C\tilde x=[0.315,-0.064,-0.025,-0.011]$: the level coefficient is far too small.
+\item Prior std $s=[0.60,0.50,0.25,0.10]$ (illustrative): $c_{\text{skip}}=[0.265,0.200,0.059,0.010]$ at $\sigma{=}1.0$; $[0.973,0.962,0.862,0.500]$ at $\sigma{=}0.1$.
+\item The skip path only shrinks, so restoring amplitude comes from $F_\theta$ (history, $h_{\text{last}}$). The ODE fixes coarse shape first (large $\sigma$), fine detail last.
+\end{itemize}
+\textbf{Full scale (measured, Lorenz):} late NND $1.51\to1.10$; chunk-1 MAE $0.101\to0.086$; late MAE $0.947\to0.835$.
+\par\vspace{2pt}{\tiny Vectors and $s$ are made up; $F_\theta$ output not shown.}
+\end{frame}
+
+% ============ EXPERIMENTS ============
+\begin{frame}{Phase 1 setting: exposure bias at 128-step chunks (first runs)}
+\small
+\textbf{Setting.} Forecaster predicts the next 128 steps; later chunks read its own outputs.
+\[ \tilde x_k = f(\mathrm{ctx}_k),\qquad \mathrm{ctx}_1=\text{true context},\qquad \mathrm{ctx}_{k+1}=[\mathrm{ctx}_k,\tilde x_k] \]
+Training used true contexts only: \textbf{exposure bias}. In chaos it compounds: Lorenz-63, $\lambda_1{=}0.905$, chunk $T{=}1.28$, error grows $e^{\lambda_1 T}\approx3.2$ per chunk.
+
+\smallskip
+\textbf{Two failures.} \emph{Accuracy:} the chunk misses this trajectory's future (MAE). \emph{Fidelity:} the chunk no longer looks like the system.
+
+\smallskip
+\textbf{Measured on frozen Panda (Lorenz).} Chunk-1 MAE $0.101$; chunks 3--6 MAE $0.947$; late chunks $51\%$ farther from the attractor than real data (NND $1.51$, real $=1$).
+\end{frame}
+
+\begin{frame}{Experiments, phase 1 (short horizon): what and why}
+\footnotesize
+\begin{tabular}{@{}p{0.30\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Experiment & Why \\
+\midrule
+Toy suite T1--T8 (no Panda) & Test the idea on simple predictors; rules fixed in advance \\
+Panda main run (P0--P7) & Real test: Panda vs Panda+corrector on Lorenz, R\"ossler, Van der Pol \\
+History on/off; conditioning ablation & Does removing history remove the gain? \\
+Cross-system corrector & If it only knows ``what chaos looks like'', a wrong-system one should still help \\
+In-system baselines (MLP, kNN, ridge) & How much is just ``has seen the system''? \\
+Paired baseline, more data & Is the paired model worse only for lack of data? \\
+Fine-tune Panda (one-step loss) & Does Panda trained on the same data match the corrector? \\
+Data scaling (5, 15, 50, 150 trajectories) & How much real data does it need? \\
+Gate on injected errors & Does the gate rank known corruptions? \\
+Amortization & Can one backbone adapt to unseen systems with a small add-on? \\
+Thomas, Halvorsen, Lyapunov audit & Beyond three systems; which are chaotic \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}{\scriptsize Why phase 2: phase-1 rollouts were 768 steps, but Panda's documented failure is at 2000--3584 steps.}
+\end{frame}
+
+\begin{frame}{Experiments, phase 2 (long horizon, 3584 steps): what and why}
+\scriptsize
+\begin{tabular}{@{}p{0.31\textwidth}p{0.64\textwidth}@{}}
+\toprule
+Experiment & Why \\
+\midrule
+Lyapunov audit: Lorenz-63, Halvorsen ($a{=}1.4$), Chen, R\"ossler, Lorenz $\rho{=}40$, Sprott-B & Claim chaos only where $\lambda_1>0$ is measured \\
+Panda vs Panda+corrector, 3 seeds & Is the collapse real; does the same-system corrector repair it? \\
+One native long call & Rule out chunking as the cause \\
+Rescale, tuned noise, Thermalizer-lite & Is a cheap fix or a Thermalizer-style denoiser enough? \\
+Parrot, DynaBase, hand-offs to them & Context-only and zero-shot rivals; the stated falsifier \\
+Persistence / shuffled-Panda input; no-Panda start; late start (chunk 1, 8) & What does the corrector need from Panda: accuracy, fidelity, both? \\
+Cross-system corrector & Does a prior from other systems transfer? \\
+Gate vs real and Panda chunks & Can the gate trigger on collapse? \\
+$\sigma_0$ sweep; horizon drift & How strong a start noise; does the repair last? \\
+Equal-data fine-tune, two-chunk loss & Fair retraining competitor at long horizon \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ============ RESULTS PHASE 1 ============
+\begin{frame}{Phase 1, result 1: the corrector repairs Panda's rollouts (128-step chunks)}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & Lorenz & R\"ossler & Van der Pol \\
+\midrule
+Late NND: Panda $\to$ +ODE & $1.51\to\good{1.10}$ & $3.07\to\good{1.29}$ & $106.8\to\good{1.57}$ \\
+Late MAE: Panda $\to$ +ODE & $0.947\to0.835$ & $0.508\to0.340$ & $0.167\to0.015$ \\
+c1 MAE: Panda $\to$ +ODE & $0.101\to0.086$ & $0.133\to0.104$ & $0.033\to0.008$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright
+\begin{itemize}
+\item Feedback degrades Panda: feedback share of error $0.57,\,0.70,\,0.83$.
+\item Late NND improves on 14/16, 16/16, 16/16 test trajectories; pooled 48: Lorenz $+0.46$ [0.23, 0.67], R\"ossler $+1.89$ [1.43, 2.37] (95\% CI).
+\item Iterative ODE needed: one-step Tweedie ($\sigma_0{=}2$) is $1.9\times$--$77\times$ worse; SDE adds nothing; paired regression is $2.5\times$--$42\times$ worse.
+\item Van der Pol's $\approx$100$\times$ NND is exaggerated by a thin reference cycle.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 1, result 2: what is the corrector using?}
+\small
+\begin{itemize}
+\item \textbf{History is not the main source.} History off keeps $44\%/93\%/98\%$ of the late-NND gain (Lorenz/R\"ossler/VdP); the last value is still given, so anchor and prior are not separated.
+\item \textbf{Manifold repair explains much of the fidelity} (toy only). Unconditional corrector: R\"ossler MLP late NND $433\to1.28$ vs $1.33$ full; about $60\%$ of the accuracy gain. Not tested on Panda.
+\item \textbf{System-specific.} Lorenz target with R\"ossler corrector: late NND $6.23$ vs $1.51$ uncorrected.
+\item \textbf{In-system information explains much of the accuracy.} c1 MAE with the same 150 trajectories: MLP $0.026/0.002$ vs Panda+ODE $0.104/0.008$ (R\"ossler/VdP).
+\item \textbf{Paired training is not just data-starved.} $9\times$ more pairs helps little (Lorenz MLP c1--2 MAE: corrector $0.159$, paired $0.592\to0.532$); the extra pairs are resampled from the same trajectories.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 1, result 3: fine-tune (one-step loss) vs corrector, 95\% bootstrap}
+\small
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Positive favours second arm & Lorenz & R\"ossler & Van der Pol \\
+\midrule
+c1 MAE: Panda+ODE $\to$ FT(all) & tie & $+.044$ [.025, .067] & tie \\
+Late NND: Panda+ODE $\to$ FT(all) & $\bad{-0.43}$ [$-$.78, $-$.10] & $\bad{-0.75}$ [$-$1.13, $-$.41] & $\bad{-4.7}$ [$-$5.7, $-$3.8] \\
+Late NND: FT(all) $\to$ FT(all)+ODE & $+0.38$ & $+0.85$ & $+4.7$ \\
+c1 MAE: Panda+ODE $\to$ FT(all)+ODE & tie & $+.059$ [.037, .085] & tie \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\small
+\begin{itemize}
+\item Fine-tuned Panda (120 steps, one-step loss, 16 test trajectories) ties or beats the corrector on chunk-1 accuracy: the accuracy gain is largely in-system information.
+\item It does not close the fidelity gap: late NND $1.53/2.03/6.29$ vs $1.10/1.29/1.57$ (intervals exclude 0).
+\item FT + corrector beats the corrector alone only for R\"ossler accuracy; head-only fine-tuning is weaker.
+\item Caveats: one-step loss ignores drift; 120 steps may underfit; learning rates untuned.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 1, result 4: data scaling, gate, amortization, other systems}
+\small
+\textbf{Data scaling} (late NND at $n=5,15,50$ vs $150$ trajectories)
+\begin{itemize}
+\item Lorenz $1.18,1.21,1.17$ vs $1.10$; R\"ossler $1.22,1.36,1.34$ vs $1.29$: 5 trajectories give most of the fidelity gain.
+\item Van der Pol $5.9,6.9,3.7$ vs $1.57$, but the 150-trajectory run had a larger budget (10k vs 4k steps).
+\end{itemize}
+\textbf{Gate.} Ranks injected error well (Spearman $0.9$--$0.99$, Lorenz/R\"ossler); correction helps above error RMS $\approx0.03$--$0.05$. On Panda it fires on every chunk.
+
+\smallskip
+\textbf{Amortization.} Embedding-only adaptation to held-out systems fails; full fine-tuning works with 3 trajectories, but a specialist trained from scratch on them is as good.
+
+\smallskip
+\textbf{Other systems.} Halvorsen ($a{=}1.89$) and old Lorenz $\rho{=}10$ are not chaotic ($\lambda_1\le0$). Thomas: Panda has no skill (c1 MAE $0.83$ vs $0.37$ kNN/MLP) and flat-lines; NND ($0.63$) misses it; the corrector does not help.
+\end{frame}
+
+% ============ RESULTS PHASE 2 ============
+\begin{frame}{Phase 2, result 1: collapse and repair on six chaotic systems (3584 steps)}
+\small
+28 chunks of 128 steps, 32 test trajectories, 3 corrector seeds; corrector trained on 150 trajectories of the same system.
+
+\smallskip
+\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & $\lambda_1$ & Panda tail KL & Panda std ratio & +corrector tail KL & real-data level \\
+\midrule
+Lorenz-63 & 0.91 & 17.0 & 0.16 & \good{1.00} & 0.60 \\
+Halvorsen ($a{=}1.4$) & 0.68 & 12.8 & 0.06 & \good{0.08} & 0.04 \\
+Chen & 2.01 & 10.9 & 0.27 & \good{1.90} & 0.20 \\
+R\"ossler & 0.07 & 4.0 & 0.63 & \good{0.35} & 0.10 \\
+Lorenz $\rho{=}40$ & 1.13 & 14.8 & 0.20 & \good{2.06} & 1.69 \\
+Sprott-B & 0.20 & 12.9 & 0.30 & \good{1.68} & 1.12 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\small
+\begin{itemize}
+\item Panda flat-lines on 6/6; a native long call collapses the same way.
+\item Corrector lowers tail KL on 6/6 (intervals exclude 0) and beats rescaling, tuned noise and Thermalizer-lite on 6/6.
+\item KL compares arms only, not Panda's paper. $\sigma_0$ validation-picked; at the grid edge on 4/6.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 2, result 2: what does the corrector need from Panda? (tail KL)}
+\small
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & Panda + corrector & no Panda (noise start) & start at chunk 1 & start at chunk 8 \\
+\midrule
+Lorenz-63 & 1.00 & 3.18 & 1.13 & 1.68 \\
+Halvorsen & 0.08 & 0.56 & 0.06 & 0.09 \\
+Chen & 1.90 & 2.03 & 2.50 & 4.42 \\
+R\"ossler & 0.35 & 0.79 & 0.35 & 0.86 \\
+Lorenz $\rho{=}40$ & 2.06 & 4.61 & 2.33 & 3.95 \\
+Sprott-B & 1.68 & 6.22 & 1.68 & 3.40 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\small
+\begin{itemize}
+\item \textbf{Observed:} persistence or shuffled-Panda input gives MAE $\approx0.8$--$0.97$, VPT $0.2$--$0.6$ (vs $\approx2$): Panda's early forecast carries accuracy information (6/6).
+\item \textbf{Observed:} no-Panda start is worse on 5/6 (tie on Chen); starting at chunk 8 is worse on 5/6 (Halvorsen about equal).
+\item \textbf{Pattern:} correct early; Panda's output helps fidelity too. This revises our earlier three-system reading.
+\item \textbf{Open:} on-manifold start, low-frequency carry-over, or noise-level mismatch in the no-Panda arm; none isolated.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 2, result 3: equal-data fine-tuning vs the corrector}
+\small
+\centering\footnotesize
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{Lorenz-63} & \multicolumn{2}{c}{Halvorsen} & \multicolumn{2}{c}{Chen} \\
+ & tail KL & MAE & tail KL & MAE & tail KL & MAE \\
+\midrule
+Panda & 17.0 & 0.256 & 12.8 & 0.427 & 10.9 & 0.388 \\
+Fine-tuned Panda & 18.7$^*$ & 0.258$^*$ & 9.2 & 0.347 & 7.6 & 0.278 \\
+Corrector & \good{1.00} & 0.208 & \good{0.08} & 0.344 & \good{1.90} & 0.321 \\
+FT + corrector & \good{1.10} & 0.201 & \good{0.06} & \good{0.266} & 2.40 & \good{0.237} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\small
+\begin{itemize}
+\item Fine-tune: all weights, two-chunk unrolled MSE, 600 steps, batch 8, best on validation, one seed. $^*$Lorenz validation never improved: effectively base Panda.
+\item \textbf{Observed:} fine-tuning improves short-horizon accuracy (ties the corrector on MAE) but not the tail (corrector better on KL, intervals exclude 0).
+\item \textbf{Observed:} FT + corrector keeps corrector-level KL and improves MAE on Halvorsen and Chen: they fix different things.
+\item \textbf{Not shown:} plain MSE favours mean prediction; a distribution-aware fine-tune (MMD term, coded) is untested.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 2, result 4: context-only baselines (tail KL)}
+\small
+\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & Lorenz-63 & Halvorsen & Chen & R\"ossler & Lorenz $\rho{=}40$ & Sprott-B \\
+\midrule
+Corrector & \good{1.00} & \good{0.08} & 1.90 & 0.35 & \good{2.06} & \good{1.68} \\
+Parrot (best $E$ on val) & 5.4 & 1.2 & 1.9 & 0.41 & 4.8 & 9.3 \\
+DynaBase (val-picked $\alpha$) & 2.4 & 0.20 & \good{1.36} & $10^6$ & 86 & 4.0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\small
+\begin{itemize}
+\item \textbf{Observed:} DynaBase is unstable for $\alpha>1$ (R\"ossler and Lorenz $\rho{=}40$ blow up), so ``corrector beats DynaBase'' tallies are inflated. At $\alpha{=}1.0$ it beats the corrector on Chen and is within noise on Halvorsen.
+\item Parrot ties the corrector on near-periodic R\"ossler and on Chen.
+\item \textbf{Privilege asymmetry:} the corrector sees 150 target trajectories (about 675k samples); parrot and DynaBase see only the 512-sample context.
+\item \textbf{Missing:} best-of-grid oracle for both baselines (running); a from-scratch in-system forecaster on the same 150 trajectories.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 2, result 5: horizon drift and the choice of $\sigma_0$}
+\small
+\begin{itemize}
+\item \textbf{Observed:} corrector KL per 512-step block rises with horizon on Lorenz-63, Chen, Sprott-B (Chen about $1.7\to3.7$); flat on Halvorsen. ``Repaired'' means slower decay, not a stationary fix. Cause untested.
+\item \textbf{Observed:} tail KL falls as $\sigma_0$ grows and is still falling at $\sigma_0{=}3$ (grid edge) on Lorenz-63, Halvorsen, Sprott-B; validation picked $3.0$ on four of six systems.
+\item \textbf{Observed:} MAE is U-shaped in $\sigma_0$ on several systems (minimum near $1$--$2$, rises at $3$; about $10$--$20\%$).
+\item \textbf{Hypothesis:} very large $\sigma_0$ discards Panda's information. Alternative: it adds sampling noise at short range. Not isolated.
+\item \textbf{Lead (untested):} per-chunk $\sigma_0$, larger early and smaller late; rollouts beyond 3584 steps to test the drift.
+\end{itemize}
+\end{frame}
+
+% ============ CONCLUSIONS ============
+\begin{frame}{Conclusions: status of each claim}
+\renewcommand{\arraystretch}{1.05}
+\footnotesize
+\begin{tabular}{@{}p{0.66\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Claim & Status \\
+\midrule
+H1: Panda degrades on its own outputs; collapses at 3584 steps (6 systems), not a chunking artifact & \good{Supported} \\
+H2: same-system corrector restores rollout fidelity (6 systems) & \good{Supported} \\
+H2: accuracy gain beyond in-system data & \bad{Not supported} \\
+Corrector needs Panda early (not a stand-alone generator) & \good{Supported} \\
+H3: unpaired beats paired & \good{Supported} \\
+Equal-data MSE fine-tuning closes the fidelity gap & \bad{Not supported} (3 systems) \\
+Corrector beats DynaBase and parrot & Unresolved (baseline unstable) \\
+H4: shared model; cross-system transfer & \bad{Not supported} \\
+H5: selective gate on Panda & \bad{Not usable} (fires on all chunks) \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\textbf{In one line:} a frozen Panda collapses at long horizon; a same-system corrector restores the attractor statistics; fine-tuning improves accuracy but not fidelity; the method is system-specific.
+
+{\scriptsize \textbf{Limits:} synthetic systems only; fine-tune one seed, MSE only; corrector uses in-system data; intervals cover test-trajectory sampling, not seed variance; no multiplicity correction.}
+\end{frame}
+
+\begin{frame}{What the evidence did to the gap}
+\small
+\textbf{Started as:} a four-property corrector (real-data, shared, selective, frozen-friendly) for exposure bias at 128-step chunks.
+
+\smallskip
+\textbf{Removed by the tests}
+\begin{itemize}
+\item Sharing across systems: cross-system and amortization tests failed.
+\item Selectivity: the gate separates ``model-generated'' from real, not ``collapsed'' from fine.
+\item Accuracy as headline: fine-tuning ties the corrector on short-horizon MAE.
+\end{itemize}
+\textbf{Survived}
+\begin{itemize}
+\item Frozen Panda flat-lines at long horizon on 6/6 chaotic systems.
+\item A same-system real-data prior restores attractor statistics, best when applied early.
+\item MSE fine-tuning improves accuracy, not fidelity (3 systems).
+\end{itemize}
+\textbf{Narrowed claim (to test):} Panda for short-horizon accuracy plus a real-data prior for long-horizon fidelity, system-specific.
+
+\smallskip
+\textbf{Open:} distribution-aware fine-tune, from-scratch in-system forecaster, fair DynaBase/parrot oracle, real data, other backbones.
+\end{frame}
+
+\begin{frame}{What can be done next}
+\small
+\begin{enumerate}
+\item \textbf{Fair competitors.} Distribution-aware fine-tune (rollout loss plus MMD); from-scratch in-system forecaster on the same 150 trajectories; best-of-grid DynaBase and parrot.
+\item \textbf{Horizon and $\sigma_0$.} Rollouts beyond 3584 steps; $\sigma_0$ grid beyond 3.0; per-chunk $\sigma_0$.
+\item \textbf{Generalisation.} Multi-system prior with system conditioning, pretrained on many generated chaotic flows, tested on held-out systems; amortization retry at $n<3$.
+\item \textbf{Real data, other backbones.} A real chaotic dataset (e.g.\ ERA5/BARRA-R weather, a laboratory recording); Chronos or another backbone; TSDiff head-to-head.
+\item \textbf{Theory.} Under MSE the best predictor is $f^*=\mathbb E[y\mid c]$ (blurry); link to Tweedie $D=\mathbb E[x_0\mid x_\sigma]$ and the sampler; explain why MSE fine-tuning left the tail collapsed.
+\end{enumerate}
+\end{frame}
+
+\end{document}

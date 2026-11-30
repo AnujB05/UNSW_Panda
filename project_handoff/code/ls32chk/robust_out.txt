@@ -1,0 +1,40 @@
+[device] nets on cpu, Panda on cpu
+  [ck] loaded RO_S_E_s0
+/home/claude/ls9/v/lib/python3.13/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+  D=1 time_first   : MAE vs true continuation 0.0165   |first step - last context| 0.0575
+  D=1 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=1 channel_first: MAE vs true continuation inf   |first step - last context| inf
+  D=3 time_first   : MAE vs true continuation 0.0153   |first step - last context| 0.0671
+  D=3 channel_first: error RuntimeError: maximum size for tensor at dimension 1 is 0 but size is 16
+  D=3 channel_first: MAE vs true continuation inf   |first step - last context| inf
+chosen convention: time_first  (sinusoid MAE 0.0153; threshold 0.3 -> OK)
+same-input determinism (max abs diff of two calls): 0.00e+00   |  0.12 s per call (D=3)
+beijing bt+F done 27 s; frac windows hitting MAD guard 0.04375 median b 1.0305622634338303 clip frac (any step) windows 0.1375 mean clipfrac 0.0013427734375
+melbourne bt+F done 8 s; frac windows hitting MAD guard 0.0 median b 0.8457582432500699 clip frac (any step) windows 0.0625 mean clipfrac 0.00011393229166666665
+
+relative cost reduction of V1 vs F (positive=V1 better) per dataset [95% CI series bootstrap]
+T1   beijing    | Z: +0.340 [+0.314,+0.367] | Zu: +0.305 [+0.251,+0.359] | R: +0.246 [+0.184,+0.374]
+T1   melbourne  | Z: +0.356 [+0.337,+0.378] | Zu: +0.325 [+0.298,+0.358] | R: +0.337 [+0.311,+0.370]
+T2   beijing    | Z: -0.036 [-0.047,-0.026] | Zu: -0.036 [-0.047,-0.025] | R: -0.034 [-0.047,-0.024]
+T2   melbourne  | Z: -0.038 [-0.052,-0.023] | Zu: -0.038 [-0.052,-0.023] | R: -0.036 [-0.049,-0.023]
+T3   beijing    | Z: +0.054 [+0.037,+0.082] | Zu: +0.054 [+0.037,+0.081] | R: +0.027 [+0.013,+0.051]
+T3   melbourne  | Z: +0.116 [+0.080,+0.149] | Zu: +0.117 [+0.081,+0.150] | R: +0.059 [+0.041,+0.084]
+T4   beijing    | Z: +0.190 [+0.146,+0.255] | Zu: +0.074 [-0.186,+0.207] | R: +0.074 [-0.186,+0.207]
+T4   melbourne  | Z: +0.344 [+0.296,+0.394] | Zu: +0.344 [+0.296,+0.394] | R: +0.344 [+0.296,+0.394]
+T5   beijing    | Z: +0.370 [+0.341,+0.402] | Zu: +0.345 [+0.293,+0.395] | R: +0.274 [+0.208,+0.389]
+T5   melbourne  | Z: +0.317 [+0.294,+0.347] | Zu: +0.297 [+0.273,+0.331] | R: +0.307 [+0.282,+0.345]
+T6   beijing    | Z: +0.374 [+0.348,+0.401] | Zu: +0.343 [+0.289,+0.391] | R: +0.278 [+0.206,+0.403]
+T6   melbourne  | Z: +0.374 [+0.355,+0.396] | Zu: +0.343 [+0.313,+0.379] | R: +0.355 [+0.326,+0.389]
+MAE  beijing    | Z: -0.036 [-0.044,-0.028] | Zu: -0.036 [-0.044,-0.028] | R: -0.041 [-0.054,-0.031]
+MAE  melbourne  | Z: -0.090 [-0.106,-0.077] | Zu: -0.090 [-0.106,-0.077] | R: -0.093 [-0.108,-0.080]
+
+spread ratio std(.)/std(truth tail), median over series:
+beijing Z {'F': 0.247, 'V1': 0.525}
+beijing Zu {'F': 0.241, 'V1': 0.525}
+beijing R {'F': 0.241, 'V1': 0.525}
+melbourne Z {'F': 0.703, 'V1': 0.799}
+melbourne Zu {'F': 0.703, 'V1': 0.799}
+melbourne R {'F': 0.703, 'V1': 0.799}
+
+MAE tail F vs SEAS (z units):  {('beijing', 'F'): 1.021, ('beijing', 'SEAS'): 1.053, ('beijing', 'V1'): 1.058, ('melbourne', 'F'): 0.393, ('melbourne', 'SEAS'): 0.366, ('melbourne', 'V1'): 0.429}

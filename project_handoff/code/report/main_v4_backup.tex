@@ -1,0 +1,194 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.75cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\newcommand{\ci}{c_{\text{ctx}}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\last}{x_{\text{last}}}
+\begin{document}
+\fontsize{11}{13.4}\selectfont
+
+\begin{center}
+{\Large\bfseries Making Long Rollouts of a Pretrained Chaotic-Dynamics Forecaster Reliable on Real Time Series:\\[2pt] Rollout-Aware, Type-Specialised Correction with Routing}\\[5pt]
+ISP-I \quad Anuj Bhadbhade \quad 23904\\
+Supervisors -- Prof.\ Chiranjib Bhattacharyya (IISc) and Prof.\ Flora Salim (UNSW)\\[-2pt]
+{\footnotesize Interim report; experiments are ongoing.}
+\end{center}
+
+
+\section{Introduction}
+\textbf{Problem.} Pretrained forecasters are used zero-shot: Chronos \cite{ansari2024chronos} and TimesFM \cite{das2024timesfm} on broad corpora, and \emph{Panda} \cite{lai2026panda} (20M parameters, pretrained only on $\sim\!2\times10^4$ synthetic chaotic ODEs) on unseen chaotic and experimental series. Panda is evaluated on 128-step chunks; longer forecasts are \emph{chained} (forecasts are fed back as context).\\
+\textbf{Question.} Can a Panda-like forecaster be made reliable for \emph{long} rollouts on other series types, and if not, why?\\
+\textbf{Why it matters.} Multi-day horizons drive weather services \cite{bauer2015nwp,lam2023graphcast} and power-system planning \cite{hong2016load}; ETT is electricity-transformer data \cite{zhou2021informer,wu2021autoformer}. Simple baselines are known to be hard to beat at long horizons \cite{zeng2023dlinear}.
+
+\textbf{Findings so far:}
+\begin{itemize}
+\item A per-series \emph{seasonal mean} has lower MAE than chained Panda at 336 and 720 steps on ETT and weather (ETTh2 within 1\%).
+\item A small net trained \emph{on its own rollouts}, \emph{separately for each series type}, cuts Panda's MAE by $\approx$13\%. It beats the seasonal mean by 4--5\% on ETT and ties it on weather.
+\item Feeding Panda's forecast into the net adds nothing: the gain comes from training on rollouts, not from correcting Panda.
+\end{itemize}
+\textbf{Approach.} A rollout-aware correction net, trained per series type, selected by a router (oracle, then runtime classifier), with an optional denoising stage; the same recipe is then repeated with a second forecaster.\\
+\textbf{Expected outcome.} Consistent in-type gains over Panda; routing between types worth at most $\approx$2.5\% (the gap between per-type and pooled models); denoising helps only if it restores realistic spread and spectrum without losing accuracy.
+
+\section{Background and the gap}
+\subsection{Prior work and what is missing}
+\begin{itemize}
+\item \textbf{Foundation models.} Panda: patches as delay vectors (cf.\ Takens \cite{takens1981}), a fixed random polynomial/Fourier lift (cf.\ eDMD \cite{williams2015edmd}), temporal and channel attention; cf.\ PatchTST \cite{nie2023patchtst}. Zero-shot chaos forecasting: \cite{zhang2025zeroshot,gilpin2021chaos}.
+\item \textbf{Gap.} Panda is validated on chaotic systems and few experimental sets at 128--512 steps; its authors frame it as short-term (weather-like) accuracy. To our reading, behaviour at hundreds of chained steps on seasonal, noisy, non-chaotic series is not reported.
+\item \textbf{Rollout training.} Compounding error under self-generated inputs: scheduled sampling \cite{bengio2015scheduled}, DAgger \cite{ross2011dagger}, multi-step time-series learning \cite{venkatraman2015multistep}.
+\item \textbf{Surrogates.} IAAFT \cite{theiler1992surrogate,schreiber1996iaaft} reproduces spectrum and marginal exactly: strong distributionally, costly pointwise.
+\item \textbf{Regime conditioning.} ProCTI \cite{rashid2026procti} (preprint, not reproduced by us): prototype-bank conditioning for imputation. Used only as inspiration for routing.
+\end{itemize}
+
+\subsection{Our gap experiment}
+\textbf{Setup.} ETTh1/h2, ETTm1/m2 (28 series) and weather (21 series) \cite{zhou2021informer,wu2021autoformer}. Context 512, rollout 768 steps = 6 chained chunks of 128, 8 windows per series from a held-out segment. MAE in context-sd units; 95\% CI by bootstrap over series. Baselines: hold-last-value and a \emph{seasonal mean} (last 3 periods; periods 24/96/144 given, i.e.\ the baseline knows the period).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_gap.pdf}
+\caption{Long-rollout MAE (mean over series). Panda is worse than the seasonal mean at all horizons on ETT and at $h{\ge}336$ on weather. On weather, hold-last-value also beats Panda up to $h{=}336$.}\label{fig:gap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Per-dataset MAE (context-sd units, mean over series; \textbf{bold} = lower) of chained Panda and the seasonal mean. Last column: Panda's excess MAE over the seasonal mean at $h{=}720$. ETTh2 is within about 1\% (comparable to the $\approx$0.6\% process-to-process variation of Panda).}\label{tab:ds}
+\begin{tabular}{@{}l cc cc cc c@{}}
+\toprule
+ & \multicolumn{2}{c}{$h{=}96$} & \multicolumn{2}{c}{$h{=}336$} & \multicolumn{2}{c}{$h{=}720$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Dataset & Panda & seas.\ mean & Panda & seas.\ mean & Panda & seas.\ mean & excess\\
+\midrule
+ETTh1 & 0.690 & \textbf{0.616} & 0.775 & \textbf{0.706} & 0.862 & \textbf{0.763} & +13.0\% \\
+ETTh2 & 0.862 & \textbf{0.829} & 1.002 & \textbf{0.997} & 1.163 & \textbf{1.150} & +1.2\% \\
+ETTm1 & 0.718 & \textbf{0.673} & 0.815 & \textbf{0.733} & 0.906 & \textbf{0.788} & +15.0\% \\
+ETTm2 & 0.691 & \textbf{0.665} & 0.811 & \textbf{0.761} & 0.996 & \textbf{0.944} & +5.5\% \\
+weather & \textbf{0.816} & 1.039 & 1.146 & \textbf{1.119} & 1.250 & \textbf{1.181} & +5.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Observation.} Seasonal-mean MAE / Panda MAE: ETT $0.92$ [0.88, 0.96] at $h{=}336$, $0.91$ [0.87, 0.95] at 720; weather $0.90$ [0.82, 0.99], $0.86$ [0.76, 0.96]. Panda wins only at short weather horizons ($h{=}96$: 0.816 vs 1.039).\\
+\textbf{Possible causes} (not yet separated): the pretraining data has no seasonality; chained errors compound; the baseline is given the period.
+
+\subsection{Mathematical details}
+\textbf{Chaining.} With $f:\mathbb{R}^{C}\!\to\!\mathbb{R}^{H}$, $H{=}128$: $\hat y_k=f(c_k)$, $c_{k+1}=[c_k]_{H+1:C}\oplus\hat y_k$. Teacher forcing trains only on clean contexts, $\E\|f(c_1)-y_1\|_1$. The \emph{rollout loss} trains on the net's own contexts:
+\begin{equation}\label{eq:ro}
+\mathcal{L}_{\mathrm{roll}}(\theta)=\tfrac1K\textstyle\sum_{k=1}^{K}\E\big\|f_\theta(\hat c_k)-y_k\big\|_1,\quad \hat c_{k+1}=[\hat c_k]_{H+1:C}\oplus\sg\!\big(f_\theta(\hat c_k)\big).
+\end{equation}
+In imitation learning this lowers the compounding bound from $O(T^2\epsilon)$ to $O(T\epsilon)$ \cite{ross2011dagger}; we use it only as an analogy.\\
+\textbf{Variance loss.} $\mathrm{Var}(y)=\mathrm{Var}(\E[y|c])+\E[\mathrm{Var}(y|c)]$, so a conditional-mean forecast has spread ratio $\rho=\mathrm{std}(\hat y_{336:768})/\mathrm{std}(y_{336:768})$ with $\rho^2\le1$ (a guide only: L1 nets estimate a median). An uncorrelated draw has $\rho\approx1$ but error $2\sigma^2$ vs $\sigma^2$, so sampled (IAAFT) rollouts cost MAE.\\
+\textbf{Reporting.} MAE, $\rho$, Welch log-spectral distance (psd, steps 336--768); series ratios $r=\exp\big(\tfrac1N\sum_i\log(m^A_i/m^B_i)\big)$, $r<1$ favours $A$.
+
+\section{Method}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm and 7mm,
+ b/.style={draw,rounded corners=1.5pt,minimum height=7mm,align=center,inner sep=2pt,fill=gray!8},
+ d/.style={b,dashed,fill=white},a/.style={-{Stealth[length=1.6mm]},thick}]
+ \node[b](ctx){context $c$\\(512 steps)};
+ \node[b,right=of ctx](rt){router\\(oracle $\to$ classifier\\/ learned families)};
+ \node[b,right=of rt](sp){type specialist\\corrector $r_\tau$\\(0.25M params)};
+ \node[d,above=3mm of sp](F){base forecaster $F$\\(Panda; Chronos later)};
+ \node[b,right=of sp](ro){chain $K$ chunks\\of $H{=}128$\\own preds fed back};
+ \node[d,right=of ro](dn){denoising stage\\(optional)};
+ \node[b,right=of dn](out){768-step\\forecast};
+ \draw[a](ctx)--(rt);\draw[a](rt)--(sp);\draw[a,dashed](F)--(sp);\draw[a](sp)--(ro);\draw[a,dashed](ro)--(dn);\draw[a](dn)--(out);
+ \draw[a](ro.south)--++(0,-4mm)-|(sp.south) node[pos=.25,below]{contexts $\hat c_k$};
+ \draw[a,dashed](ctx.north)|-(F.west);
+\end{tikzpicture}
+\caption{Pipeline. Solid: built and evaluated. Dashed: optional (Panda input, denoiser).}\label{fig:pipe}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{M1 Base forecaster $F$.} Panda per 128-step chunk, chained \cite{lai2026panda}. Panda's own run-to-run variation is $\approx$0.6\%, so differences below $\sim$3\% are not interpreted.
+\item \textbf{M2 Rollout-trained net.} 248k-parameter patch transformer (EMA, AdamW, L1 loss, early stopping on held-out series), trained with Eq.~\eqref{eq:ro}, $K{=}3$. With $\ci=c-\last$ and a closed-form ridge forecaster $g$, three variants:
+\begin{align*}
+\text{Rollout net (no Panda input):}\;&\hat y=\last+g(\ci)+\Delta_\theta(\ci)\\
+\text{Panda-anchored net:}\;&\hat y=\last+(F-\last)+\Delta_\theta(\ci,F-\last)\\
+\text{Ridge-anchored net ($F$ as input):}\;&\hat y=\last+g(\ci)+\Delta_\theta(\ci,F-\last)
+\end{align*}
+The two Panda variants are trained on Panda-driven chains (4000 windows per type), so they see Panda's drift rather than their own.
+\item \textbf{M3 Specialisation and routing.} One specialist per type (ETT, weather) vs one pooled model; every model is also tested off-type to measure the cost of mis-routing. Router: (a) oracle labels; (b) clusters on context-only features (period strength, spectral flatness, lag-1 autocorrelation, ridge explained variance, permutation entropy), never on forecast error; (c) runtime classifier on the same features, falling back to the pooled model when uncertain. Judged against the best single model on held-out datasets.
+\item \textbf{M4 Denoising (optional).} Three roles: residual sampler, 1--2-step refiner, noise-augmented regressor. Not useful for a type whose residual is white (lag-1 autocorrelation $<0.2$, spectral flatness $>0.8$, ridge-explained variance $<5\%$). Reference points: residual bootstrap and an IAAFT hand-off (Panda 384 steps, then surrogate). Forecast-as-imputation \cite{rashid2026procti} is a further candidate.
+\item \textbf{M5 Evaluation.} Series-level MAE ratios with 95\% bootstrap CIs at $h{=}336$ and 720, plus spread $\rho$ and spectral distance.
+\end{itemize}
+
+\section{Experiments}
+\subsection{Completed experiments (rollout nets: mean of 2 seeds; others: 1 seed)}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Long-rollout MAE ratios. ``vs Panda'' and ``vs seas.'' are series-level ratios at $h{=}336/720$ (below 1 is better); \textbf{bold}: 95\% bootstrap CI entirely below 1. $\rho$: spread ratio at steps 336--768 (truth $=1$). Weather: 21 series, ETT: 28 series.}\label{tab:main}
+\begin{tabular}{@{}l cccc c cccc c@{}}
+\toprule
+& \multicolumn{5}{c}{ETT} & \multicolumn{5}{c}{Weather}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Arm & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$ & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$\\
+ & 336 & 720 & 336 & 720 & & 336 & 720 & 336 & 720 & \\
+\midrule
+Panda (chained) & 1 & 1 & 1.08 & 1.10 & 0.18 & 1 & 1 & 1.11 & 1.16 & 0.47 \\
+Seasonal mean (given period) & 0.92 & 0.91 & 1 & 1 & 0.75 & 0.90 & 0.86 & 1 & 1 & 0.82 \\
+Rollout net, own type & \textbf{0.88} & \textbf{0.87} & \textbf{0.95} & \textbf{0.96} & 0.41 & \textbf{0.86} & \textbf{0.87} & 0.95 & 1.00 & 0.63 \\
+Rollout net, pooled types & \textbf{0.90} & \textbf{0.90} & 0.98 & 0.98 & 0.38 & \textbf{0.88} & \textbf{0.89} & 0.97 & 1.03 & 0.59 \\
+Ridge-anchored net & \textbf{0.90} & \textbf{0.88} & 0.97 & \textbf{0.97} & 0.49 & \textbf{0.86} & \textbf{0.88} & 0.95 & 1.02 & 0.67 \\
+Panda-anchored net & 1.00 & 0.99 & 1.08 & 1.09 & 0.65 & \textbf{0.89} & \textbf{0.91} & 0.98 & 1.06 & 0.79 \\
+Rollout net, 4000 windows & \textbf{0.90} & \textbf{0.89} & 0.97 & 0.97 & 0.42 & -- & -- & -- & -- & -- \\
+Rollout net, other type & 1.12 & 1.06 & 1.22 & 1.16 & 0.25 & 1.00 & 0.98 & 1.10 & 1.13 & 0.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_res.pdf}
+\caption{MAE ratio to Panda at $h{=}720$, 95\% CIs over series. Dashed: seasonal mean. The Panda-anchored net (amber) is no better than Panda on ETT; the rollout net (green) is.}\label{fig:res}
+\end{figure}
+
+\textbf{Results (Table~\ref{tab:main}, Fig.~\ref{fig:res}).}
+\begin{enumerate}
+\item \textbf{Rollout training beats Panda} on both types at $h{=}336/720$ (ETT $0.88/0.87$, weather $0.86/0.87$; all CIs below 1; 93\% of ETT and 86--91\% of weather series improve). It beats the seasonal mean on ETT ($0.95/0.96$) and ties it on weather ($0.95/1.00$). The two seeds agree within 0.011.
+\item \textbf{Panda's forecast adds nothing.} The Panda-anchored net matches Panda on ETT ($1.00/0.99$) and is 13--14\% worse than the rollout net. Training the rollout net on the same 4000 windows changes it by only 2\%, so the difference is not the amount of data. The ridge-anchored net is within 2\% of the rollout net.
+\item \textbf{Per-type training helps slightly.} A pooled model is $\approx$2.6\% worse than the per-type one at $h{=}720$. A model trained on the other type is no better than Panda (ETT $1.12/1.06$, weather $1.00/0.98$).
+\item \textbf{Spread and spectrum remain wrong.} All forecasts are too smooth ($\rho$ 0.4--0.8 vs.\ 1 for the truth; Panda 0.18 on ETT). Spectral distance (lower is better): ETT Panda 3.2, rollout net 2.1, seasonal mean 1.1; weather 2.2, 1.7, 0.7. The Panda-anchored net has the best spectrum but the worst MAE: pointwise and distributional accuracy trade off.
+\end{enumerate}
+\textbf{Limitations.} 49 series with 8 overlapping windows each (correlated channels make CIs optimistic); one Panda checkpoint; seasonal periods are given to the baseline; no chaotic series yet. The cause of the gain (removal of the train/test context mismatch, versus the ridge component or simple shrinkage toward the mean) is not yet isolated.
+
+\subsection{Ongoing experiments and expected outcomes}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Ongoing experiments with expected outcomes.}\label{tab:next}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment & Question & Expected output & Reason\\
+\midrule
+More seeds & Are the margins stable? & Rollout nets still beat Panda; ETT margin over the seasonal mean 3--5\%; weather a tie. & Seeds differ by $\approx$0.01.\\
+First-chunk baseline & Does training on rollouts matter, or only model size? & Rollout net clearly better than the same net trained on single chunks. & Train/test context mismatch (Eq.~\ref{eq:ro}).\\
+Denoising & Can a denoiser restore spread and spectrum without losing MAE? & Spectral gap to the IAAFT hand-off largely remains; small gains at best. & Regression leaves $\rho{<}0.8$ and spectral distance 1.7--2.1, vs.\ $\approx$0.3 (ETT) / 0.9 (weather) for the hand-off.\\
+Router & Oracle vs.\ pooled vs.\ runtime classifier & Gain $\lesssim3\%$ on ETT/weather; larger with more distinct types. & Pooled model is within 2.6\% of per-type; wrong-type models are up to 12\% worse than Panda.\\
+Chaotic data; Chronos & Do the findings hold on chaotic series and another forecaster? & Panda stays strong on chaotic series; the pointwise/distribution trade-off persists. & Panda is trained on chaotic systems; the trade-off already appeared in earlier pilots.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

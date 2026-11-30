@@ -1,0 +1,25 @@
+SELPROJ c<=.02 16/20 max c +0.066 mean c -0.0557 meanQ 0.517 Q<=.8 0.95
+SEL mean c -0.0621 Q 0.819 | EQ c -0.0456 Q 0.853 | EQPROJ c -0.0462 Q 0.529
+members mean c: {'MEM_base': np.float64(-0.0), 'MEM_ridge': np.float64(0.0239), 'MEM_seas': np.float64(-0.0843), 'MEM_net': np.float64(-0.0191)}  best-member oracle mean c -0.0893
+F1 False  F2 False (0.65)  F3 True  F4 True (diff +0.0165)  F5 mean Spearman 0.227  F6 False
+mean w_base 0.228
+  ETT        B1_panda    SELPROJ c -0.045 Q 0.38 | SEL c -0.059 | EQ c -0.058 | best member c -0.063
+  ETT        B2_seasonal SELPROJ c -0.006 Q 0.63 | SEL c -0.022 | EQ c -0.022 | best member c -0.025
+  ETT        B3_ridge    SELPROJ c +0.004 Q 0.48 | SEL c -0.013 | EQ c -0.013 | best member c -0.016
+  ETT        B4_s0       SELPROJ c +0.021 Q 0.50 | SEL c +0.000 | EQ c -0.000 | best member c -0.000
+  electricityB1_panda    SELPROJ c -0.209 Q 0.33 | SEL c -0.226 | EQ c -0.195 | best member c -0.255
+  electricityB2_seasonal SELPROJ c +0.053 Q 0.62 | SEL c +0.004 | EQ c +0.017 | best member c -0.000
+  electricityB3_ridge    SELPROJ c -0.027 Q 0.46 | SEL c -0.059 | EQ c -0.041 | best member c -0.083
+  electricityB4_s0       SELPROJ c -0.045 Q 0.48 | SEL c -0.074 | EQ c -0.057 | best member c -0.102
+  solar      B1_panda    SELPROJ c -0.243 Q 0.45 | SEL c -0.199 | EQ c -0.178 | best member c -0.320
+  solar      B2_seasonal SELPROJ c +0.066 Q 0.96 | SEL c +0.118 | EQ c +0.154 | best member c -0.000
+  solar      B3_ridge    SELPROJ c -0.217 Q 0.39 | SEL c -0.169 | EQ c -0.125 | best member c -0.275
+  solar      B4_s0       SELPROJ c -0.085 Q 0.52 | SEL c -0.036 | EQ c -0.002 | best member c -0.140
+  traffic    B1_panda    SELPROJ c -0.194 Q 0.32 | SEL c -0.214 | EQ c -0.197 | best member c -0.220
+  traffic    B2_seasonal SELPROJ c +0.024 Q 0.58 | SEL c -0.019 | EQ c -0.018 | best member c -0.000
+  traffic    B3_ridge    SELPROJ c +0.002 Q 0.45 | SEL c -0.030 | EQ c -0.026 | best member c -0.021
+  traffic    B4_s0       SELPROJ c -0.064 Q 0.43 | SEL c -0.084 | EQ c -0.079 | best member c -0.092
+  weather    B1_panda    SELPROJ c -0.062 Q 0.51 | SEL c -0.060 | EQ c -0.046 | best member c -0.072
+  weather    B2_seasonal SELPROJ c +0.004 Q 0.72 | SEL c -0.001 | EQ c +0.020 | best member c -0.000
+  weather    B3_ridge    SELPROJ c -0.075 Q 0.52 | SEL c -0.077 | EQ c -0.049 | best member c -0.082
+  weather    B4_s0       SELPROJ c -0.017 Q 0.62 | SEL c -0.023 | EQ c +0.001 | best member c -0.020

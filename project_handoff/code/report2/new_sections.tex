@@ -1,0 +1,84 @@
+\section{Chaotic series: what the base forecaster is needed for}\label{sec:chaos}
+\textbf{Setup and metrics.} 42 chaotic dev systems (504 windows), same protocol (context 512, rollout 768). Besides MAE, distribution is scored on steps 336--768 by \emph{psd} (mean absolute log$_{10}$ ratio of Welch spectra, prediction vs.\ truth), \emph{marg} (1-D Wasserstein distance between the value distributions) and \emph{spread} (predicted std over true std, ideal 1). Operators are compared by their ratios to a base tail, with $c=$ MAE($h{=}720$) ratio $-1$ (the price paid) and $Q=\sqrt{\text{psd ratio}\times\text{marg ratio}}$ (our composite, lower is better). Probes of temporal structure (increment-distribution error P-INC, autocorrelation error P-AC) must not exceed 1.10$\times$ the base.
+
+\textbf{Observations.} (i) The regression net adds no accuracy over Panda on chaotic series: ratio to Panda $1.03$ at $h{=}96$ (CI [1.01, 1.07], slightly worse) and $1.00$ at $h{=}336/720$ (two seeds agree within 0.3\%); the Panda-free net is $1.31$--$1.34\times$ worse at $h{=}720$. Panda's forecast is essential here, the reverse of ETT and weather. (ii) Panda's spread is $0.31$ of the truth. Handing off to an IAAFT surrogate at step 384 fixes spread (0.98) and marg (0.22$\times$) but costs $+28\%$ MAE at $h{=}720$. (iii) Projecting Panda's tail onto the context's value distribution and spectrum \emph{keeping Panda's phases} gives MAE ratio $1.13$ [1.11, 1.15] at $h{=}720$, marg $0.19$, psd $0.60$, spread $0.98$, without training. Controls with the same projection but random phases, or phases from another window of the same series, give $1.28$--$1.29$; phases of the raw Panda chain give the same $1.13$ as phases of the regression net. Starting the projection at step 256 or 384 meets both a distribution bar (marg $\le0.40$) and a MAE bar ($\le1.15$); at 128 the MAE bar fails and at 512 the marg bar fails. The gain over random phases is concentrated: more than 3\% in 22 of 42 series in the last horizon bin.\\
+\textbf{Reading.} The data show that forecast phases carry window-specific information that survives projection (medium--high confidence: the shuffled-window control isolates this) and that the regression net is not what supplies it. Alternatives not excluded: the gain comes from a subset of quasi-periodic systems and would not hold for the hardest ones; part of the gain is the continuity of the tail at step 384; shrinkage rather than information (a phase-shuffled control with Panda's amplitude spectrum was not run).
+
+\section{Non-chaotic series: the same recipe}\label{sec:nc}
+Applied to ETT and weather with the regression net as base (no training), projection at step 384 gives, relative to the base: ETT psd $0.27$ [0.22, 0.33], marg $0.80$, spread $0.66\to1.12$, MAE($h{=}720$) $1.04$ [1.01, 1.07]; weather marg $0.84$, MAE $1.03$, but psd $0.90$ [0.63, 1.24] (no clear gain) and spread overshoots $0.79\to1.42$. Phases again beat random phases ($1.04$ vs.\ $1.14$ on ETT, $1.03$ vs.\ $1.10$ on weather). Taking the statistics from the last 256 context steps instead removes the weather overshoot (spread $1.09$, psd $0.78$) at no MAE cost (exploratory, not a pre-registered pass arm). \emph{Reading:} the recipe is close to usable on both types, but its stationarity assumption (context statistics equal future statistics) matters; this is the first sign that the type determines how the target statistics must be chosen (medium--low confidence; one seed, weather is one dataset).
+
+\section{Learned denoisers and refiners did not beat projection}\label{sec:den}
+On the chaotic type a chunk-level denoiser (noised-ground-truth training, base forecast as conditioning) was tried in three roles; ratios are to the regression base. A light refiner leaves the distribution unchanged (psd 0.97, marg 0.99--1.00) and costs 3--10\% MAE. A sampler started from the base forecast moves psd to 0.87 (CI includes 1) at $+30\%$ MAE; started from noise it restores spread (1.12) but marg is $3.1\times$ worse and MAE $2.8$--$4.1\times$ worse. None beats the hand-off or the projection. Six proper-scoring loss families (pointwise, patch energy, CRPS with path energy, CRPS with kernel, plus variogram, and a hand-set statistics loss) were then compared on all three types (single seed, $\approx$0.7M parameters, 4000 steps). The stochastic arms give better CRPS, energy and variogram scores than projection (0.70--0.74 of the base vs.\ 1.05--1.25) and small median-draw MAE gains on ETT and weather (0.97--0.99), but every arm is worse than projection on marg, psd and spread of a single trajectory on every type; the pointwise stage alone gives the best ETT and weather MAE (0.957, 0.947). A $\lambda$-conditioned learned corrector on the projected tail was dominated by the plain blend (worse by 0.33--0.40 in $Q$ on chaotic series).\\
+\textbf{Reading.} Proper scores and single-trajectory distribution distances measure different things: a calibrated ensemble is not a realistic trajectory. At this scale and with these losses the loss family does not look like the bottleneck (medium confidence); inductive bias (projection imposes rank and spectrum exactly), data and capacity are not separated. This does not show that no learned corrector could match projection.
+
+\section{Bridging the point forecast and the projected forecast}\label{sec:bridge}
+\textbf{What is bridged.} The point tail $R$ is a conditional-mean-like summary of the future: its value distribution is shrunk toward the mean and its spectrum lacks high-frequency power. The target is the value distribution and spectrum of the \emph{true} future, which is unobserved; the projection estimates it from the context, which is justified only if the future is statistically stationary with the context (plausible for chaotic series, doubtful for ETT and weather with level shifts). The method does not bridge laws over whole paths and does not sample from $p(y|c)$: a true sample would pay roughly twice the squared error of the mean, so any operator that matches the target statistics must give up some MAE \cite{blau2018perception}. For the marginal part, if $P$ were a monotone map of $R$, the blend $(1-\alpha)R+\alpha P$ is the displacement interpolation, i.e.\ the optimal-transport path between the two value distributions; this is a short derivation, only approximate here because the spectrum step breaks monotonicity.
+
+\textbf{Blend frontier.} With $\alpha$ and the cost cap chosen on held-out stop windows and tested on separate evaluation sets (ratios to the regression tail):
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Selected blend per type and full projection ($\alpha{=}1$), test sets. $c$: MAE($h{=}720$) ratio $-1$; $Q$: distribution error ratio (lower is better). Cap: allowed $c$ on the stop windows.}\label{tab:blend}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Type & cap & selected $\alpha$ & $c$ & $Q$ & full proj.\ $c$ & full proj.\ $Q$\\
+\midrule
+Chaotic & 0.10 & 0.7 & +0.060 & 0.502 & +0.130 & 0.339\\
+ETT & 0.01 & 0.4 & $-$0.010 & 0.621 & +0.043 & 0.463\\
+Weather & 0.01 & 0.6 & $-$0.003 & 0.810 & +0.027 & 0.868\\
+\bottomrule
+\end{tabular}
+\end{table}
+Chaotic series need a strong blend and pay 3--13\% MAE; ETT and weather reach a large part of the distribution gain at about zero MAE cost, so $\alpha$ is type specific (one pooled $\alpha$ is acceptable for ETT and weather, not for chaotic series). On weather the stop-window selection did not transfer well (stop $Q$ 0.73 vs.\ test 0.81).
+
+\textbf{Operators that did not beat the blend.} Tested under pre-registered rules on held-out windows: a ramped $\alpha$ over the horizon, band-wise blending, quantile mapping toward the context quantile function, and residual-only projection that keeps a moving-average trend of the point tail. None beat the plain blend in any of five (type, cost cap) cells. On synthetic trending and random-walk series, residual-only projection removed the MAE cost ($c=0.004$ vs.\ $0.40$) but made autocorrelation much worse on exchange-rate and random-walk series, which shows the composite $Q$ can hide temporal damage.
+
+\textbf{A proximal operator.} A first attempt (nearest point to $R$ subject to matching the context statistics) was invalid because its loss did not match the Welch metric. A corrected, metric-aligned version is valid on ETT and weather (convergence checked) but not on chaotic series (loss still decreasing between 1000 and 3000 steps, so those results are void). On weather it reaches $Q=0.735$ at $c=+0.005$ while the best blend at that cost gives $0.81$; on ETT the frontiers are equal within noise (Figure~\ref{fig:front}). It fails the temporal guards (P-INC and P-AC 15--19\% above the blend). It is therefore \emph{not} a demonstrated improvement; an ablation separating target alignment from the spectral term and from the temporal cost is running.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_frontier.pdf}
+\caption{Test-set frontier of MAE cost against distribution error for the blend and the proximal operator (single seed; chaotic proximal points are not converged and should not be read).}\label{fig:front}
+\end{figure}
+
+\textbf{The target is the bottleneck on ETT and weather.} Replacing the context statistics by those of the true future in the same projection (an oracle that leaks the answer, so an upper bound) lowers $Q$ from 0.339 to 0.251 on chaotic series, 0.463 to 0.127 on ETT and 0.868 to 0.219 on weather, and on ETT and weather also lowers MAE ($c$ from $+0.043$ to $-0.089$ and $+0.027$ to $-0.165$). Supplying one statistic at a time shows that the \emph{level} (mean) is the largest single factor on ETT (38\% of the $Q$ gain) and weather (31\%) and the only one that also lowers MAE; no single factor carries the chaotic gain (each $\le11\%$); the components interact strongly (interaction 0.59--0.68), and a smoothed spectrum recovers 80--99\% of the exact-spectrum gain. The context did not predict these components: level and scale were not predicted better than a context or constant baseline on any type, and shape and spectrum only on weather; projecting predicted targets did not beat the blend on weather ($Q$ 0.817--0.833 vs.\ 0.810). \emph{Reading:} on ETT and weather the remaining gap appears to be information not in the context (medium confidence). Alternatives: the predictors were underpowered (few series, small models); the oracle gap is partly tautological because the true marginal is also the scoring reference; the stop-window selection is noisy. Falsifier: a predictor with another information source (cross-series pretraining, covariates, the forecaster's hidden states) that beats the constant baseline on the level.
+
+\section{Evidence status}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Claims, their support and confidence (dev data, one seed unless stated; ETT and weather evaluation windows are reused, not a clean held-out set).}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Claim & Confidence & Main caveat\\
+\midrule
+Chained Panda loses to a seasonal mean on ETT and weather at long horizons. & Medium & One checkpoint; overlapping windows; baseline is given the period.\\
+A rollout-trained net closes the gap and does not need Panda's forecast on ETT and weather. & Medium & Two seeds; effective independent sources fewer than series count.\\
+On chaotic series regression adds no accuracy over Panda; forecast phases plus context statistics repair the distribution at about 13\% MAE. & Medium--high & Dev systems only; gain concentrated in a subset of series.\\
+A type-specific blend of point and projected tails is the best bridge found. & Medium & Operator list is not exhaustive; weather selection transfers weakly.\\
+Learned denoisers or correctors beat projection. & Not supported & Small scale; says nothing about larger models.\\
+Context targets limit ETT and weather; the level is the key component. & Medium & Oracle leaks the answer; predictors may be underpowered.\\
+The method is competitive with published correctors. & Untested & See Section~\ref{sec:exist}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Not yet done:} untouched test split; more seeds; a second forecaster (Chronos); a router; comparison with published correctors. Panda is the only base so far, and the part played by Panda itself on ETT and weather is small, so ``a corrector for Panda'' is, for those types, closer to ``an in-context corrector with Panda as one input''.
+
+\section{Published correctors and the comparison still needed}\label{sec:exist}
+Related post-hoc correctors for frozen forecasters include ECHO \cite{echo2026}, which retrieves historical analogues and learns a frequency-domain residual correction online, reporting mean-squared-error gains of about 5--14\% over several frozen forecasters but small MAE gains; ELF \cite{elf2025}, which combines the frozen forecast with an online-learned forecaster through a learned weighter; the post-processing adapters of \cite{deltaadapter2026}; and diffusion refinement of a base forecast \cite{tsdiff2023}. From their abstracts and descriptions, these target pointwise error and (for some) calibration; none is described as targeting spectrum or marginal fidelity or chaotic systems, and Panda is not among their reported backbones. This is a reading of summaries, not of the full papers except where stated, and has to be verified. A fair comparison needs the same windows, base and metrics, both axes (MAE and distribution) reported, and each baseline tuned on the same stop windows; any re-implementation will be labelled as ``style of'' the original unless it matches it. The cheapest first step is to compare against in-context baselines that already beat Panda on ETT and weather: seasonal mean, ridge, and a fixed blend of Panda with ridge and seasonal naive.
+
+\section{Progress and next experiments}\label{sec:road}
+\textbf{Goal:} for any pretrained forecaster, a type-specific correction that makes long rollouts reliable in the way each type needs (pointwise for non-chaotic, distributional for chaotic), or a clear account of why not.
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Progress and next experiments.}\label{tab:next}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Step & Status & Question and expected output & Reason\\
+\midrule
+Gap; rollout net; per-type vs.\ pooled & Complete & The gap exists and rollout training closes it. & Foundation for the rest.\\
+Chaotic series; projection; bridge & Complete (dev) & Regression adds nothing on chaotic series; projection repairs the distribution; a type-specific blend is the best bridge found. & Sections~\ref{sec:chaos}--\ref{sec:bridge}.\\
+Learned denoisers & Complete (null at this scale) & None beats projection. & Section~\ref{sec:den}.\\
+Proximal operator ablation & Running & Is the spectrum gain from target alignment, the spectral term alone, or a soft-constraint trade of temporal structure? & Corrected arm is valid on ETT/weather only and fails temporal guards.\\
+Routing study & Next & Does choosing a recipe per series pay against the best single recipe? Type labels from context-only features; grouped cross-validation by series. & The blend weight is type specific.\\
+Comparison with published correctors & Next & Do we match them on MAE and beat them on distribution? In-context baselines first. & Required before any claim of advantage.\\
+Untouched test split; Chronos; more seeds & Next & Do the findings survive clean evaluation and a second forecaster? & Evaluation windows were reused; Panda is the only base.\\
+\bottomrule
+\end{tabularx}
+\end{table}

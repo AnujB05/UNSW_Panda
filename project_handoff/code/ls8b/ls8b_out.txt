@@ -1,0 +1,59 @@
+=== PART A ===
+
+C: ctx Q 0.339 c +0.130 | all-oracle-exact Q 0.251 c +0.096 | all-oracle-smooth Q 0.268 c +0.193 | A-REPLICATE True
+  single oracle L: Q 0.330 (gain +0.009 = +10% of all) c +0.125 (gain +0.005; all-oracle c gain +0.034) carries=False
+  single oracle S: Q 0.338 (gain +0.002 = +2% of all) c +0.131 (gain -0.001; all-oracle c gain +0.034) carries=False
+  single oracle M: Q 0.330 (gain +0.009 = +11% of all) c +0.130 (gain +0.000; all-oracle c gain +0.034) carries=False
+  single oracle P: Q 0.332 (gain +0.008 = +9% of all) c +0.109 (gain +0.021; all-oracle c gain +0.034) carries=False
+  oracle LS (ctx spectrum): Q 0.318 (24% of all) c +0.124
+  oracle LM (ctx spectrum): Q 0.293 (53% of all) c +0.122
+  oracle SM (ctx spectrum): Q 0.316 (26% of all) c +0.130
+  oracle LSM (ctx spectrum): Q 0.258 (92% of all) c +0.120
+  A-INTERACTION: |total - sum singles|/total = 0.68 flagged=True
+  A-SMOOTH: ctx-smooth Q 0.356 vs ctx-exact 0.339 (diff +0.016, matters=False); oracle-smooth recovers 80% of oracle-exact gain (population-level if >=80%)
+  AP_trueamp_Rphase: c +0.148 Q 0.483 psd 0.50 marg 0.46
+  AP_Ramp_truephase: c -0.097 Q 0.953 psd 0.89 marg 1.01
+
+E: ctx Q 0.463 c +0.043 | all-oracle-exact Q 0.127 c -0.089 | all-oracle-smooth Q 0.141 c -0.037 | A-REPLICATE True
+  single oracle L: Q 0.337 (gain +0.126 = +38% of all) c -0.046 (gain +0.090; all-oracle c gain +0.132) carries=False
+  single oracle S: Q 0.464 (gain -0.002 = -1% of all) c +0.047 (gain -0.003; all-oracle c gain +0.132) carries=False
+  single oracle M: Q 0.462 (gain +0.001 = +0% of all) c +0.048 (gain -0.005; all-oracle c gain +0.132) carries=False
+  single oracle P: Q 0.449 (gain +0.013 = +4% of all) c +0.034 (gain +0.009; all-oracle c gain +0.132) carries=False
+  oracle LS (ctx spectrum): Q 0.296 (50% of all) c -0.059
+  oracle LM (ctx spectrum): Q 0.298 (49% of all) c -0.059
+  oracle SM (ctx spectrum): Q 0.446 (5% of all) c +0.053
+  oracle LSM (ctx spectrum): Q 0.178 (85% of all) c -0.079
+  A-INTERACTION: |total - sum singles|/total = 0.59 flagged=True
+  A-SMOOTH: ctx-smooth Q 0.471 vs ctx-exact 0.463 (diff +0.008, matters=False); oracle-smooth recovers 96% of oracle-exact gain (population-level if >=80%)
+  AP_trueamp_Rphase: c +0.079 Q 0.307 psd 0.13 marg 0.72
+  AP_Ramp_truephase: c -0.112 Q 0.854 psd 0.91 marg 0.80
+
+W: ctx Q 0.868 c +0.027 | all-oracle-exact Q 0.219 c -0.165 | all-oracle-smooth Q 0.227 c -0.130 | A-REPLICATE True
+  single oracle L: Q 0.667 (gain +0.201 = +31% of all) c -0.088 (gain +0.115; all-oracle c gain +0.192) carries=False
+  single oracle S: Q 0.823 (gain +0.045 = +7% of all) c +0.044 (gain -0.017; all-oracle c gain +0.192) carries=False
+  single oracle M: Q 0.861 (gain +0.007 = +1% of all) c +0.042 (gain -0.015; all-oracle c gain +0.192) carries=False
+  single oracle P: Q 0.882 (gain -0.014 = -2% of all) c +0.002 (gain +0.025; all-oracle c gain +0.192) carries=False
+  oracle LS (ctx spectrum): Q 0.483 (59% of all) c -0.128
+  oracle LM (ctx spectrum): Q 0.587 (43% of all) c -0.113
+  oracle SM (ctx spectrum): Q 0.778 (14% of all) c +0.062
+  oracle LSM (ctx spectrum): Q 0.242 (96% of all) c -0.149
+  A-INTERACTION: |total - sum singles|/total = 0.63 flagged=True
+  A-SMOOTH: ctx-smooth Q 0.886 vs ctx-exact 0.868 (diff +0.018, matters=False); oracle-smooth recovers 99% of oracle-exact gain (population-level if >=80%)
+  AP_trueamp_Rphase: c +0.113 Q 0.708 psd 0.61 marg 0.82
+  AP_Ramp_truephase: c -0.103 Q 0.903 psd 0.95 marg 0.85
+
+=== PART C (types with gated components) ===
+C: NO-PREDICTABLE-COMPONENT (no PRED arms; gate failed for every component)
+E: NO-PREDICTABLE-COMPONENT (no PRED arms; gate failed for every component)
+
+W cap 0.01:
+  BLEND8     alpha 0.6 stop Q 0.731 | test c -0.003 Q 0.810 psd 0.76 marg 0.87 P-INC 0.80 P-AC 0.75
+  PRED_M     alpha 0.5 stop Q 0.747 | test c -0.002 Q 0.817 psd 0.74 marg 0.90 P-INC 0.81 P-AC 0.78
+  PRED_P     alpha 0.6 stop Q 0.742 | test c -0.001 Q 0.833 psd 0.80 marg 0.87 P-INC 0.87 P-AC 0.72
+  PRED_all   alpha 0.5 stop Q 0.751 | test c -0.001 Q 0.832 psd 0.77 marg 0.90 P-INC 0.85 P-AC 0.75
+  C-BEATS check PRED_M: dQ(test) = +0.007 (needs <= -0.03), c -0.002 vs cap+0.01 0.02; P-AC ratio vs blend 1.04, P-INC ratio 1.01
+  C-BEATS check PRED_P: dQ(test) = +0.023 (needs <= -0.03), c -0.001 vs cap+0.01 0.02; P-AC ratio vs blend 0.96, P-INC ratio 1.09
+  C-BEATS check PRED_all: dQ(test) = +0.022 (needs <= -0.03), c -0.001 vs cap+0.01 0.02; P-AC ratio vs blend 1.00, P-INC ratio 1.06
+  recovery PRED_M at a=1: Q 0.879 vs ctx 0.868 vs all-oracle 0.219; rho = -0.016 (reported if gap >= 0.05: True); c +0.043
+  recovery PRED_P at a=1: Q 0.894 vs ctx 0.868 vs all-oracle 0.219; rho = -0.040 (reported if gap >= 0.05: True); c +0.030
+  recovery PRED_all at a=1: Q 0.901 vs ctx 0.868 vs all-oracle 0.219; rho = -0.052 (reported if gap >= 0.05: True); c +0.043

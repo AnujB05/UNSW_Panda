@@ -1,0 +1,64 @@
+=== cell table (OURS a=0.4: c / Q / spread ratio / DS peak, exc, ramp, F1 ratios) ===
+ETT         B1_panda    c +0.020 Q 0.437 spr 3.16 | peak 0.66 exc 0.97 ramp 0.64 F1 1.54
+ETT         B2_seasonal c +0.004 Q 0.617 spr 1.16 | peak 0.77 exc 0.94 ramp 0.84 F1 0.98
+ETT         B3_ridge    c +0.011 Q 0.511 spr 1.60 | peak 0.70 exc 0.94 ramp 0.66 F1 0.87
+ETT         B4_s0       c +0.020 Q 0.517 spr 1.59 | peak 0.70 exc 0.94 ramp 0.66 F1 0.87
+ETT         B5_chronos  c -0.012 Q 0.431 spr 10.49 | peak 0.63 exc 0.93 ramp 0.63 F1 1.01
+weather     B1_panda    c +0.008 Q 0.524 spr 2.05 | peak 0.74 exc 0.97 ramp 0.63 F1 1.05
+weather     B2_seasonal c +0.006 Q 0.713 spr 2.07 | peak 0.81 exc 0.98 ramp 0.94 F1 1.02
+weather     B3_ridge    c -0.028 Q 0.560 spr 1.63 | peak 0.78 exc 0.93 ramp 0.68 F1 1.08
+weather     B4_s0       c -0.003 Q 0.630 spr 1.60 | peak 0.77 exc 0.97 ramp 0.69 F1 0.90
+weather     B5_chronos  c +0.002 Q 0.715 spr 4.92 | peak 0.80 exc 0.96 ramp 0.64 F1 0.54
+electricity B1_panda    c +0.008 Q 0.437 spr 2.07 | peak 0.65 exc 0.97 ramp 0.63 F1 0.92
+electricity B2_seasonal c +0.059 Q 0.570 spr 1.01 | peak 0.75 exc 1.07 ramp 0.89 F1 0.91
+electricity B3_ridge    c -0.002 Q 0.516 spr 1.23 | peak 0.68 exc 0.91 ramp 0.61 F1 0.90
+electricity B4_s0       c -0.007 Q 0.533 spr 1.23 | peak 0.69 exc 0.90 ramp 0.62 F1 0.93
+electricity B5_chronos  c +0.010 Q 0.569 spr 1.64 | peak 0.75 exc 0.98 ramp 0.80 F1 0.96
+traffic     B1_panda    c +0.006 Q 0.431 spr 1.91 | peak 0.63 exc 0.89 ramp 0.65 F1 0.90
+traffic     B2_seasonal c +0.049 Q 0.547 spr 0.99 | peak 0.71 exc 0.98 ramp 0.85 F1 0.97
+traffic     B3_ridge    c +0.011 Q 0.492 spr 1.21 | peak 0.63 exc 0.86 ramp 0.66 F1 1.01
+traffic     B4_s0       c -0.031 Q 0.492 spr 1.19 | peak 0.63 exc 0.78 ramp 0.68 F1 0.98
+traffic     B5_chronos  c +0.035 Q 0.621 spr 1.11 | peak 0.67 exc 1.00 ramp 0.80 F1 1.03
+solar       B1_panda    c -0.006 Q 0.478 spr 1.43 | peak 0.61 exc 0.92 ramp 0.60 F1 0.88
+solar       B2_seasonal c +0.024 Q 0.851 spr 1.00 | peak 0.72 exc 0.90 ramp 0.99 F1 0.86
+solar       B3_ridge    c -0.108 Q 0.459 spr 1.11 | peak 0.64 exc 0.82 ramp 0.58 F1 0.86
+solar       B4_s0       c -0.062 Q 0.549 spr 1.14 | peak 0.62 exc 0.95 ramp 0.59 F1 0.91
+solar       B5_chronos  c +0.038 Q 0.338 spr 14.23 | peak 0.59 exc 0.77 ramp 0.56 F1 0.60
+chaotic     B1_panda    c +0.033 Q 0.625 spr 6.33 | peak 0.61 exc 0.95 ramp 0.61 F1 0.94
+chaotic     B4_s0       c +0.030 Q 0.669 spr 2.35 | peak 0.63 exc 0.91 ramp 0.63 F1 1.01
+
+K1 REALISM: 24/25 cells Q<=0.80 -> True
+K2 COST: 18/25 cells c<=0.02, max c +0.059 -> False; chaotic c +0.033/+0.030 <=0.05: True
+
+K3 BEATS CHEAP FIXES (Q at matched c=+0.02; OURS lower by >=0.03):
+  vs C1: 25/25 cells -> True   (mean Q ours 0.517, C1 0.818)
+  vs C2: 17/25 cells -> True   (mean Q ours 0.517, C2 0.566)
+  vs C3: 19/25 cells -> True   (mean Q ours 0.517, C3 0.584)
+  vs C4: 22/25 cells -> True   (mean Q ours 0.517, C4 0.701)
+
+K4 DOWNSTREAM (median over bases per group, OURS/base GM ratio at a=0.4):
+  ds_peak: ETT:0.70 weather:0.78 electricity:0.69 traffic:0.63 solar:0.62
+  ds_exc: ETT:0.94 weather:0.97 electricity:0.97 traffic:0.89 solar:0.90
+  ds_ramp: ETT:0.66 weather:0.68 electricity:0.63 traffic:0.68 solar:0.59
+  ds_f1: ETT:0.98 weather:1.02 electricity:0.92 traffic:0.98 solar:0.86
+  K4 per-metric (>=4/5 groups <=0.90): {'ds_peak': np.True_, 'ds_exc': np.False_, 'ds_ramp': np.True_}; F1 median ratio 0.92 (>=0.95: False) -> False
+
+K5 SEEDS (B4 seeds 0,1,2; Q<=0.80 and c<=0.02):
+  ETT: s0: c +0.020 Q 0.52 s1: c +0.021 Q 0.52 s2: c +0.019 Q 0.52 -> False
+  weather: s0: c -0.003 Q 0.63 s1: c -0.004 Q 0.64 s2: c -0.001 Q 0.61 -> True
+  electricity: s0: c -0.007 Q 0.53 s1: c -0.008 Q 0.53 s2: c +0.000 Q 0.53 -> True
+  traffic: s0: c -0.031 Q 0.49 s1: c -0.014 Q 0.49 s2: c -0.004 Q 0.49 -> True
+  solar: s0: c -0.062 Q 0.55 s1: c -0.062 Q 0.56 s2: c -0.057 Q 0.53 -> True
+
+=== exchange (descriptive) ===
+  B1_panda: c +0.001 Q 0.474
+  B2_seasonal: c +0.005 Q 0.523
+  B3_ridge: c +0.017 Q 0.505
+  B4_s0: c -0.000 Q 0.505
+
+=== frontier summary (mean over real cells) c / Q by a ===
+OURS a=0.2: -0.006/0.69  a=0.4: +0.002/0.54  a=0.6: +0.022/0.46  a=1.0: +0.091/0.43
+C1 a=0.2: +0.000/0.91  a=0.4: +0.008/0.85  a=0.6: +0.022/0.82  a=1.0: +0.065/0.78
+C2 a=0.2: -0.009/0.78  a=0.4: -0.011/0.67  a=0.6: -0.005/0.59  a=1.0: +0.027/0.52
+C3 a=0.2: +0.000/0.72  a=0.4: +0.019/0.58  a=0.6: +0.052/0.51  a=1.0: +0.150/0.50
+C4 a=0.2: +0.019/0.71  a=0.4: +0.056/0.72  a=0.6: +0.105/0.77  a=1.0: +0.226/0.88

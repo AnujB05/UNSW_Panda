@@ -1,0 +1,27 @@
+# LS4 pre-registration (2026-11-28, written before any LS4 number): does projection (and projection + learned stage) generalise?
+Context: LS1-LS3 (project docs) found that fixed projection of B's tail onto the context quantile function and amplitude spectrum (P1_ctx) gives most of the distribution gain on chaotic, ETT and weather series, and that a learned stage (D6p) adds nothing measurable on top of it on those three types, with no learned stage on its own matching projection. Open: (i) does projection itself work on series types never used so far, in particular non-stationary ones where "the future has the context's distribution" is false by construction? (ii) does D6p, trained on two of the three types, hold up on the third? One seed, CPU, dev data only. All eval windows in LS4a are untouched by any earlier training or selection (B/D never saw these series).
+
+## LS4a: projection on new series, no training
+Base = Panda alone chained to 768 steps (context 512, 6 chunks of 128), because B is type-specific and does not exist for new types. Hand-off at 384 (steps 1-384 are Panda's own; only steps 385-768 change, so mae96/192/336 are identical by construction and only mae720 and the distribution metrics can move).
+Arms: Panda; P1_ctx (project steps 385-768 onto the full context's quantile function and amplitude spectrum, 40 IAAFT iterations, Panda's phases kept, same routine as LS1-LS3); P1_c256 (last 256 context steps); H3_IAAFT (random-phase surrogate of the context from step 385, seed 0).
+Data (all new): real = exchange_rate (8 channels, last 40% of the series), solar_AL, electricity, traffic (16 channels each, evenly spaced by index, last 20% of the series); 8 windows per channel. Source: laiguokun/multivariate-time-series-data (public). Synthetic (20 paths x 4 windows each, fixed seeds): random walk (RW); linear trend + period-24 seasonal + noise (TREND); regime-switching AR(1) with mean jumps (REGIME); seasonal whose period changes 24 to 33 at a random point (CHPER); stationary controls: stationary seasonal + coloured noise (STATSEAS) and stationary spiky bursts (SPIKY).
+Metrics: as before (MAE in context-sd units, spread ratio, psd, marg, VPT; probes P-INC/P-ABS/P-AC), ratios to Panda by geometric mean over series, series bootstrap 95% CI (2000), effects < 3% are noise.
+Per dataset verdict for P1_ctx vs Panda (single readout; deterministic arm):
+- DIST-GAIN: psd ratio <= 0.90 or marg ratio <= 0.90, with bootstrap upper CI < 1.0.
+- NO-HARM: mae720 ratio <= 1.05.
+- DIST-HARM: psd or marg ratio >= 1.10 (lower CI > 1.0).
+- Verdict: WORKS = DIST-GAIN and NO-HARM; TRADEOFF = DIST-GAIN and not NO-HARM; NEUTRAL = neither gain nor harm on distribution and NO-HARM; HARMS = DIST-HARM or (no gain and not NO-HARM).
+Readings: PROJ-GENERAL: WORKS or TRADEOFF on all 4 real datasets and on both stationary synthetic controls. PROJ-NONSTAT-FAIL: HARMS or DIST-HARM on >= 2 of the 3 non-stationary synthetic families (RW, TREND, REGIME). PROJ-C256: P1_c256 beats P1_ctx (lower mae720 and not worse psd/marg by > 3%) on >= 2 of the 4 non-stationary families (RW, TREND, REGIME, CHPER). PROJ-VS-SURROGATE: P1_ctx beats H3_IAAFT on marg or psd on a dataset (reported per dataset).
+Priors (stated now): PROJ-GENERAL 35%; PROJ-NONSTAT-FAIL 65%; PROJ-C256 55%. Per dataset P(WORKS or TRADEOFF): exchange 35%, solar 60%, electricity 65%, traffic 60%, STATSEAS 85%, SPIKY 50%; RW 25%, TREND 15%, REGIME 40%, CHPER 55%.
+Alternatives to keep in mind when reading: (i) a gain on a seasonal dataset may come from Panda under-producing seasonal amplitude rather than from "stationarity" per se; (ii) a failure on RW/TREND may be the metric (marg/psd of a wandering path against the context's distribution) rather than forecast quality; (iii) series within a dataset share structure (channels of one grid or road network), so the effective number of independent series is below 16; (iv) synthetic families are my construction and sample only a few non-stationarities.
+
+## LS4b: leave-type-out for D6p
+Arm D6p (same net, loss, schedule, cap 4000, eval every 250, patience 8, seed 0 as LS3, input = projected B tail) trained on two of the three types' pools (projected) and evaluated on the held-out type's eval windows: D6p_outC (train E+W), D6p_outE (C+W), D6p_outW (C+E). Stop windows only from the training types. Reference: P1_ctx and in-type D6p (LS3).
+Readings (per held-out type, vs_proj as in ls2_analyze: WORSE if psd or marg > 1.10x P1_ctx, or |log spread| > 1.10x projection's, or any median MAE horizon > 1.02x; BETTER if psd or marg <= 0.90x or median MAE <= 0.97x and not WORSE; else TIE):
+- LS4b-ROBUST: TIE or BETTER on >= 2 of 3 held-out types. LS4b-HARM-OOD: WORSE on >= 2 of 3. LS4b-GAIN: BETTER on >= 1.
+- LS4b-TYPE-SPECIFIC: for a held-out type, D6p_out's psd or marg ratio to projection is more than 0.10 worse than in-type D6p's. Reported per type.
+Priors: ROBUST 50%, HARM-OOD 30%, GAIN 15%.
+Decision rule: PROJ-GENERAL false with NONSTAT-FAIL true means projection needs a gate or a non-stationary variant before it can be the common mechanism (next step would be a pre-registered gate test, not a bigger network). LS4b-ROBUST with LS4b-GAIN false means a learned stage is safe but not useful at this scale.
+
+## Caveats stated now
+One seed; Panda only; synthetic families are hand-built; real channels within a dataset are correlated; LS4b trains at CPU scale; E/W eval windows for LS4b are the standard final segments (not clean held-out, LS2 A2); no per-dataset tuning of anything.

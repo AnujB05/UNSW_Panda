@@ -1,0 +1,63 @@
+=== VALIDITY GATES (V-SANITY not logged in diag; V-CONV and V-FEAS) ===
+C: CONV loss rel 0.031 dQ(6000) -0.024 dc +0.016 dQ(lr.02) +0.037 n=200 -> False | FEAS XW l=10 psd 0.18 marg 0.20 vs BLEND8(1.0) psd 0.60 marg 0.19 -> True
+E: CONV loss rel 0.005 dQ(6000) +0.001 dc +0.001 dQ(lr.02) -0.001 n=200 -> True | FEAS XW l=10 psd 0.24 marg 0.80 vs BLEND8(1.0) psd 0.27 marg 0.80 -> True
+W: CONV loss rel 0.006 dQ(6000) +0.000 dc -0.000 dQ(lr.02) -0.002 n=200 -> True | FEAS XW l=10 psd 0.53 marg 0.85 vs BLEND8(1.0) psd 0.90 marg 0.84 -> True
+valid types: ['E', 'W']
+
+=== selection on stop (guards on), test on eval ===
+C cap 0.05 BLEND8  BLEND8_0.5  stop c +0.048 Q 0.595 | test c +0.028 Q 0.619 psd 0.62 marg 0.62 P-INC 0.62 P-AC 0.30
+C cap 0.05 XW      XW_0.3      stop c +0.016 Q 0.470 | test c +0.013 Q 0.464 psd 0.23 marg 0.95 P-INC 0.90 P-AC 0.64
+C cap 0.05 XPSD    XPSD_3.0    stop c +0.049 Q 0.393 | test c +0.043 Q 0.407 psd 0.19 marg 0.89 P-INC 0.72 P-AC 0.52
+C cap 0.05 XMARG   XMARG_0.06  stop c -0.000 Q 1.000 | test c +0.000 Q 1.000 psd 1.00 marg 1.00 P-INC 1.00 P-AC 1.00
+C cap 0.05 XRAW    XRAW_0.3    stop c +0.012 Q 0.743 | test c +0.010 Q 0.759 psd 0.62 marg 0.93 P-INC 0.85 P-AC 0.66
+C cap 0.1 BLEND8  BLEND8_0.6  stop c +0.067 Q 0.536 | test c +0.043 Q 0.559 psd 0.59 marg 0.53 P-INC 0.56 P-AC 0.27
+C cap 0.1 XW      XW_1.0      stop c +0.061 Q 0.347 | test c +0.043 Q 0.351 psd 0.18 marg 0.67 P-INC 0.67 P-AC 0.50
+C cap 0.1 XPSD    XPSD_10.0   stop c +0.069 Q 0.365 | test c +0.065 Q 0.387 psd 0.18 marg 0.84 P-INC 0.73 P-AC 0.46
+C cap 0.1 XMARG   XMARG_0.06  stop c -0.000 Q 1.000 | test c +0.000 Q 1.000 psd 1.00 marg 1.00 P-INC 1.00 P-AC 1.00
+C cap 0.1 XRAW    XRAW_1.0    stop c +0.064 Q 0.514 | test c +0.043 Q 0.539 psd 0.50 marg 0.58 P-INC 0.67 P-AC 0.53
+C cap 0.15 BLEND8  BLEND8_0.8  stop c +0.114 Q 0.426 | test c +0.081 Q 0.446 psd 0.56 marg 0.35 P-INC 0.47 P-AC 0.24
+C cap 0.15 XW      XW_10.0     stop c +0.113 Q 0.164 | test c +0.081 Q 0.188 psd 0.18 marg 0.20 P-INC 0.80 P-AC 0.71
+C cap 0.15 XPSD    XPSD_10.0   stop c +0.069 Q 0.365 | test c +0.065 Q 0.387 psd 0.18 marg 0.84 P-INC 0.73 P-AC 0.46
+C cap 0.15 XMARG   XMARG_0.06  stop c -0.000 Q 1.000 | test c +0.000 Q 1.000 psd 1.00 marg 1.00 P-INC 1.00 P-AC 1.00
+C cap 0.15 XRAW    XRAW_1.0    stop c +0.064 Q 0.514 | test c +0.043 Q 0.539 psd 0.50 marg 0.58 P-INC 0.67 P-AC 0.53
+E cap 0.01 BLEND8  BLEND8_0.4  stop c +0.006 Q 0.618 | test c -0.010 Q 0.621 psd 0.43 marg 0.89 P-INC 0.77 P-AC 0.76
+E cap 0.01 XW      XW_0.3      stop c +0.007 Q 0.489 | test c +0.008 Q 0.496 psd 0.25 marg 0.99 P-INC 0.91 P-AC 0.90
+E cap 0.01 XPSD    XPSD_0.1    stop c +0.005 Q 0.496 | test c +0.006 Q 0.510 psd 0.26 marg 1.00 P-INC 0.99 P-AC 0.92
+E cap 0.01 XMARG   XMARG_0.06  stop c +0.000 Q 1.000 | test c +0.000 Q 1.000 psd 1.00 marg 1.00 P-INC 1.00 P-AC 1.00
+E cap 0.01 XRAW    XRAW_0.3    stop c +0.007 Q 0.521 | test c +0.007 Q 0.535 psd 0.30 marg 0.96 P-INC 0.66 P-AC 0.90
+W cap 0.01 BLEND8  BLEND8_0.5  stop c +0.007 Q 0.770 | test c -0.007 Q 0.814 psd 0.75 marg 0.89 P-INC 0.78 P-AC 0.77
+W cap 0.01 XW      XW_0.1      stop c +0.010 Q 0.710 | test c +0.007 Q 0.732 psd 0.54 marg 1.00 P-INC 0.89 P-AC 0.90
+W cap 0.01 XPSD    XPSD_0.06   stop c +0.008 Q 0.717 | test c +0.005 Q 0.737 psd 0.54 marg 1.00 P-INC 0.92 P-AC 0.89
+W cap 0.01 XMARG   XMARG_0.06  stop c +0.000 Q 1.000 | test c +0.000 Q 1.000 psd 1.00 marg 1.00 P-INC 1.00 P-AC 1.00
+W cap 0.01 XRAW    XRAW_0.1    stop c +0.010 Q 0.842 | test c +0.006 Q 0.920 psd 0.85 marg 0.99 P-INC 0.91 P-AC 0.97
+
+=== test frontier (c/Q vs BASE; guards NOT applied) ===
+C BLEND8 0.1:c-0.002/Q0.91/ac0.74 0.2:c+0.001/Q0.82/ac0.54 0.3:c+0.007/Q0.75/ac0.42 0.4:c+0.016/Q0.68/ac0.34 0.5:c+0.028/Q0.62/ac0.30 0.6:c+0.043/Q0.56/ac0.27 0.8:c+0.081/Q0.45/ac0.24 1.0:c+0.130/Q0.34/ac0.24
+C XW 0.06:c+0.004/Q0.56/ac0.79 0.1:c+0.006/Q0.53/ac0.74 0.3:c+0.013/Q0.46/ac0.64 1.0:c+0.043/Q0.35/ac0.50 3.0:c+0.073/Q0.20/ac0.72 10.0:c+0.081/Q0.19/ac0.71
+C XPSD 0.06:c+0.004/Q0.57/ac0.80 0.1:c+0.006/Q0.53/ac0.74 0.3:c+0.013/Q0.48/ac0.65 1.0:c+0.024/Q0.44/ac0.59 3.0:c+0.043/Q0.41/ac0.52 10.0:c+0.065/Q0.39/ac0.46
+C XMARG 0.06:c+0.000/Q1.00/ac1.00 0.1:c-0.000/Q1.00/ac1.00 0.3:c+0.000/Q1.00/ac1.00 1.0:c-0.000/Q1.00/ac1.00 3.0:c+0.138/Q0.38/ac0.78 10.0:c+0.139/Q0.38/ac0.78
+C XRAW 0.06:c+0.003/Q0.88/ac0.81 0.1:c+0.004/Q0.84/ac0.75 0.3:c+0.010/Q0.76/ac0.66 1.0:c+0.043/Q0.54/ac0.53 3.0:c+0.114/Q0.32/ac0.50 10.0:c+0.129/Q0.30/ac0.50
+E BLEND8 0.1:c-0.007/Q0.89/ac0.93 0.2:c-0.011/Q0.78/ac0.86 0.3:c-0.012/Q0.70/ac0.80 0.4:c-0.010/Q0.62/ac0.76 0.5:c-0.007/Q0.56/ac0.72 0.6:c-0.001/Q0.51/ac0.70 0.8:c+0.017/Q0.46/ac0.68 1.0:c+0.043/Q0.46/ac0.68
+E XW 0.06:c+0.005/Q0.52/ac0.92 0.1:c+0.006/Q0.51/ac0.92 0.3:c+0.008/Q0.50/ac0.90 1.0:c+0.017/Q0.47/ac0.78 3.0:c+0.011/Q0.44/ac0.78 10.0:c+0.013/Q0.44/ac0.78
+E XPSD 0.06:c+0.005/Q0.52/ac0.92 0.1:c+0.006/Q0.51/ac0.92 0.3:c+0.009/Q0.50/ac0.90 1.0:c+0.017/Q0.49/ac0.86 3.0:c+0.026/Q0.49/ac0.82 10.0:c+0.034/Q0.48/ac0.77
+E XMARG 0.06:c+0.000/Q1.00/ac1.00 0.1:c-0.000/Q1.00/ac1.00 0.3:c+0.000/Q1.00/ac1.00 1.0:c-0.000/Q1.00/ac1.00 3.0:c+0.022/Q0.58/ac0.89 10.0:c+0.022/Q0.58/ac0.89
+E XRAW 0.06:c+0.004/Q0.70/ac0.92 0.1:c+0.005/Q0.66/ac0.92 0.3:c+0.007/Q0.54/ac0.90 1.0:c+0.011/Q0.47/ac0.80 3.0:c+0.028/Q0.47/ac0.78 10.0:c+0.032/Q0.47/ac0.79
+W BLEND8 0.1:c-0.005/Q0.94/ac0.91 0.2:c-0.008/Q0.88/ac0.86 0.3:c-0.009/Q0.85/ac0.83 0.4:c-0.009/Q0.83/ac0.80 0.5:c-0.007/Q0.81/ac0.77 0.6:c-0.003/Q0.81/ac0.75 0.8:c+0.009/Q0.83/ac0.74 1.0:c+0.027/Q0.87/ac0.72
+W XW 0.06:c+0.005/Q0.73/ac0.89 0.1:c+0.007/Q0.73/ac0.90 0.3:c+0.009/Q0.73/ac0.94 1.0:c+0.021/Q0.70/ac0.92 3.0:c+0.017/Q0.67/ac0.93 10.0:c+0.020/Q0.67/ac0.97
+W XPSD 0.06:c+0.005/Q0.74/ac0.89 0.1:c+0.007/Q0.73/ac0.90 0.3:c+0.011/Q0.73/ac0.93 1.0:c+0.020/Q0.73/ac0.96 3.0:c+0.034/Q0.73/ac0.98 10.0:c+0.049/Q0.73/ac0.95
+W XMARG 0.06:c+0.000/Q1.00/ac1.00 0.1:c-0.000/Q1.00/ac1.00 0.3:c+0.000/Q1.00/ac1.00 1.0:c-0.001/Q1.00/ac1.00 3.0:c+0.013/Q1.04/ac0.96 10.0:c+0.013/Q1.03/ac0.95
+W XRAW 0.06:c+0.004/Q0.94/ac0.98 0.1:c+0.006/Q0.92/ac0.97 0.3:c+0.012/Q0.88/ac0.99 1.0:c+0.019/Q0.86/ac0.99 3.0:c+0.023/Q0.84/ac0.93 10.0:c+0.027/Q0.85/ac0.94
+
+=== pre-registered readings (valid types only) ===
+F1 XW below blend frontier >=0.03 Q (test): {'E': False, 'W': True} -> False
+F2 Q_XW - Q_XRAW at matched c (>=0.03 => alignment matters): {'E': -0.039, 'W': -0.189}
+F3 decomposition at c<=c_XW (best test Q ratio among arms with c<=c_XW; psd and marg ratios vs BASE):
+  E: XW psd 0.25 marg 0.99 c +0.008 | XPSD best psd 0.2592177306917351 share 0.99 | XMARG best marg 0.9980527324771339 share 0.15
+  W: XW psd 0.54 marg 1.00 c +0.007 | XPSD best psd 0.5353161933780358 share 1.0 | XMARG best marg 0.9978574151987215 share 2.01
+F4 temporal guards (XW selected / BLEND8 selected, test, <=1.10 ok):
+  E: P-AC 1.19 P-INC 1.18  (XW abs P-AC 0.90 P-INC 0.91; blend 0.76, 0.77)
+  W: P-AC 1.16 P-INC 1.15  (XW abs P-AC 0.90 P-INC 0.89; blend 0.77, 0.78)
+
+=== bootstrap: log-Q difference XW - BLEND8 at selected points (eval, main cap) ===
+E: mean -0.224 CI [-0.272,-0.173] frac XW better 0.89 n=28
+W: mean -0.106 CI [-0.189,-0.022] frac XW better 0.71 n=21

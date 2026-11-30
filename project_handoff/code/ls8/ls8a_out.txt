@@ -1,0 +1,45 @@
+SANITY DPOPT_g_0.0 == BLEND_0.0: True
+
+=== NOT-FEASIBLE check: DPOPT_g_3.0 marg ratio vs PROJ (BLEND_1.0), eval ===
+C DPOPT l=3 marg 0.319 PROJ marg 0.191 c +0.162 -> feasible False
+E DPOPT l=3 marg 0.805 PROJ marg 0.800 c +0.040 -> feasible True
+W DPOPT l=3 marg 0.879 PROJ marg 0.840 c +0.040 -> feasible True
+
+=== selection on stop, test on eval (ratios to BASE) ===
+C cap 0.05 DPOPT_g    DPOPT_g_0.3      stop c +0.038 Q 0.817 | test c +0.032 Q 0.822 psd 0.82 marg 0.82 P-AC 0.60 acf 0.60 inc 1.15 rv 0.61
+C cap 0.05 DPOPT_l256 DPOPT_l256_0.3   stop c +0.039 Q 0.822 | test c +0.035 Q 0.821 psd 0.82 marg 0.82 P-AC 0.60 acf 0.61 inc 1.14 rv 0.61
+C cap 0.05 DPOPT_l128 DPOPT_l128_0.3   stop c +0.036 Q 0.846 | test c +0.035 Q 0.858 psd 0.87 marg 0.85 P-AC 0.62 acf 0.63 inc 1.15 rv 0.65
+C cap 0.05 BLEND      BLEND_0.5        stop c +0.048 Q 0.595 | test c +0.028 Q 0.619 psd 0.62 marg 0.62 P-AC 0.30 acf 0.33 inc 0.62 rv 0.42
+C cap 0.1 DPOPT_g    DPOPT_g_0.3      stop c +0.038 Q 0.817 | test c +0.032 Q 0.822 psd 0.82 marg 0.82 P-AC 0.60 acf 0.60 inc 1.15 rv 0.61
+C cap 0.1 DPOPT_l256 DPOPT_l256_0.3   stop c +0.039 Q 0.822 | test c +0.035 Q 0.821 psd 0.82 marg 0.82 P-AC 0.60 acf 0.61 inc 1.14 rv 0.61
+C cap 0.1 DPOPT_l128 DPOPT_l128_0.3   stop c +0.036 Q 0.846 | test c +0.035 Q 0.858 psd 0.87 marg 0.85 P-AC 0.62 acf 0.63 inc 1.15 rv 0.65
+C cap 0.1 BLEND      BLEND_0.7        stop c +0.089 Q 0.480 | test c +0.060 Q 0.502 psd 0.57 marg 0.44 P-AC 0.25 acf 0.29 inc 0.51 rv 0.31
+C cap 0.15 DPOPT_g    DPOPT_g_0.3      stop c +0.038 Q 0.817 | test c +0.032 Q 0.822 psd 0.82 marg 0.82 P-AC 0.60 acf 0.60 inc 1.15 rv 0.61
+C cap 0.15 DPOPT_l256 DPOPT_l256_0.3   stop c +0.039 Q 0.822 | test c +0.035 Q 0.821 psd 0.82 marg 0.82 P-AC 0.60 acf 0.61 inc 1.14 rv 0.61
+C cap 0.15 DPOPT_l128 DPOPT_l128_0.3   stop c +0.036 Q 0.846 | test c +0.035 Q 0.858 psd 0.87 marg 0.85 P-AC 0.62 acf 0.63 inc 1.15 rv 0.65
+C cap 0.15 BLEND      BLEND_0.9        stop c +0.141 Q 0.375 | test c +0.104 Q 0.392 psd 0.58 marg 0.27 P-AC 0.24 acf 0.28 inc 0.46 rv 0.24
+E cap 0.01 DPOPT_g    DPOPT_g_0.1      stop c +0.007 Q 0.559 | test c +0.008 Q 0.607 psd 0.37 marg 1.00 P-AC 0.88 acf 0.83 inc 1.00 rv 1.01
+E cap 0.01 DPOPT_l256 DPOPT_l256_0.1   stop c +0.008 Q 0.577 | test c +0.009 Q 0.630 psd 0.40 marg 1.00 P-AC 0.89 acf 0.83 inc 1.05 rv 1.00
+E cap 0.01 DPOPT_l128 DPOPT_l128_0.1   stop c +0.008 Q 0.584 | test c +0.009 Q 0.664 psd 0.44 marg 1.00 P-AC 0.89 acf 0.82 inc 1.02 rv 1.00
+E cap 0.01 BLEND      BLEND_0.45       stop c +0.009 Q 0.587 | test c -0.009 Q 0.588 psd 0.39 marg 0.88 P-AC 0.74 acf 0.72 inc 0.73 rv 0.89
+W cap 0.01 DPOPT_g: no eligible arm
+W cap 0.01 DPOPT_l256: no eligible arm
+W cap 0.01 DPOPT_l128: no eligible arm
+W cap 0.01 BLEND      BLEND_0.5        stop c +0.007 Q 0.770 | test c -0.007 Q 0.814 psd 0.75 marg 0.89 P-AC 0.77 acf 0.72 inc 0.78 rv 0.86
+
+=== pre-registered readings ===
+DPOPT-BEATS (below blend frontier by >=0.03 Q) per type: {('C', 0.1): False, ('E', 0.01): False, ('W', 0.01): False} -> False
+DPOPT Q - BLEND Q at selected points (test): {'C': 0.321, 'E': 0.019, 'W': None}
+DPOPT-EQUAL (all |dQ|<=0.03): False | DPOPT-WORSE (dQ>0.03 on >=2): False
+TEMPORAL (DPOPT/BLEND ratio of P-AC, acf_err; OK if both <=1.10): {'C': (2.39, 2.1), 'E': (1.2, 1.16)} -> False
+WINDOW-TARGET (ctx-global Q minus window Q, >=0.03 = window better): {('C', 'DPOPT_l256'): 0.001, ('C', 'DPOPT_l128'): -0.036, ('E', 'DPOPT_l256'): -0.022, ('E', 'DPOPT_l128'): -0.056}
+TARGET-GAP (eval-side best Q at cap: ctx-target DPOPT, oracle-target; gap): {('C', 0.05): (0.822, 0.81, 0.012), ('C', 0.1): (0.822, 0.251, 0.571), ('C', 0.15): (0.655, 0.251, 0.404), ('E', 0.01): (0.607, 0.127, 0.48), ('W', 0.01): (0.958, 0.219, 0.738)}
+ -> TARGET-GAP true (>=0.05 on >=2 types): True | not bottleneck (<0.03 on >=2): False
+
+=== CONV (stop pools, first windows; A2: base 1000 steps lr 0.05) ===
+C l=0.3 s3000-s1000 (dc,dQ) (0.0, -0.009) | s300-s1000 (-0.006, 0.027) | lr0.02-0.05 (-0.01, 0.007) | lr0.1-0.05 (0.008, -0.005)
+C l=1.0 s3000-s1000 (dc,dQ) (0.023, -0.066) | s300-s1000 (-0.056, 0.147) | lr0.02-0.05 (-0.068, 0.106) | lr0.1-0.05 (0.036, -0.052)
+E l=0.3 s3000-s1000 (dc,dQ) (-0.001, 0.004) | s300-s1000 (-0.001, -0.009) | lr0.02-0.05 (-0.0, -0.007) | lr0.1-0.05 (-0.001, 0.003)
+E l=1.0 s3000-s1000 (dc,dQ) (0.011, 0.01) | s300-s1000 (-0.015, -0.011) | lr0.02-0.05 (-0.012, -0.028) | lr0.1-0.05 (0.015, 0.04)
+W l=0.3 s3000-s1000 (dc,dQ) (-0.003, -0.014) | s300-s1000 (0.004, 0.022) | lr0.02-0.05 (0.001, -0.034) | lr0.1-0.05 (0.003, 0.037)
+W l=1.0 s3000-s1000 (dc,dQ) (0.004, 0.006) | s300-s1000 (0.001, -0.008) | lr0.02-0.05 (-0.009, -0.141) | lr0.1-0.05 (0.021, 0.076)

@@ -1,0 +1,921 @@
+{
+ "systems": {
+  "ACTAttractor": {
+   "split": "test",
+   "novelty": 0.794690036918616,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "AnishchenkoAstakhov": {
+   "split": "val",
+   "novelty": 1.1531033507470723,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Arneodo": {
+   "split": "pretrain",
+   "novelty": 0.9973331608569409,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ArneodoVolterra": {
+   "split": "test",
+   "novelty": 1.2098637036739988,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "AzizAlaouiLeslieGower": {
+   "split": "pretrain",
+   "novelty": 0.7866973362094031,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "BetaCellBurster": {
+   "split": "test",
+   "novelty": 1.3417855925885454,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Blasius": {
+   "split": "test",
+   "novelty": 1.3363043109623085,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "BlasiusHuppertStone": {
+   "split": "test",
+   "novelty": 1.2150861720063344,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "BurkeShaw": {
+   "split": "pretrain",
+   "novelty": 0.29483211531581044,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Bouali": {
+   "split": "pretrain",
+   "novelty": 1.0138724111303943,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "CaTwoPlus": {
+   "split": "pretrain",
+   "novelty": 1.00702811484743,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ChenLee": {
+   "split": "pretrain",
+   "novelty": 1.6151665203345693,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ChuaCubic": {
+   "split": "pretrain",
+   "novelty": 1.1213737970075028,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ConsecutiveAutocatalator": {
+   "split": "pretrain",
+   "novelty": 1.0384510995261,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Colpitts": {
+   "split": "pretrain",
+   "novelty": 0.551248215131011,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "DequanLi": {
+   "split": "pretrain",
+   "novelty": 0.764160395729571,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "DoubleScrollJerk": {
+   "split": "pretrain",
+   "novelty": 0.734856692111628,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ExcitableCell": {
+   "split": "test",
+   "novelty": 1.3655573576597513,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "GeneRegulatoryMotif": {
+   "split": "pretrain",
+   "novelty": 1.002666839143059,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "GaspardNicolis": {
+   "split": "pretrain",
+   "novelty": 1.2937735435853317,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Gissinger": {
+   "split": "pretrain",
+   "novelty": 1.0478739432461337,
+   "D": 3,
+   "levels": [
+    3
+   ]
+  },
+  "GlukhovskyDolzhansky": {
+   "split": "test",
+   "novelty": 0.49134766890092657,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Hadley": {
+   "split": "test",
+   "novelty": 1.0097630355369391,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HaimNickel": {
+   "split": "pretrain",
+   "novelty": 1.00702811484743,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Halvorsen": {
+   "split": "val",
+   "novelty": 1.2167967175434273,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HideSkeldonAcheson": {
+   "split": "pretrain",
+   "novelty": 0.7155179526394436,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HindmarshRose": {
+   "split": "test",
+   "novelty": 0.8795844632445988,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperBao": {
+   "split": "test",
+   "novelty": 0.6942776066168077,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Hopfield": {
+   "split": "pretrain",
+   "novelty": 1.8227360639807881,
+   "D": 6,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperJha": {
+   "split": "pretrain",
+   "novelty": 0.6660768331435782,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperPang": {
+   "split": "val",
+   "novelty": 0.7396065184602655,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperLorenz": {
+   "split": "pretrain",
+   "novelty": 0.6931123041159439,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperQi": {
+   "split": "pretrain",
+   "novelty": 0.7866973362094031,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperRossler": {
+   "split": "pretrain",
+   "novelty": 1.6165835539188138,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperYan": {
+   "split": "test",
+   "novelty": 0.8492812612704691,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "HyperYangChen": {
+   "split": "pretrain",
+   "novelty": 0.6660768331435782,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "IntraguildPredation": {
+   "split": "test",
+   "novelty": 0.8775487182493101,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ItikBanksTumor": {
+   "split": "test",
+   "novelty": 1.0413573653415278,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "JafariSprott": {
+   "split": "pretrain",
+   "novelty": 1.0035123280666483,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "JerkCircuit": {
+   "split": "pretrain",
+   "novelty": 1.6072963532348015,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "KawczynskiStrizhak": {
+   "split": "val",
+   "novelty": 1.1254889083270736,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "KeynesianGrowthCycle": {
+   "split": "pretrain",
+   "novelty": 0.9120417143467119,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "LiuChen": {
+   "split": "pretrain",
+   "novelty": 1.342927156466931,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Lorenz": {
+   "split": "pretrain",
+   "novelty": 0.45305805705259006,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Lorenz84": {
+   "split": "test",
+   "novelty": 0.7800242728728092,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Lorenz96": {
+   "split": "val",
+   "novelty": 0.8287441247836713,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "LorenzCoupled": {
+   "split": "test",
+   "novelty": 1.4606711274115851,
+   "D": 6,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "LorenzStenflo": {
+   "split": "val",
+   "novelty": 0.6402218621266907,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "LuChen": {
+   "split": "pretrain",
+   "novelty": 2.0811767141368005,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "LuChenCheng": {
+   "split": "pretrain",
+   "novelty": 1.2609884726410707,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "MooreSpiegel": {
+   "split": "pretrain",
+   "novelty": 1.1467291101973482,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "NMRFeedbackBloch": {
+   "split": "test",
+   "novelty": 0.9041483320990736,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "NewtonLiepnik": {
+   "split": "test",
+   "novelty": 0.5458825037546968,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "NaPKKMBurster": {
+   "split": "pretrain",
+   "novelty": 1.087388264963947,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "NoseHoover": {
+   "split": "pretrain",
+   "novelty": 1.2609884726410707,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ParallelReactionCSTR": {
+   "split": "pretrain",
+   "novelty": 1.068346584602008,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ParallelAutocatalator": {
+   "split": "pretrain",
+   "novelty": 0.987613382442172,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "PikovskyRabinovich": {
+   "split": "val",
+   "novelty": 0.9791581427886806,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Qi": {
+   "split": "test",
+   "novelty": 0.772532154245803,
+   "D": 4,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "QIFAdaptation": {
+   "split": "pretrain",
+   "novelty": 1.087388264963947,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Rabinovich": {
+   "split": "pretrain",
+   "novelty": 0.45305805705259006,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "RosslerPrototype4": {
+   "split": "test",
+   "novelty": 1.007122543347734,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Rossler": {
+   "split": "pretrain",
+   "novelty": 1.2937735435853317,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SaltonSea": {
+   "split": "pretrain",
+   "novelty": 0.950205412184855,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SanUmSrisuchinwong": {
+   "split": "pretrain",
+   "novelty": 0.8406500404713589,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottB": {
+   "split": "pretrain",
+   "novelty": 0.29483211531581044,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottC": {
+   "split": "pretrain",
+   "novelty": 0.544394777827599,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottE": {
+   "split": "test",
+   "novelty": 0.8543331990198455,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottH": {
+   "split": "pretrain",
+   "novelty": 0.7000905240794525,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottG": {
+   "split": "val",
+   "novelty": 1.5971084974771308,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottJ": {
+   "split": "pretrain",
+   "novelty": 2.014721462179365,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottK": {
+   "split": "val",
+   "novelty": 1.293764640272895,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottL": {
+   "split": "pretrain",
+   "novelty": 1.3180050145116036,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottM": {
+   "split": "pretrain",
+   "novelty": 0.987613382442172,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottMore": {
+   "split": "val",
+   "novelty": 1.1468242328584983,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottP": {
+   "split": "pretrain",
+   "novelty": 0.9120417143467119,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottS": {
+   "split": "test",
+   "novelty": 1.2960541407975832,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottR": {
+   "split": "pretrain",
+   "novelty": 1.1559158819234343,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SprottTorus": {
+   "split": "test",
+   "novelty": 1.018348858502243,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "SugamaHorton": {
+   "split": "test",
+   "novelty": 1.1904969031654495,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Thomas": {
+   "split": "pretrain",
+   "novelty": 0.8919733369180194,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Tigan": {
+   "split": "test",
+   "novelty": 0.8306849729758677,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ThreeWaveDecay": {
+   "split": "test",
+   "novelty": 1.153947411587593,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "Torus": {
+   "split": "test",
+   "novelty": 6.390931769501217,
+   "D": 3,
+   "levels": [
+    3
+   ]
+  },
+  "Tsucs2": {
+   "split": "pretrain",
+   "novelty": 1.704558883942729,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "WattGovernor": {
+   "split": "pretrain",
+   "novelty": 0.8077721945496614,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "WangChen": {
+   "split": "val",
+   "novelty": 1.0869825536793785,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "WienBridge": {
+   "split": "pretrain",
+   "novelty": 0.551248215131011,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "YuWang": {
+   "split": "test",
+   "novelty": 0.8119042937626847,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "WindmiReduced": {
+   "split": "test",
+   "novelty": 1.2601467815488605,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "YuWang2": {
+   "split": "test",
+   "novelty": 1.3580673296829489,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  },
+  "ZhouChen": {
+   "split": "pretrain",
+   "novelty": 0.9396001034704407,
+   "D": 3,
+   "levels": [
+    1,
+    3,
+    9
+   ]
+  }
+ },
+ "sha256": "75aa2da45126d57a63f59fbf9b74df063c7162c73ce0a685210807fa6e73ba54"
+}

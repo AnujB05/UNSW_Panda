@@ -1,0 +1,325 @@
+SANITY: BAND_1_1_1 == BLEND_1.0 (psd/marg within 1%): True | BAND_0_0_0, QM_0, RESID_0 == BASE: True
+
+S1 headroom proxy:
+          set  c_proj  c_h3     s
+exchange_rate   0.045 0.040 1.124
+     solar_AL   0.011 0.108 0.106
+  electricity   0.092 0.223 0.413
+      traffic   0.149 0.247 0.604
+           RW   0.063 0.068 0.922
+        TREND   0.400 0.415 0.965
+       REGIME   0.083 0.083 1.005
+        CHPER   0.110 0.253 0.435
+     STATSEAS   0.213 0.206 1.034
+        SPIKY   0.114 0.135 0.849
+LS6-FLOOR (median s >= 0.7, n=10): True | median s = 0.8851729356614924 | (s < 0.4 -> headroom plausible: False )
+
+S2 band-subset table (ratios to BASE):
+          set bands     c   psd  marg     Q
+            E     H 0.036 0.276 0.944 0.510
+            E     M 0.021 0.967 0.969 0.968
+            E    MH 0.053 0.267 0.934 0.500
+            E     L 0.001 0.949 0.867 0.907
+            E    LH 0.033 0.271 0.815 0.470
+            E    LM 0.019 0.928 0.843 0.884
+            E   LMH 0.043 0.268 0.800 0.463
+            C     H 0.116 0.611 0.515 0.561
+            C     M 0.049 0.959 0.801 0.876
+            C    MH 0.148 0.600 0.435 0.511
+            C     L 0.019 0.986 0.882 0.933
+            C    LH 0.114 0.608 0.305 0.431
+            C    LM 0.055 0.945 0.663 0.792
+            C   LMH 0.130 0.604 0.191 0.339
+            W     H 0.047 0.868 1.010 0.937
+            W     M 0.037 0.964 1.029 0.996
+            W    MH 0.059 0.873 1.011 0.940
+            W     L 0.035 1.012 0.957 0.984
+            W    LH 0.062 0.890 0.947 0.918
+            W    LM 0.032 1.002 0.910 0.955
+            W   LMH 0.027 0.897 0.840 0.868
+exchange_rate     H 0.001 0.228 0.991 0.475
+exchange_rate     M 0.002 0.640 0.986 0.795
+exchange_rate    MH 0.004 0.220 0.985 0.465
+exchange_rate     L 0.043 0.451 1.024 0.680
+exchange_rate    LH 0.044 0.226 1.022 0.481
+exchange_rate    LM 0.044 0.463 1.020 0.687
+exchange_rate   LMH 0.045 0.226 1.019 0.480
+     solar_AL     H 0.012 0.366 0.941 0.587
+     solar_AL     M 0.079 0.555 0.829 0.678
+     solar_AL    MH 0.088 0.364 0.813 0.544
+     solar_AL     L 0.007 0.603 0.807 0.698
+     solar_AL    LH 0.020 0.369 0.795 0.542
+     solar_AL    LM 0.031 0.539 0.558 0.548
+     solar_AL   LMH 0.011 0.373 0.443 0.406
+  electricity     H 0.080 0.135 0.540 0.270
+  electricity     M 0.008 0.874 0.924 0.899
+  electricity    MH 0.086 0.127 0.533 0.260
+  electricity     L 0.011 0.867 0.879 0.873
+  electricity    LH 0.089 0.129 0.523 0.260
+  electricity    LM 0.019 0.826 0.849 0.838
+  electricity   LMH 0.092 0.127 0.508 0.254
+      traffic     H 0.163 0.118 0.359 0.206
+      traffic     M 0.014 0.888 0.918 0.903
+      traffic    MH 0.166 0.110 0.337 0.193
+      traffic     L 0.012 0.878 0.861 0.869
+      traffic    LH 0.150 0.111 0.279 0.176
+      traffic    LM 0.025 0.800 0.818 0.809
+      traffic   LMH 0.149 0.109 0.247 0.164
+           RW     H 0.003 0.160 0.985 0.397
+           RW     M 0.007 0.582 0.976 0.753
+           RW    MH 0.009 0.152 0.972 0.385
+           RW     L 0.054 0.393 1.002 0.628
+           RW    LH 0.056 0.159 1.002 0.399
+           RW    LM 0.060 0.370 1.005 0.610
+           RW   LMH 0.063 0.161 1.007 0.402
+        TREND     H 0.006 0.107 0.997 0.327
+        TREND     M 0.000 0.940 0.998 0.969
+        TREND    MH 0.006 0.110 0.997 0.332
+        TREND     L 0.401 0.661 1.520 1.003
+        TREND    LH 0.401 0.119 1.520 0.426
+        TREND    LM 0.400 0.650 1.520 0.994
+        TREND   LMH 0.400 0.122 1.520 0.430
+       REGIME     H 0.032 0.081 0.832 0.260
+       REGIME     M 0.034 0.679 0.830 0.751
+       REGIME    MH 0.063 0.074 0.777 0.239
+       REGIME     L 0.023 0.702 0.784 0.742
+       REGIME    LH 0.053 0.077 0.695 0.231
+       REGIME    LM 0.055 0.662 0.703 0.683
+       REGIME   LMH 0.083 0.074 0.668 0.223
+        CHPER     H 0.109 0.136 0.170 0.152
+        CHPER     M 0.001 0.961 0.963 0.962
+        CHPER    MH 0.110 0.136 0.158 0.147
+        CHPER     L 0.000 0.989 0.986 0.987
+        CHPER    LH 0.109 0.136 0.161 0.148
+        CHPER    LM 0.001 0.946 0.959 0.952
+        CHPER   LMH 0.110 0.136 0.147 0.141
+     STATSEAS     H 0.207 0.074 0.171 0.112
+     STATSEAS     M 0.005 0.895 0.900 0.898
+     STATSEAS    MH 0.212 0.068 0.161 0.105
+     STATSEAS     L 0.002 0.965 0.952 0.959
+     STATSEAS    LH 0.209 0.072 0.160 0.107
+     STATSEAS    LM 0.007 0.858 0.879 0.868
+     STATSEAS   LMH 0.213 0.068 0.150 0.101
+        SPIKY     H 0.071 0.156 0.854 0.365
+        SPIKY     M 0.114 0.555 0.883 0.700
+        SPIKY    MH 0.143 0.150 0.854 0.358
+        SPIKY     L 0.078 0.608 0.812 0.703
+        SPIKY    LH 0.118 0.151 0.763 0.340
+        SPIKY    LM 0.102 0.544 0.693 0.614
+        SPIKY   LMH 0.114 0.150 0.645 0.311
+costliest band vs largest-psd-gain band per eligible set: {'E': ('high', 'high'), 'C': ('high', 'high'), 'exchange_rate': ('low', 'high'), 'electricity': ('high', 'high'), 'traffic': ('high', 'high'), 'RW': ('low', 'high'), 'TREND': ('low', 'high'), 'REGIME': ('mid', 'high'), 'CHPER': ('high', 'high'), 'STATSEAS': ('high', 'high'), 'SPIKY': ('mid', 'high')}
+LS6-LOCALISED (differ on >=60% of 11 eligible sets): False (5/11)
+
+BAND selection (even-index series; max median g s.t. median c<=0.02): (0.0, 0.5, 0.5) (np.float64(0.7900648823336438), -1.0)
+LS6-OP-WIN BAND: 5/13 sets beat the blend by >=0.03 Q at equal cost -> False | sets: ['exchange_rate', 'electricity', 'RW', 'TREND', 'REGIME']
+LS6-OP-WIN HRAMP: 10/13 sets beat the blend by >=0.03 Q at equal cost -> True | sets: ['C', 'W', 'exchange_rate', 'electricity', 'traffic', 'RW', 'REGIME', 'CHPER', 'STATSEAS', 'SPIKY']
+LS6-OP-WIN QM: 3/13 sets beat the blend by >=0.03 Q at equal cost -> False | sets: ['E', 'solar_AL', 'electricity']
+LS6-OP-WIN RESID: 8/13 sets beat the blend by >=0.03 Q at equal cost -> True | sets: ['E', 'W', 'exchange_rate', 'solar_AL', 'electricity', 'RW', 'TREND', 'REGIME']
+
+S3 points (blendQ = blend curve Q at the same c; None = outside blend range):
+          set    op               k      c     Q  blendQ
+            E  BAND (0.0, 0.5, 0.5)  0.019 0.551     NaN
+            C  BAND (0.0, 0.5, 0.5)  0.045 0.683   0.559
+            W  BAND (0.0, 0.5, 0.5)  0.017 0.806   0.767
+exchange_rate  BAND (0.0, 0.5, 0.5)  0.001 0.454   0.902
+     solar_AL  BAND (0.0, 0.5, 0.5)  0.023 0.484   0.408
+  electricity  BAND (0.0, 0.5, 0.5)  0.004 0.374   0.893
+      traffic  BAND (0.0, 0.5, 0.5)  0.028 0.363   0.325
+           RW  BAND (0.0, 0.5, 0.5)  0.002 0.393   0.845
+        TREND  BAND (0.0, 0.5, 0.5)  0.001 0.484   0.996
+       REGIME  BAND (0.0, 0.5, 0.5)  0.019 0.388   0.502
+        CHPER  BAND (0.0, 0.5, 0.5)  0.038 0.391   0.389
+     STATSEAS  BAND (0.0, 0.5, 0.5)  0.070 0.313   0.312
+        SPIKY  BAND (0.0, 0.5, 0.5)  0.036 0.407   0.403
+            E HRAMP           0.250 -0.007 0.879   0.572
+            E HRAMP           0.500 -0.011 0.773   0.703
+            E HRAMP           0.750 -0.010 0.682   0.691
+            E HRAMP           1.000 -0.007 0.608   0.582
+            C HRAMP           0.250 -0.002 0.898     NaN
+            C HRAMP           0.500  0.002 0.799   0.876
+            C HRAMP           0.750  0.010 0.710   0.740
+            C HRAMP           1.000  0.023 0.628   0.654
+            W HRAMP           0.250 -0.004 0.936   0.877
+            W HRAMP           0.500 -0.006 0.888   0.829
+            W HRAMP           0.750 -0.005 0.856   0.852
+            W HRAMP           1.000 -0.002 0.838   0.948
+exchange_rate HRAMP           0.250  0.001 0.771   0.932
+exchange_rate HRAMP           0.500  0.003 0.633   0.826
+exchange_rate HRAMP           0.750  0.005 0.541   0.692
+exchange_rate HRAMP           1.000  0.008 0.482   0.563
+     solar_AL HRAMP           0.250 -0.005 0.817   0.545
+     solar_AL HRAMP           0.500 -0.008 0.656     NaN
+     solar_AL HRAMP           0.750 -0.010 0.547     NaN
+     solar_AL HRAMP           1.000 -0.010 0.478     NaN
+  electricity HRAMP           0.250 -0.004 0.781   0.721
+  electricity HRAMP           0.500 -0.004 0.637   0.725
+  electricity HRAMP           0.750  0.001 0.526   0.959
+  electricity HRAMP           1.000  0.009 0.438   0.378
+      traffic HRAMP           0.250 -0.004 0.773     NaN
+      traffic HRAMP           0.500 -0.002 0.626     NaN
+      traffic HRAMP           0.750  0.004 0.515   0.687
+      traffic HRAMP           1.000  0.015 0.424   0.491
+           RW HRAMP           0.250  0.003 0.777   0.823
+           RW HRAMP           0.500  0.007 0.637   0.573
+           RW HRAMP           0.750  0.013 0.536   0.487
+           RW HRAMP           1.000  0.020 0.465   0.394
+        TREND HRAMP           0.250  0.033 0.843   0.852
+        TREND HRAMP           0.500  0.072 0.743   0.687
+        TREND HRAMP           0.750  0.117 0.668   0.617
+        TREND HRAMP           1.000  0.165 0.609   0.540
+       REGIME HRAMP           0.250 -0.000 0.744     NaN
+       REGIME HRAMP           0.500  0.003 0.616   0.664
+       REGIME HRAMP           0.750  0.008 0.525   0.506
+       REGIME HRAMP           1.000  0.016 0.454   0.419
+        CHPER HRAMP           0.250  0.003 0.791   0.889
+        CHPER HRAMP           0.500  0.008 0.645   0.694
+        CHPER HRAMP           0.750  0.016 0.529   0.555
+        CHPER HRAMP           1.000  0.026 0.431   0.454
+     STATSEAS HRAMP           0.250  0.006 0.725   0.869
+     STATSEAS HRAMP           0.500  0.018 0.581   0.640
+     STATSEAS HRAMP           0.750  0.033 0.474   0.476
+     STATSEAS HRAMP           1.000  0.053 0.385   0.385
+        SPIKY HRAMP           0.250 -0.000 0.752     NaN
+        SPIKY HRAMP           0.500  0.002 0.625   0.906
+        SPIKY HRAMP           0.750  0.007 0.542   0.719
+        SPIKY HRAMP           1.000  0.014 0.482   0.520
+            E    QM           0.250 -0.008 0.859   0.612
+            E    QM           0.500 -0.008 0.746   0.609
+            E    QM           0.750 -0.001 0.667   0.957
+            E    QM           1.000  0.014 0.622   0.466
+            C    QM           0.250  0.010 0.864   0.739
+            C    QM           0.500  0.034 0.731   0.598
+            C    QM           0.750  0.070 0.585   0.476
+            C    QM           1.000  0.118 0.417   0.368
+            W    QM           0.250 -0.009 0.942     NaN
+            W    QM           0.500 -0.011 0.933     NaN
+            W    QM           0.750 -0.005 0.934   0.871
+            W    QM           1.000  0.008 0.954   0.827
+exchange_rate    QM           0.250  0.007 0.646   0.577
+exchange_rate    QM           0.500  0.017 0.527   0.439
+exchange_rate    QM           0.750  0.030 0.491   0.433
+exchange_rate    QM           1.000  0.045 0.495     NaN
+     solar_AL    QM           0.250 -0.004 0.703   0.513
+     solar_AL    QM           0.500 -0.004 0.523   0.515
+     solar_AL    QM           0.750  0.000 0.426   0.984
+     solar_AL    QM           1.000  0.012 0.377     NaN
+  electricity    QM           0.250 -0.001 0.676   0.929
+  electricity    QM           0.500  0.015 0.505   0.358
+  electricity    QM           0.750  0.048 0.404   0.272
+  electricity    QM           1.000  0.097 0.351     NaN
+      traffic    QM           0.250  0.009 0.643   0.535
+      traffic    QM           0.500  0.036 0.447   0.341
+      traffic    QM           0.750  0.078 0.313   0.230
+      traffic    QM           1.000  0.137 0.225   0.174
+           RW    QM           0.250  0.008 0.621   0.550
+           RW    QM           0.500  0.022 0.472   0.384
+           RW    QM           0.750  0.042 0.426   0.362
+           RW    QM           1.000  0.065 0.433     NaN
+        TREND    QM           0.250  0.069 0.903   0.693
+        TREND    QM           0.500  0.165 0.836   0.540
+        TREND    QM           0.750  0.279 0.803   0.446
+        TREND    QM           1.000  0.394 0.784   0.431
+       REGIME    QM           0.250  0.004 0.667   0.553
+       REGIME    QM           0.500  0.021 0.519   0.375
+       REGIME    QM           0.750  0.049 0.421   0.263
+       REGIME    QM           1.000  0.086 0.361     NaN
+        CHPER    QM           0.250  0.013 0.727   0.583
+        CHPER    QM           0.500  0.035 0.563   0.378
+        CHPER    QM           0.750  0.066 0.415   0.239
+        CHPER    QM           1.000  0.109 0.263   0.145
+     STATSEAS    QM           0.250  0.020 0.671   0.586
+     STATSEAS    QM           0.500  0.063 0.485   0.343
+     STATSEAS    QM           0.750  0.124 0.333   0.194
+     STATSEAS    QM           1.000  0.202 0.203   0.111
+        SPIKY    QM           0.250  0.017 0.614   0.497
+        SPIKY    QM           0.500  0.045 0.480   0.368
+        SPIKY    QM           0.750  0.082 0.410   0.322
+        SPIKY    QM           1.000  0.128 0.375     NaN
+            E RESID           0.250  0.000 0.769   0.988
+            E RESID           0.500  0.009 0.606   0.616
+            E RESID           0.750  0.024 0.511   0.465
+            E RESID           1.000  0.046 0.493     NaN
+            C RESID           0.250  0.010 0.803   0.743
+            C RESID           0.500  0.039 0.662   0.580
+            C RESID           0.750  0.085 0.561   0.442
+            C RESID           1.000  0.145 0.519     NaN
+            W RESID           0.250  0.007 0.863   0.824
+            W RESID           0.500  0.020 0.776   0.852
+            W RESID           0.750  0.037 0.763     NaN
+            W RESID           1.000  0.057 0.806     NaN
+exchange_rate RESID           0.250 -0.000 0.632     NaN
+exchange_rate RESID           0.500  0.000 0.470   0.990
+exchange_rate RESID           0.750  0.001 0.413   0.938
+exchange_rate RESID           1.000  0.002 0.423   0.858
+     solar_AL RESID           0.250 -0.002 0.665   0.436
+     solar_AL RESID           0.500  0.009 0.492   0.545
+     solar_AL RESID           0.750  0.032 0.454     NaN
+     solar_AL RESID           1.000  0.066 0.484     NaN
+  electricity RESID           0.250 -0.003 0.595   0.799
+  electricity RESID           0.500  0.010 0.391   0.374
+  electricity RESID           0.750  0.039 0.282   0.279
+  electricity RESID           1.000  0.085 0.260   0.257
+      traffic RESID           0.250  0.011 0.559   0.520
+      traffic RESID           0.500  0.044 0.352   0.321
+      traffic RESID           0.750  0.094 0.232   0.209
+      traffic RESID           1.000  0.162 0.187     NaN
+           RW RESID           0.250  0.001 0.643   0.935
+           RW RESID           0.500  0.003 0.463   0.844
+           RW RESID           0.750  0.005 0.345   0.725
+           RW RESID           1.000  0.007 0.309   0.582
+        TREND RESID           0.250 -0.002 0.662     NaN
+        TREND RESID           0.500 -0.002 0.481     NaN
+        TREND RESID           0.750  0.000 0.358   0.999
+        TREND RESID           1.000  0.004 0.318   0.983
+       REGIME RESID           0.250  0.005 0.563   0.535
+       REGIME RESID           0.500  0.018 0.388   0.393
+       REGIME RESID           0.750  0.038 0.271   0.302
+       REGIME RESID           1.000  0.064 0.226   0.246
+        CHPER RESID           0.250  0.012 0.608   0.590
+        CHPER RESID           0.500  0.035 0.391   0.377
+        CHPER RESID           0.750  0.069 0.244   0.233
+        CHPER RESID           1.000  0.115 0.148     NaN
+     STATSEAS RESID           0.250  0.024 0.520   0.517
+     STATSEAS RESID           0.500  0.070 0.312   0.310
+     STATSEAS RESID           0.750  0.135 0.175   0.173
+     STATSEAS RESID           1.000  0.214 0.104     NaN
+        SPIKY RESID           0.250  0.014 0.545   0.521
+        SPIKY RESID           0.500  0.042 0.410   0.374
+        SPIKY RESID           0.750  0.080 0.362   0.322
+        SPIKY RESID           1.000  0.125 0.358     NaN
+LS6-QM-MARG: QM keeps >=50% marg gain at c<=0.03 on 5/10 marg-gain sets (blend: 5) -> False
+LS6-TREND-FIX TREND: RESID any a with Q<1 and c<=0.03: True | blend: False
+LS6-TREND-FIX RW: RESID any a with Q<1 and c<=0.03: True | blend: True
+LS6-TREND-FIX exchange_rate: RESID any a with Q<1 and c<=0.03: True | blend: True
+LS6-TEMPORAL BAND: mean (P-INC, P-AC) ratio vs blend at matched c = [0.619 1.191] -> ok (<=1.10): False
+LS6-TEMPORAL HRAMP: mean (P-INC, P-AC) ratio vs blend at matched c = [0.864 0.751] -> ok (<=1.10): True
+LS6-TEMPORAL QM: mean (P-INC, P-AC) ratio vs blend at matched c = [0.73  0.942] -> ok (<=1.10): True
+LS6-TEMPORAL RESID: mean (P-INC, P-AC) ratio vs blend at matched c = [0.717 1.18 ] -> ok (<=1.10): False
+
+Bootstrap 95% CI of (Q_op - blend Q at equal c) for winning points (negative = op better):
+  BAND   exchange_rate  BAND_0.0_0.5_0.5   diff -0.407  CI [-0.525, -0.066]  (n_valid=300)
+  BAND   electricity    BAND_0.0_0.5_0.5   diff -0.236  CI [-0.600, +0.045]  (n_valid=300)
+  BAND   RW             BAND_0.0_0.5_0.5   diff -0.401  CI [-0.588, -0.105]  (n_valid=289)
+  BAND   TREND          BAND_0.0_0.5_0.5   diff -0.498  CI [-0.521, -0.450]  (n_valid=199)
+  BAND   REGIME         BAND_0.0_0.5_0.5   diff -0.112  CI [-0.170, -0.048]  (n_valid=300)
+  HRAMP  C              HRAMP_0.5          diff -0.063  CI [-0.177, +0.019]  (n_valid=234)
+  HRAMP  W              HRAMP_1.0          diff -0.043  CI [-0.161, +0.044]  (n_valid=299)
+  HRAMP  exchange_rate  HRAMP_0.5          diff -0.180  CI [-0.349, -0.059]  (n_valid=259)
+  HRAMP  electricity    HRAMP_0.75         diff -0.209  CI [-0.459, +0.102]  (n_valid=296)
+  HRAMP  traffic        HRAMP_0.75         diff -0.144  CI [-0.448, -0.027]  (n_valid=217)
+  HRAMP  RW             HRAMP_0.25         diff -0.054  CI [-0.181, +0.050]  (n_valid=294)
+  HRAMP  REGIME         HRAMP_0.5          diff -0.059  CI [-0.337, +0.070]  (n_valid=261)
+  HRAMP  CHPER          HRAMP_0.25         diff -0.100  CI [-0.174, -0.045]  (n_valid=296)
+  HRAMP  STATSEAS       HRAMP_0.25         diff -0.143  CI [-0.181, -0.117]  (n_valid=300)
+  HRAMP  SPIKY          HRAMP_0.5          diff -0.234  CI [-0.360, -0.077]  (n_valid=222)
+  QM     E              QM_0.75            diff -0.090  CI [-0.335, +0.170]  (n_valid=291)
+  QM     solar_AL       QM_0.75            diff -0.104  CI [-0.534, +0.035]  (n_valid=267)
+  QM     electricity    QM_0.25            diff -0.069  CI [-0.311, +0.269]  (n_valid=283)
+  RESID  E              RESID_0.25         diff -0.131  CI [-0.235, +0.222]  (n_valid=300)
+  RESID  W              RESID_0.5          diff -0.091  CI [-0.197, +0.002]  (n_valid=245)
+  RESID  exchange_rate  RESID_0.75         diff -0.498  CI [-0.589, -0.327]  (n_valid=260)
+  RESID  solar_AL       RESID_0.5          diff +0.035  CI [-0.323, +0.099]  (n_valid=202)
+  RESID  electricity    RESID_0.25         diff -0.138  CI [-0.391, +0.195]  (n_valid=282)
+  RESID  RW             RESID_0.5          diff -0.366  CI [-0.456, -0.162]  (n_valid=300)
+  RESID  TREND          RESID_1.0          diff -0.664  CI [-0.681, -0.641]  (n_valid=295)
+  RESID  REGIME         RESID_0.75         diff -0.028  CI [-0.087, +0.022]  (n_valid=300)

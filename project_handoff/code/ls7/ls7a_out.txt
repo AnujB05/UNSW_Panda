@@ -1,0 +1,32 @@
+/home/claude/ls7/ls7a_analyze.py:3: DtypeWarning: Columns (0: series) have mixed types. Specify dtype option on import or set low_memory=False.
+  R = pd.read_csv(sys.argv[1]); R["uid"] = R.dataset.astype(str) + "|" + R.series.astype(str); R["stop"] = R.dataset.astype(str).str.startswith("stop_")
+SANITY: BLEND_0.0 ratios == 1: True
+
+=== selection on stop pool, test on eval sets (ratios to BASE) ===
+C cap 0.05 SEL BLEND_0.5          stop c +0.048 Q 0.595 | test c +0.028 Q 0.619 psd 0.62 marg 0.62 P-INC 0.62 P-AC 0.30
+C cap 0.05 BL* BLEND_0.5          stop c +0.048 Q 0.595 | test c +0.028 Q 0.619 psd 0.62 marg 0.62 P-INC 0.62 P-AC 0.30
+C cap 0.1 SEL BLEND_0.7          stop c +0.090 Q 0.478 | test c +0.060 Q 0.502 psd 0.57 marg 0.44 P-INC 0.51 P-AC 0.25
+C cap 0.1 BL* BLEND_0.7          stop c +0.090 Q 0.478 | test c +0.060 Q 0.502 psd 0.57 marg 0.44 P-INC 0.51 P-AC 0.25
+C cap 0.15 SEL BLEND_0.9          stop c +0.142 Q 0.372 | test c +0.104 Q 0.392 psd 0.58 marg 0.27 P-INC 0.46 P-AC 0.24
+C cap 0.15 BL* BLEND_0.9          stop c +0.142 Q 0.372 | test c +0.104 Q 0.392 psd 0.58 marg 0.27 P-INC 0.46 P-AC 0.24
+E cap 0.01 SEL BAND_0.0_0.0_0.5   stop c +0.008 Q 0.586 | test c +0.007 Q 0.600 psd 0.37 marg 0.97 P-INC 0.70 P-AC 0.87
+E cap 0.01 BL* BLEND_0.4          stop c +0.007 Q 0.616 | test c -0.010 Q 0.621 psd 0.43 marg 0.89 P-INC 0.77 P-AC 0.76
+W cap 0.01 SEL BLEND_0.6          stop c +0.009 Q 0.731 | test c -0.003 Q 0.810 psd 0.76 marg 0.87 P-INC 0.80 P-AC 0.75
+W cap 0.01 BL* BLEND_0.6          stop c +0.009 Q 0.731 | test c -0.003 Q 0.810 psd 0.76 marg 0.87 P-INC 0.80 P-AC 0.75
+C control BLEND_1.0: test c +0.130 Q 0.339
+C control BLEND_0.0: test c -0.000 Q 1.000
+E control BLEND_1.0: test c +0.043 Q 0.463
+E control BLEND_0.0: test c -0.000 Q 1.000
+W control BLEND_1.0: test c +0.027 Q 0.868
+W control BLEND_0.0: test c -0.000 Q 1.000
+
+Pooled arm CWE*: BLEND_0.4
+
+=== pre-registered readings ===
+B7-TRANSFER per (type, cap): {('C', 0.05): True, ('C', 0.1): True, ('C', 0.15): True, ('E', 0.01): True, ('W', 0.01): True}
+B7-C-GAIN (C cap 0.10 test Q <= 0.50): False | Q = 0.502
+B7-EW-GAIN: E test Q <= 0.65: True | W test Q <= 0.80: False
+B7-BEATS-BLEND per (type, cap): {('C', 0.05): False, ('C', 0.1): False, ('C', 0.15): False, ('E', 0.01): False, ('W', 0.01): False}
+B7-TYPE-DIFF (C cap0.10 vs E/W cap0.01): {'E': True, 'W': False} | selected: {('C', 0.05): 'BLEND_0.5', ('C', 0.1): 'BLEND_0.7', ('C', 0.15): 'BLEND_0.9', ('E', 0.01): 'BAND_0.0_0.0_0.5', ('W', 0.01): 'BLEND_0.6'}
+B7-ONE-BRIDGE (pooled within 0.03 test Q of each type-specific arm): {'C': False, 'E': True, 'W': True} -> False
+B7-SHRINK |stop Q - test Q| (<= 0.05): {('C', 0.05): 0.024, ('C', 0.1): 0.023, ('C', 0.15): 0.02, ('E', 0.01): 0.015, ('W', 0.01): 0.08} -> False

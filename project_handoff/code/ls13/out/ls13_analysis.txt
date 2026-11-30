@@ -1,0 +1,52 @@
+== ELF (20 cells)
+ D1 ours lower Q by>=0.05 at c=+0.02: 1.00 (mean Q ours 0.561 vs 0.981) -> True; competitor lower Q by>=0.05: 0.00
+ D2 best-MAE: stand-in better by>=0.01 in 0.55 of cells -> True; mean best c ours -0.0090 vs -0.0449
+ D3 composition: Q<=0.8 & c within +0.02 of stand-in alone in 0.80 of cells; mean Q 0.984->0.567; mean c -0.0095->-0.0219
+ D4 ds ratios at w=0.4 stand-in/ours (median): ds_peak: 1.46  ds_exc: 1.05  ds_ramp: 1.56  ds_f1: 1.27
+ cells (Q ours/stand-in at c=.02 ; minc ours/stand-in):
+   ETT        B1_panda    0.44/1.00 ; +0.000/-0.049
+   ETT        B2_seasonal 0.54/1.00 ; -0.004/-0.018
+   ETT        B4_s0       0.52/1.03 ; +0.000/+0.000
+   ETT        B5_chronos  0.31/1.00 ; -0.013/-0.075
+   electricityB1_panda    0.36/1.00 ; -0.003/-0.198
+   electricityB2_seasonal 0.70/1.02 ; +0.000/-0.005
+   electricityB4_s0       0.40/1.00 ; -0.013/-0.023
+   electricityB5_chronos  0.52/1.06 ; -0.005/-0.027
+   solar      B1_panda    0.40/1.00 ; -0.006/-0.070
+   solar      B2_seasonal 0.86/1.04 ; +0.000/+0.000
+   solar      B4_s0       1.00/1.06 ; -0.086/+0.000
+   solar      B5_chronos  0.42/0.53 ; +0.000/-0.055
+   traffic    B1_panda    0.34/1.00 ; -0.004/-0.205
+   traffic    B2_seasonal 0.65/1.14 ; -0.001/-0.024
+   traffic    B4_s0       0.50/1.00 ; -0.033/-0.073
+   traffic    B5_chronos  0.68/1.00 ; +0.000/-0.071
+   weather    B1_panda    0.51/0.72 ; -0.000/-0.005
+   weather    B2_seasonal 0.72/0.97 ; -0.003/+0.000
+   weather    B4_s0       0.63/1.05 ; -0.005/+0.000
+   weather    B5_chronos  0.73/1.01 ; -0.003/+0.000
+== ANA (20 cells)
+ D1 ours lower Q by>=0.05 at c=+0.02: 0.85 (mean Q ours 0.553 vs 0.965) -> True; competitor lower Q by>=0.05: 0.00
+ D2 best-MAE: stand-in better by>=0.01 in 0.90 of cells -> True; mean best c ours -0.0219 vs -0.1143
+ D3 composition: Q<=0.8 & c within +0.02 of stand-in alone in 0.70 of cells; mean Q 0.740->0.474; mean c -0.0675->-0.0664
+ D4 ds ratios at w=0.4 stand-in/ours (median): ds_peak: 1.32  ds_exc: 1.03  ds_ramp: 1.20  ds_f1: 1.22
+ cells (Q ours/stand-in at c=.02 ; minc ours/stand-in):
+   ETT        B1_panda    0.44/1.00 ; +0.000/-0.050
+   ETT        B3_ridge    0.45/0.62 ; -0.001/-0.009
+   ETT        B4_s0       0.52/0.67 ; +0.000/-0.003
+   ETT        B5_chronos  0.31/1.00 ; -0.013/-0.081
+   electricityB1_panda    0.36/1.00 ; -0.003/-0.255
+   electricityB3_ridge    0.41/1.00 ; -0.011/-0.088
+   electricityB4_s0       0.40/1.00 ; -0.013/-0.104
+   electricityB5_chronos  0.52/1.00 ; -0.005/-0.073
+   solar      B1_panda    0.40/1.00 ; -0.006/-0.320
+   solar      B3_ridge    1.00/1.00 ; -0.214/-0.275
+   solar      B4_s0       1.00/1.00 ; -0.086/-0.140
+   solar      B5_chronos  0.42/1.00 ; +0.000/-0.224
+   traffic    B1_panda    0.34/1.00 ; -0.004/-0.220
+   traffic    B3_ridge    0.45/1.00 ; -0.007/-0.045
+   traffic    B4_s0       0.50/1.00 ; -0.033/-0.105
+   traffic    B5_chronos  0.68/1.00 ; +0.000/-0.077
+   weather    B1_panda    0.51/1.00 ; -0.000/-0.072
+   weather    B3_ridge    1.00/1.00 ; -0.034/-0.082
+   weather    B4_s0       0.63/1.00 ; -0.005/-0.028
+   weather    B5_chronos  0.73/1.00 ; -0.003/-0.037

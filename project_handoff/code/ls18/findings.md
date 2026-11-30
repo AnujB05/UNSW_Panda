@@ -1,0 +1,19 @@
+# LS18 findings: comparison with UEC-STD (authors' released corrector code) (2026-11-29)
+Pre-reg: claude/LS18-preregistration-2026-11-29.md. Code ls18_run.py / ls18_analyze.py (checkpointed); UEC-STD cloned from github.com/DA2I2-SLM/UEC-STD, its ErrorCorrector classes and training recipe used (see pre-reg for the adaptations).
+## Deviations from the pre-registration (disclosed)
+1. Exchange rate dropped: the 10% validation slice (759 steps) is shorter than one 512+768 window, so no validation windows exist. 12 cells (electricity, traffic, solar x 4 bases), not 16.
+2. Their ReduceLROnPlateau call used verbose=True, removed in the installed torch; I deleted that argument (no semantic change).
+3. U5 includes p_inc and p_ac (both lower-better); spread is scored as |log spread|; ds_f1 is higher-better. Orientations chosen after the run script was written but before looking at results.
+## Results (12 cells)
+UEC: mean c -0.053, mean Q 0.786 (median 0.753; Q >= 0.95 in 8% of cells); chosen coefficient is 1.0 (edge of my grid) in 7/12 cells, so its gains may be underestimated. OURS (a=0.4): mean c -0.005, mean Q 0.530. UEC+OURS: mean c -0.042, mean Q 0.500, Q <= 0.80 in 92% of cells.
+- U1 THEIR AXIS: TRUE. UEC has lower MAE than ours by >= 0.01 in 83% of cells (Panda: electricity -12.1%, traffic -16.8%, solar -4.3%, versus ours +0.8%, +0.6%, -0.6%). UEC is the better accuracy corrector here.
+- U2 OUR AXIS: TRUE. Ours has Q lower than UEC by >= 0.05 in 12/12 cells (0.53 vs 0.79 mean).
+- U3 COMPOSITION: FALSE. Q <= 0.80 in 92% (passes), but UEC+OURS cost stays within +0.02 of UEC alone in only 50% of cells; the extra cost is +2-6 points on the seasonal bases and +2.6-2.9 points on electricity/traffic ridge.
+- U4: UEC realism effect is modest (median Q 0.75), not zero: it reduces the Panda deficit (Q 0.63-0.69) but leaves the other bases at 0.59-1.01.
+- U5 SCOREBOARD: TRUE as specified (82% of 120 pairs, threshold 75%) but this hides the split: OURS or UEC+OURS is best/within 1% on 100% of cells for psd, marg, p_inc, p_ac, ds_peak, ds_ramp, 92% for spread and ds_exc, only 42% for mae720, and 0% for ds_f1 (top-decile timing is never improved by projection). So "better on almost all metrics" holds only if distribution metrics dominate the count; on MAE and event timing UEC (or the base) wins.
+## Reading
+Observation: UEC-STD, trained on same-domain windows with a learned residual, gives larger MAE gains than any of our accuracy-side tools including the blends (Panda -4% to -17%). It leaves most of the distribution deficit. Our projection fixes the deficit at near-zero MAE cost but does not improve MAE. Stacking works for realism (Q 0.50) and keeps most of UEC's MAE gain on bases where UEC helps, but not on seasonal-mean bases.
+Alternatives: (1) UEC's advantage partly reflects in-domain training windows (same series, earlier time), which our tools do not use; a fair comparison would give our selector the same data (a learned partner trained on the same windows); (2) coefficient grid edge (1.0) understates UEC; (3) the Panda MAE gains may be corrections of Panda's systematic long-horizon bias (e.g., shrinkage toward mean) that a ridge or seasonal blend would also capture (LS13/LS14 showed -24% to -28% for Panda blended with a seasonal partner, larger than UEC's).
+Confidence: high that UEC beats projection on MAE and loses on realism in these 12 cells; medium that composition cost on seasonal bases generalises; low that UEC's gains hold on datasets with less stationary train/test splits.
+## Positioning for the report
+Claim supported: complementary correctors; our operator is the only one of the two that restores distribution realism, and it composes with a published learned corrector. Claim not supported: better than UEC-STD on MAE, or better on all metrics. Still uncompared: ECHO, ELF-proper, delta-Adapter (no code), Chronos, ETT and weather (raw files not on this machine), exchange (windows too short).

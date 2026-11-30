@@ -1,0 +1,27 @@
+n systems: 29
+=== frontier (test, ratios to BASE) ===
+a=0.1: c +0.001 Q 0.890 psd 0.84 marg 0.95 P-INC 0.94 P-AC 0.64 spread 1.21
+a=0.2: c +0.007 Q 0.805 psd 0.74 marg 0.87 P-INC 0.84 P-AC 0.39 spread 1.55
+a=0.3: c +0.017 Q 0.734 psd 0.68 marg 0.79 P-INC 0.75 P-AC 0.27 spread 1.94
+a=0.4: c +0.030 Q 0.669 psd 0.63 marg 0.71 P-INC 0.66 P-AC 0.21 spread 2.35
+a=0.5: c +0.047 Q 0.608 psd 0.60 marg 0.62 P-INC 0.57 P-AC 0.18 spread 2.77
+a=0.6: c +0.066 Q 0.547 psd 0.57 marg 0.53 P-INC 0.48 P-AC 0.17 spread 3.19
+a=0.7: c +0.088 Q 0.488 psd 0.55 marg 0.43 P-INC 0.41 P-AC 0.16 spread 3.62
+a=0.8: c +0.114 Q 0.429 psd 0.54 marg 0.34 P-INC 0.34 P-AC 0.16 spread 4.05
+a=0.9: c +0.141 Q 0.371 psd 0.54 marg 0.25 P-INC 0.30 P-AC 0.16 spread 4.48
+a=1.0: c +0.171 Q 0.316 psd 0.56 marg 0.18 P-INC 0.31 P-AC 0.16 spread 4.91
+
+=== frozen points ===
+a=0.5 cap 0.05: c +0.047 (<= 0.060000000000000005: True) Q 0.608 P-INC 0.57 P-AC 0.18 temporal<=1.10: True
+a=0.7 cap 0.1: c +0.088 (<= 0.11: True) Q 0.488 P-INC 0.41 P-AC 0.16 temporal<=1.10: True
+a=0.9 cap 0.15: c +0.141 (<= 0.16: True) Q 0.371 P-INC 0.30 P-AC 0.16 temporal<=1.10: True
+U1 TRANSFER (all three): True
+U2 GAIN: Q 0.488 <= 0.60: True; |Q-0.502| = 0.014 <= 0.05: True
+U3 h336: R/Panda series-level gm (window gm per system then gm) 0.9939 (dev 1.0145) within 0.03: True; mean-of-means 0.9940
+U3 h720: R/Panda series-level gm (window gm per system then gm) 1.0014 (dev 1.002) within 0.03: True; mean-of-means 1.0016
+U4 monotone: Q decreasing True | c increasing True
+
+=== bootstrap over systems (a=0.7) ===
+Q 95% CI [0.412,0.570]  c 95% CI [+0.075,+0.101]
+fraction of systems with Q improved (a=0.7): 1.0
+PANDA vs BASE mae720 ratio: 0.999 | BLEND_0.7 vs PANDA mae720: 1.09 | PROJ_1.0 c/Q: 0.171 0.316

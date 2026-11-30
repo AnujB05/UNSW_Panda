@@ -1,0 +1,20 @@
+TITLEPAGE
+Problem: a frozen forecaster is fed its own mistakes
+Why it matters
+Literature: what others do, and what they lack
+Proposal and testable hypotheses (with status after all experiments)
+How the gap narrowed
+Method 1: the corrector is a denoiser trained on real windows
+Method 2: applying it, and the gate
+Worked example with an actual vector ($L{=}4$, one channel; illustrative)
+Experiments and the motivation for each
+Result 1: the corrector repairs Panda's rollouts
+Result 2: what is the corrector actually using?
+Result 3: fine-tuning Panda vs the corrector (95\% bootstrap, 16 trajectories)
+Result 4: data scaling, gate, amortization, other systems
+Update: long horizon (3584 steps), six chaotic systems
+Update: what does the corrector need from Panda? (tail KL, six systems)
+Update: equal-data fine-tuning of Panda vs the corrector (long horizon)
+Update: context-only baselines are not a clean comparison yet (tail KL)
+Conclusions
+What can be done next

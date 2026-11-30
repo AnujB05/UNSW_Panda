@@ -1,0 +1,202 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.75cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\newcommand{\ci}{c_{\text{ctx}}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\last}{x_{\text{last}}}
+\begin{document}
+\fontsize{10.5}{12.5}\selectfont
+
+\begin{center}
+{\Large\bfseries Reliable Long-Horizon Forecasting with Pretrained Forecasters: Type-Specific Correction, Routing and Reshaping}\\[5pt]
+ISP-I \quad Anuj Bhadbhade \quad 23904\\
+Supervisors -- Prof.\ Chiranjib Bhattacharyya (IISc) and Prof.\ Flora Salim (UNSW)
+\end{center}
+
+\section{Introduction}
+Pretrained forecasting models such as Chronos \cite{ansari2024chronos}, TimesFM \cite{das2024timesfm} and \emph{Panda} \cite{lai2026panda} can forecast new series without retraining, but only a fixed number of steps ahead. For longer forecasts, the model's own predictions are fed back in as input (\emph{chaining}), and small errors build up. Long forecasts matter, for example in weather \cite{bauer2015nwp,lam2023graphcast} and power planning \cite{hong2016load}.
+
+\textbf{Question.} Can long forecasts from a pretrained model be made reliable on real data, and if not, why? \textbf{Approach.} Train a small corrector network on the model's own long forecasts, one per type of series, and then fix the forecast's overall shape.
+
+\textbf{What we found so far.}
+\begin{enumerate}
+\item On real data (ETT, weather), chained Panda is beaten by a simple seasonal average at long horizons.
+\item A small network trained on its own long forecasts closes this gap (about 13\% lower error than Panda).
+\item Its forecasts are too smooth: they vary much less than the real series. A learned denoiser did not fix this. A simple fixed step that reshapes the forecast to match the recent past does, at some cost in accuracy.
+\item This works well on chaotic series and only partly on ETT and weather.
+\end{enumerate}
+\textbf{Still open:} reducing the accuracy cost; predicting the future's average level; comparison with published methods; tests on untouched data and on a second pretrained model (Section~\ref{sec:road}).
+
+\section{Background}
+\begin{itemize}
+\item \textbf{Pretrained forecasters.} Chronos and TimesFM are trained on many real-world series. Panda \cite{lai2026panda} is trained only on simulated chaotic systems, yet forecasts unseen chaotic systems well \cite{zhang2025zeroshot,gilpin2021chaos}.
+\item \textbf{Simple baselines are strong.} Simple linear models often match deep models on long-horizon benchmarks such as ETT and weather \cite{zeng2023dlinear}.
+\item \textbf{Compounding error.} Models trained on clean inputs drift when fed their own outputs. Known remedies include scheduled sampling \cite{bengio2015scheduled} and DAgger \cite{ross2011dagger}; iterative refinement helps long physics-model rollouts \cite{lippe2023pderefiner}.
+\item \textbf{Accuracy vs.\ realism.} Averaging forecasts gives low error but over-smooth curves. Surrogate-data methods such as IAAFT \cite{schreiber1996iaaft} keep the value distribution and cycle strengths of a series but are poor point forecasts. The two goals trade off \cite{blau2018perception}.
+\end{itemize}
+
+\section{The gap: chained Panda loses to a seasonal average}
+\textbf{Why test Panda on non-chaotic series?} Panda is trained on chaotic systems, and the question is whether what it learns transfers to everyday series. ETT and weather are standard long-horizon benchmarks \cite{zhou2021informer,wu2021autoformer}. We do not claim Panda should win; we ask how much a small correction recovers.
+
+\textbf{Setup.} ETT (four datasets, 28 series) and weather (21 series). The model sees 512 steps and forecasts 768 steps ahead, in 6 chained chunks of 128. Error is MAE, scaled by each series' variation; 95\% confidence intervals come from resampling series. The \emph{seasonal mean} baseline averages the last three cycles (the cycle length is given to it) \cite{hyndman2021fpp3}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_gap.pdf}
+\caption{Long-rollout MAE (mean over series). Panda is worse than the seasonal mean at all horizons on ETT and at $h{\ge}336$ on weather. On weather, hold-last-value also beats Panda up to $h{=}336$.}\label{fig:gap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Per-dataset MAE (context-sd units, mean over series; \textbf{bold} = lower) of chained Panda and the seasonal mean. Last column: Panda's excess MAE over the seasonal mean at $h{=}720$. ETTh2 is within about 1\% (comparable to the $\approx$0.6\% process-to-process variation of Panda).}\label{tab:ds}
+\begin{tabular}{@{}l cc cc cc c@{}}
+\toprule
+ & \multicolumn{2}{c}{$h{=}96$} & \multicolumn{2}{c}{$h{=}336$} & \multicolumn{2}{c}{$h{=}720$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Dataset & Panda & seas.\ mean & Panda & seas.\ mean & Panda & seas.\ mean & excess\\
+\midrule
+ETTh1 & 0.690 & \textbf{0.616} & 0.775 & \textbf{0.706} & 0.862 & \textbf{0.763} & +13.0\% \\
+ETTh2 & 0.862 & \textbf{0.829} & 1.002 & \textbf{0.997} & 1.163 & \textbf{1.150} & +1.2\% \\
+ETTm1 & 0.718 & \textbf{0.673} & 0.815 & \textbf{0.733} & 0.906 & \textbf{0.788} & +15.0\% \\
+ETTm2 & 0.691 & \textbf{0.665} & 0.811 & \textbf{0.761} & 0.996 & \textbf{0.944} & +5.5\% \\
+weather & \textbf{0.816} & 1.039 & 1.146 & \textbf{1.119} & 1.250 & \textbf{1.181} & +5.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\textbf{Finding.} The seasonal mean has lower error than Panda: ETT $0.92$ [0.88, 0.96] at 336 steps and $0.91$ [0.87, 0.95] at 720; weather $0.90$ and $0.86$ (ratios, below 1 = better). Panda wins only at short weather horizons. \textbf{Possible causes} (not yet separated): Panda never saw seasonal data in training; errors compound when chained; the baseline is told the cycle length.
+
+\section{Method}
+\textbf{Idea.} Keep Panda, add a small network trained to stay accurate \emph{when chained}, pick the right network for each type of series (the router), and finally adjust the forecast so it varies like a real series (Figure~\ref{fig:pipe}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm and 7mm,
+ b/.style={draw,rounded corners=1.5pt,minimum height=7mm,align=center,inner sep=2pt,fill=gray!8},
+ d/.style={b,dashed,fill=white},a/.style={-{Stealth[length=1.6mm]},thick}]
+ \node[b](ctx){context\\(512 steps)};
+ \node[b,right=of ctx](rt){router};
+ \node[b,right=of rt](sp){small net\\for this type};
+ \node[b,above=3mm of sp](F){Panda};
+ \node[b,right=of sp](ro){chain chunks\\of 128 steps};
+ \node[b,right=of ro](dn){reshaping\\step};
+ \node[b,right=of dn](out){768-step\\forecast};
+ \draw[a](ctx)--(rt);\draw[a](rt)--(sp);\draw[a](F)--(sp);\draw[a](sp)--(ro);\draw[a](ro)--(dn);\draw[a](dn)--(out);
+ \draw[a](ro.south)--++(0,-4mm)-|(sp.south) node[pos=.25,below]{own outputs fed back};
+ \draw[a](ctx.north)|-(F.west);
+\end{tikzpicture}
+\caption{Pipeline. The router picks a net for the series type; the net forecasts chunk by chunk, feeding its own output back. Finally the forecast is reshaped to match the recent past (learned refiners did not help).}\label{fig:pipe}
+\end{figure}
+
+\textbf{Chaining and training on its own forecasts.} A chunk forecaster $f$ predicts $H{=}128$ steps from a context $c$ of 512 steps. Chaining feeds its output back in: $\hat y_k=f(c_k)$, $c_{k+1}=[c_k]_{H+1:}\oplus\hat y_k$. Normal (teacher-forced) training only sees clean contexts, $\E\|f(c_1)-y_1\|_1$, but at test time the inputs are the model's own outputs. The \emph{rollout loss} trains on those instead ($\mathrm{sg}$ = stop-gradient, $K{=}3$ chunks):
+\begin{equation}\label{eq:ro}
+\mathcal{L}_{\mathrm{roll}}(\theta)=\tfrac1K\textstyle\sum_{k=1}^{K}\E\big\|f_\theta(\hat c_k)-y_k\big\|_1,\quad \hat c_{k+1}=[\hat c_k]_{H+1:}\oplus\sg\!\big(f_\theta(\hat c_k)\big).
+\end{equation}
+This is similar in spirit to DAgger \cite{ross2011dagger,venkatraman2015multistep} (learning on the learner's own inputs), though not identical.
+\begin{itemize}
+\item \textbf{Panda $F$.} Used chunk by chunk, chained. Repeated runs differ by about 0.6\%, so differences below about 3\% are not interpreted.
+\item \textbf{Rollout net.} A small transformer (248k parameters) trained with Eq.~\eqref{eq:ro}. Write $\ci=c-\last$ (context relative to the last value) and let $g$ be a simple linear (ridge) forecaster. Three variants differ in whether Panda's forecast $F$ is an input:
+\begin{align*}
+\text{Rollout net (no Panda):}\;&\hat y=\last+g(\ci)+\Delta_\theta(\ci)\\
+\text{Panda-anchored net:}\;&\hat y=\last+(F-\last)+\Delta_\theta(\ci,F-\last)\\
+\text{Ridge-anchored net:}\;&\hat y=\last+g(\ci)+\Delta_\theta(\ci,F-\last)
+\end{align*}
+\item \textbf{Router.} One net per series type (ETT, weather) versus one shared net. Types are first given as labels; later a classifier decides from the recent past only (cycle strength, smoothness, etc.), so no future information leaks in.
+\item \textbf{Fixing the forecast's shape.} A forecast that minimises error is a conditional average, and averages are smoother than reality: $\mathrm{Var}(y)=\mathrm{Var}(\E[y|c])+\E[\mathrm{Var}(y|c)]$, so the spread ratio $\rho=\mathrm{std}(\hat y)/\mathrm{std}(y)\le1$. Replacing it by an uncorrelated random draw would double the squared error \cite{blau2018perception}. We first tried a learned denoiser \cite{lippe2023pderefiner,karras2022edm}, which predicts noise added to the true series and removes it in 1--2 steps; it was beaten by a fixed \emph{reshaping} step (E5). For steps 385--768, the forecast $R$ is adjusted so that its value distribution and the strength of each cycle match the recent past \cite{schreiber1996iaaft}, keeping $R$'s timing of ups and downs. Call the result $P$. The output is the mix $(1-\alpha)R+\alpha P$, with $\alpha$ chosen per series type.
+\item \textbf{Measures.} MAE ratios with confidence intervals at 336 and 720 steps; $\rho$ (1 = same variation as the truth); and psd, the distance between forecast and true cycle strengths (lower is better).
+\end{itemize}
+
+\section{Experiments}\label{sec:exp}
+\textbf{Comparisons.}
+\begin{itemize}
+\item \textbf{Hold-last-value}: repeat the last value. A forecaster that loses to it adds nothing.
+\item \textbf{Seasonal mean}: the standard benchmark for seasonal data \cite{hyndman2021fpp3}; hard to beat at long horizons (Table~\ref{tab:main}).
+\item \textbf{Linear model (AR(16) ridge)} \cite{zeng2023dlinear}: a deep correction should beat a linear one.
+\item \textbf{Panda} \cite{lai2026panda}, the model being improved, and \textbf{IAAFT hand-off} \cite{schreiber1996iaaft}: Panda for 384 steps, then a surrogate series, as a reference for the cycle strength a reshaping method can reach.
+\end{itemize}
+Results are MAE ratios (below 1 is better). Rollout nets: mean of 2 training runs; others 1.
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Long-rollout MAE ratios. ``vs Panda'' and ``vs seas.'' are series-level ratios at $h{=}336/720$ (below 1 is better); \textbf{bold}: 95\% bootstrap CI entirely below 1. $\rho$: how much the forecast varies compared with the truth (1 = same). Weather: 21 series, ETT: 28 series.}\label{tab:main}
+\begin{tabular}{@{}l cccc c cccc c@{}}
+\toprule
+& \multicolumn{5}{c}{ETT} & \multicolumn{5}{c}{Weather}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Arm & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$ & \multicolumn{2}{c}{vs Panda} & \multicolumn{2}{c}{vs seas.} & $\rho$\\
+ & 336 & 720 & 336 & 720 & & 336 & 720 & 336 & 720 & \\
+\midrule
+Panda (chained) & 1 & 1 & 1.08 & 1.10 & 0.18 & 1 & 1 & 1.11 & 1.16 & 0.47 \\
+Seasonal mean (given period) & 0.92 & 0.91 & 1 & 1 & 0.75 & 0.90 & 0.86 & 1 & 1 & 0.82 \\
+Rollout net, own type & \textbf{0.88} & \textbf{0.87} & \textbf{0.95} & \textbf{0.96} & 0.41 & \textbf{0.86} & \textbf{0.87} & 0.95 & 1.00 & 0.63 \\
+Rollout net, pooled types & \textbf{0.90} & \textbf{0.90} & 0.98 & 0.98 & 0.38 & \textbf{0.88} & \textbf{0.89} & 0.97 & 1.03 & 0.59 \\
+Ridge-anchored net & \textbf{0.90} & \textbf{0.88} & 0.97 & \textbf{0.97} & 0.49 & \textbf{0.86} & \textbf{0.88} & 0.95 & 1.02 & 0.67 \\
+Panda-anchored net & 1.00 & 0.99 & 1.08 & 1.09 & 0.65 & \textbf{0.89} & \textbf{0.91} & 0.98 & 1.06 & 0.79 \\
+Rollout net, 4000 windows & \textbf{0.90} & \textbf{0.89} & 0.97 & 0.97 & 0.42 & -- & -- & -- & -- & -- \\
+Rollout net, other type & 1.12 & 1.06 & 1.22 & 1.16 & 0.25 & 1.00 & 0.98 & 1.10 & 1.13 & 0.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{E1. Training on its own forecasts closes the gap.} The rollout net beats Panda on both types (ETT $0.88/0.87$, weather $0.86/0.87$ at 336/720 steps; confidence intervals below 1; most series improve) and beats the seasonal mean on ETT. On weather it only matches the seasonal mean, which is almost exact on 3 near-periodic series. \emph{Next:} see whether a seasonal input removes this.\\
+\textbf{E2. Panda's forecast is not needed for this gain.} Giving the net Panda's forecast does not help: the Panda-anchored net is only as good as Panda on ETT ($1.00/0.99$), and the ridge-anchored net is within 2\% of the plain rollout net. Using the same amount of data changes results by only 2\%. So the gain comes from the training method. On chaotic data the picture reverses (E5).\\
+\textbf{E3. One net per type helps a little.} A shared net is about 2.6\% worse than per-type nets; a net trained on the wrong type is no better than Panda (up to 12\% worse). A router is therefore worth having.\\
+\textbf{E4. Forecasts are still too smooth.} All forecasts vary less than the truth ($\rho$ 0.4--0.8; Panda 0.18 on ETT), and their cycle strengths are off (psd: ETT Panda 3.2, rollout net 2.1, seasonal mean 1.1). The net that matches the cycles best has the worst error, so accuracy and realism trade off. E5 tests fixes.\\
+\textbf{E5. Chaotic series, denoising and reshaping} (development data, one run). ``Realism error'' is how far a forecast's value distribution and cycle strengths are from the truth, relative to the net's own forecast ($=1$; lower is better). ``Accuracy cost'' is the extra error at 720 steps.
+\begin{itemize}
+\item \emph{On chaotic series Panda is essential} (42 systems): the net adds no accuracy over Panda, and a net without Panda is $1.3\times$ worse.
+\item \emph{Learned denoising did not help.} A light refiner left realism unchanged and cost 3--10\% accuracy; heavier samplers cost up to 30\%. This does not show that no learned method could work (small nets, one run).
+\item \emph{Reshaping works on chaotic series.} Keeping Panda's timing but matching the past's value distribution and cycles costs 13\% accuracy and cuts realism error to $0.19$ (values) and $0.60$ (cycles). Random timing costs 28--29\%.
+\item \emph{It helps less on ETT and weather.} ETT: $0.80$ (values), $0.27$ (cycles) for 4\% accuracy cost. Weather: only values improve ($0.84$).
+\item \emph{Mixing} the net's forecast with the reshaped one, with a weight per type, gives (accuracy change; realism error): chaotic $+6.0\%$; $0.50$, ETT $-1.0\%$; $0.62$, weather $-0.3\%$; $0.81$.
+\item \emph{Upper bound.} Reshaping toward the true future's statistics (not possible in practice) would give $0.25$, $0.13$, $0.22$, mostly via the future's average level, which the past does not predict.
+\end{itemize}
+\textbf{Caveats.} 49 series, 8 overlapping windows each (CIs optimistic); one Panda checkpoint; chaotic and reshaping results are development data, one seed; ETT and weather test windows were reused during development, so they are not a clean held-out set.
+
+\section{Progress and next experiments}\label{sec:road}
+\textbf{Goal:} for any pretrained forecaster, a type-specific correction that makes long rollouts reliable in the way each type needs (pointwise for non-chaotic, distributional for chaotic), or a clear account of why not.
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Progress and next experiments.}\label{tab:next}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Step & Status & Question / result\\
+\midrule
+Gap and rollout net & Complete & E0--E3: rollout training closes the gap.\\
+More seeds & In progress & Are margins stable?\\
+Learned refiner & Done: no gain & Replaced by training-free reshaping mixed with the net's forecast (E5).\\
+Chaotic data & Done & Panda stays strong; reshaping makes forecasts realistic at about 13\% accuracy cost.\\
+Router & Next & Oracle vs.\ pooled vs.\ runtime classifier; expected gain $\lesssim3\%$ here.\\
+Open problems & Next & Reduce the accuracy cost; predict the future's average level on ETT and weather.\\
+Fair comparison & Next & Match published correctors (ECHO, ELF) on accuracy and beat them on realism; untouched data; a second forecaster (Chronos).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

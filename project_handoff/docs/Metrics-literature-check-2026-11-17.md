@@ -1,0 +1,22 @@
+# Metrics literature check, 2026-11-17
+Source: Perplexity and Gemini deep-research outputs (unverified tool text), then spot-checked against primary papers via fetch. Gemini output came in two parts (second part: metric sets, baselines, datasets, reviewer criticisms).
+
+## Verified against primary text (fetched 2026-11-17)
+- Panda (arXiv 2505.13755, ICLR 2026): reports MSE, MAE, sMAPE, Spearman; correlation dimension, spectral Hellinger, KL (Gaussian-mixture and geometric-misalignment variants); max Lyapunov exponent (App. F.6); inference time (Table 7). Evaluates window-autoregressive horizons 512, 1024, 2048, 3072, 3584 (trained at 128-step forecast length), so our 3584-step rollout matches Panda's own protocol. Paper says transformer models including Panda "eventually regress to the mean" at long horizons; App. F.5 quantifies with tail-forecast metrics. (Only first 100k of 111k characters read.) The "reviewers criticised 512 steps" claim in Gemini is NOT verified: the fetched document is the paper, not reviews.
+- DynaBase (arXiv 2607.14937): D_stsp (KL, 30 bins/dim for 3D), D_H (Hellinger on spectra), MASE at n=10 (also 50..300), Rosenstein Lyapunov (not headline). Long-term metrics at T=10,000; context 1000-2000 (paper inconsistent). Does not use the term "dynamical consistency". Gemini gave it the DynaMix URL (2505.13192): wrong.
+- Thermalizer (arXiv 2503.18731, ICML 2025): kinetic-energy spectra, MSE vs numerical model, stability horizon (stable 10,000 steps vs about 2000), temporal autocorrelation, thermalization step counts. No valid prediction time or Lyapunov time (Gemini wrong).
+- KAFFEE / DPC gap (arXiv 2605.31547, NeurIPS 2026 poster): NLL and CRPS at a quarter Lyapunov time, G_tan, D_stsp (stochastic and core), |delta h_lambda|, D_H. Differentiable EKF framework, adapts DynaMix on 13 held-out chaotic systems. "Core collapse" = Jacobian shrinkage under open-loop Gaussian objectives; paper does NOT claim or evaluate mean collapse (Gemini overstated). First 100k of 152k characters read.
+- "The Spectrum Is Not Enough: When Context Helps Time-Series Forecasting" (arXiv 2607.13006): real, but about when context helps, not a corrector baseline paper. Proves any power-spectrum index is invariant under phase randomisation while beyond-second-order context value is not; uses K=20 IAAFT surrogates per series as a controlled pair; uses analog (nearest-neighbour) gain over a linear AR predictor (Delta_nl) as the beyond-linear estimate. Useful methodological precedent for our surrogate controls and for kNN/analog as the nonlinear-structure probe. It does NOT state that a corrector must beat IAAFT or be rejected (Gemini's tag "directly stated" is wrong).
+
+## Not verified (fetch blocked or no source found)
+WeatherBench 2 using energy and variogram scores, NeuralGCM Wasserstein on KE spectrum, FactoryBench using signature-kernel MMD, "AR/IAAFT cannot produce fractal attractors, directly stated", "signature MMD perfectly separates linear from nonlinear", "signature MMD absolutely mandatory", Control-TS and SimDiff roles, KGO/ProbTS details. Treat as tool inference.
+
+## Agreement across both tools
+Chaos metric family: state-space divergence D_stsp, spectral Hellinger D_H, Lyapunov error, correlation dimension, short-horizon accuracy, long rollouts. Proper scores CRPS / energy score / variogram score for probabilistic series. Baselines: context parroting, AR/ARIMA, phase-randomised/IAAFT surrogate, kNN/analog, DynaMix, ChaosNexus, fine-tuned base, TSDiff, Thermalizer, rollout-trained.
+
+## Takeaways
+- Our 3584-step rollouts follow Panda's protocol, but DynaBase/DynaMix use 10,000; a reviewer may ask for longer, with burn-in stated.
+- Thermalizer's evaluation is spectra + ACF + stability horizon, so PSD/ACF are accepted in that line, but they do not separate us from a linear surrogate on non-chaotic series (consistent with 2607.13006's invariance result).
+- No verified standard long-horizon metric for non-chaotic general series that a linear surrogate cannot satisfy. Candidates (signature-kernel MMD, variogram score, recurrence statistics, analog-vs-AR gain, IAAFT-pair tests) are proposals.
+- Efficiency matters: Panda reports inference time; we should report corrector cost (20 Heun steps per chunk) and a latency vs fidelity trade-off. The suggestion to distil to 1-2 steps is Gemini's inference, untested.
+- Label reliability: in every paper spot-checked, Gemini's "directly stated" tags contained at least one misattribution. Do not trust those tags.

@@ -1,0 +1,59 @@
+=== cell table (OURS a=0.4: c / Q / spread ratio / DS peak, exc, ramp, F1 ratios) ===
+ETT         B1_panda    c +0.020 Q 0.437 spr 3.16 | peak 0.66 exc 0.97 ramp 0.64 F1 1.54
+ETT         B2_seasonal c +0.004 Q 0.617 spr 1.16 | peak 0.77 exc 0.94 ramp 0.84 F1 0.98
+ETT         B3_ridge    c +0.011 Q 0.511 spr 1.60 | peak 0.70 exc 0.94 ramp 0.66 F1 0.87
+ETT         B4_s0       c +0.020 Q 0.517 spr 1.59 | peak 0.70 exc 0.94 ramp 0.66 F1 0.87
+weather     B1_panda    c +0.008 Q 0.524 spr 2.05 | peak 0.74 exc 0.97 ramp 0.63 F1 1.05
+weather     B2_seasonal c +0.006 Q 0.713 spr 2.07 | peak 0.81 exc 0.98 ramp 0.94 F1 1.02
+weather     B3_ridge    c -0.028 Q 0.560 spr 1.63 | peak 0.78 exc 0.93 ramp 0.68 F1 1.08
+weather     B4_s0       c -0.003 Q 0.630 spr 1.60 | peak 0.77 exc 0.97 ramp 0.69 F1 0.90
+electricity B1_panda    c +0.008 Q 0.437 spr 2.07 | peak 0.65 exc 0.97 ramp 0.63 F1 0.92
+electricity B2_seasonal c +0.059 Q 0.570 spr 1.01 | peak 0.75 exc 1.07 ramp 0.89 F1 0.91
+electricity B3_ridge    c -0.002 Q 0.516 spr 1.23 | peak 0.68 exc 0.91 ramp 0.61 F1 0.90
+electricity B4_s0       c -0.007 Q 0.533 spr 1.23 | peak 0.69 exc 0.90 ramp 0.62 F1 0.93
+traffic     B1_panda    c +0.006 Q 0.431 spr 1.91 | peak 0.63 exc 0.89 ramp 0.65 F1 0.90
+traffic     B2_seasonal c +0.049 Q 0.547 spr 0.99 | peak 0.71 exc 0.98 ramp 0.85 F1 0.97
+traffic     B3_ridge    c +0.011 Q 0.492 spr 1.21 | peak 0.63 exc 0.86 ramp 0.66 F1 1.01
+traffic     B4_s0       c -0.031 Q 0.492 spr 1.19 | peak 0.63 exc 0.78 ramp 0.68 F1 0.98
+solar       B1_panda    c -0.006 Q 0.478 spr 1.43 | peak 0.61 exc 0.92 ramp 0.60 F1 0.88
+solar       B2_seasonal c +0.024 Q 0.851 spr 1.00 | peak 0.72 exc 0.90 ramp 0.99 F1 0.86
+solar       B3_ridge    c -0.108 Q 0.459 spr 1.11 | peak 0.64 exc 0.82 ramp 0.58 F1 0.86
+solar       B4_s0       c -0.062 Q 0.549 spr 1.14 | peak 0.62 exc 0.95 ramp 0.59 F1 0.91
+chaotic     B1_panda    c +0.033 Q 0.625 spr 6.33 | peak 0.61 exc 0.95 ramp 0.61 F1 0.94
+chaotic     B4_s0       c +0.030 Q 0.669 spr 2.35 | peak 0.63 exc 0.91 ramp 0.63 F1 1.01
+
+K1 REALISM: 19/20 cells Q<=0.80 -> True
+K2 COST: 15/20 cells c<=0.02, max c +0.059 -> False; chaotic c +0.033/+0.030 <=0.05: True
+
+K3 BEATS CHEAP FIXES (Q at matched c=+0.02; OURS lower by >=0.03):
+  vs C1: 20/20 cells -> True   (mean Q ours 0.513, C1 0.808)
+  vs C2: 13/20 cells -> True   (mean Q ours 0.513, C2 0.555)
+  vs C3: 16/20 cells -> True   (mean Q ours 0.513, C3 0.575)
+  vs C4: 17/20 cells -> True   (mean Q ours 0.513, C4 0.702)
+
+K4 DOWNSTREAM (median over bases per group, OURS/base GM ratio at a=0.4):
+  ds_peak: ETT:0.70 weather:0.77 electricity:0.68 traffic:0.63 solar:0.63
+  ds_exc: ETT:0.94 weather:0.97 electricity:0.94 traffic:0.88 solar:0.91
+  ds_ramp: ETT:0.66 weather:0.69 electricity:0.63 traffic:0.67 solar:0.60
+  ds_f1: ETT:0.93 weather:1.03 electricity:0.91 traffic:0.98 solar:0.87
+  K4 per-metric (>=4/5 groups <=0.90): {'ds_peak': np.True_, 'ds_exc': np.False_, 'ds_ramp': np.True_}; F1 median ratio 0.91 (>=0.95: False) -> False
+
+K5 SEEDS (B4 seeds 0,1,2; Q<=0.80 and c<=0.02):
+  ETT: s0: c +0.020 Q 0.52 s1: c +0.021 Q 0.52 s2: c +0.019 Q 0.52 -> False
+  weather: s0: c -0.003 Q 0.63 s1: c -0.004 Q 0.64 s2: c -0.001 Q 0.61 -> True
+  electricity: s0: c -0.007 Q 0.53 s1: c -0.008 Q 0.53 s2: c +0.000 Q 0.53 -> True
+  traffic: s0: c -0.031 Q 0.49 s1: c -0.014 Q 0.49 s2: c -0.004 Q 0.49 -> True
+  solar: s0: c -0.062 Q 0.55 s1: c -0.062 Q 0.56 s2: c -0.057 Q 0.53 -> True
+
+=== exchange (descriptive) ===
+  B1_panda: c +0.001 Q 0.474
+  B2_seasonal: c +0.005 Q 0.523
+  B3_ridge: c +0.017 Q 0.505
+  B4_s0: c -0.000 Q 0.505
+
+=== frontier summary (mean over real cells) c / Q by a ===
+OURS a=0.2: -0.008/0.70  a=0.4: -0.001/0.54  a=0.6: +0.017/0.46  a=1.0: +0.086/0.43
+C1 a=0.2: -0.001/0.90  a=0.4: +0.006/0.84  a=0.6: +0.021/0.80  a=1.0: +0.067/0.76
+C2 a=0.2: -0.012/0.79  a=0.4: -0.016/0.67  a=0.6: -0.013/0.59  a=1.0: +0.015/0.51
+C3 a=0.2: -0.003/0.72  a=0.4: +0.013/0.59  a=0.6: +0.045/0.51  a=1.0: +0.143/0.50
+C4 a=0.2: +0.016/0.71  a=0.4: +0.052/0.73  a=0.6: +0.100/0.77  a=1.0: +0.222/0.88

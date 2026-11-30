@@ -1,0 +1,50 @@
+mean cost by arm (all six datasets equal weight), cu=5:
+          T1     T2       T3      T4      T5      T6
+F     11.930  1.701  456.089  68.403  16.193  15.016
+V1     7.788  1.764  428.614  53.294  10.587   9.404
+M      7.806  1.814  433.230  56.103  14.706   7.745
+D     10.476  1.681  446.101  65.738  15.357  12.095
+N      8.966  1.822  454.128  63.697   9.917   8.382
+CM1    3.733  2.853  401.427  45.081  12.787   3.117
+CMV    7.471  1.787  422.300  53.531  13.925   6.600
+ENSQ   8.982  1.634  426.571  54.376  11.301   8.882
+
+== S1: V1 vs best deployable calibrated margin (better of CM1, CMV per task, pooled)
+T1 V1 vs CM1: -1.088 [-1.364,-0.922]   (CM1 -1.088, CMV -0.061; vs M -0.001)
+T3 V1 vs CM1: -0.126 [-0.178,-0.084]   (CM1 -0.126, CMV +0.012; vs M -0.001)
+T4 V1 vs CM1: -0.770 [-1.137,-0.548]   (CM1 -0.770, CMV +0.017; vs M -0.055)
+T6 V1 vs CM1: -1.983 [-2.545,-1.603]   (CM1 -1.983, CMV -0.430; vs M -0.267)
+S1 => H1 (amplitude-only) supported: True
+
+== S2: ENSQ vs comparators (reduction, 95% CI by series), cu=5, pooled six datasets
+T1: vs F +0.246 [+0.224,+0.277] | vs V1 -0.157 [-0.191,-0.113] | vs M -0.159 [-0.192,-0.115] | vs CM1 -1.416 [-1.715,-1.211] | vs CMV -0.221 [-0.277,-0.177] || best comparator CM1; beats all by>=5%,CI>0: False; datasets where ENSQ < every comparator: 0/6
+T3: vs F +0.098 [+0.081,+0.116] | vs V1 +0.015 [-0.001,+0.031] | vs M +0.014 [-0.003,+0.031] | vs CM1 -0.108 [-0.163,-0.060] | vs CMV +0.027 [+0.010,+0.043] || best comparator CM1; beats all by>=5%,CI>0: False; datasets where ENSQ < every comparator: 0/6
+T4: vs F +0.229 [+0.201,+0.262] | vs V1 -0.058 [-0.112,-0.010] | vs M -0.123 [-0.222,-0.033] | vs CM1 -0.912 [-1.308,-0.617] | vs CMV -0.039 [-0.117,+0.022] || best comparator CM1; beats all by>=5%,CI>0: False; datasets where ENSQ < every comparator: 0/6
+T5: vs F +0.299 [+0.275,+0.329] | vs V1 -0.067 [-0.088,-0.043] | vs M +0.232 [+0.204,+0.267] | vs CM1 +0.111 [+0.062,+0.167] | vs CMV +0.187 [+0.154,+0.228] || best comparator V1; beats all by>=5%,CI>0: False; datasets where ENSQ < every comparator: 0/6
+T6: vs F +0.414 [+0.383,+0.454] | vs V1 +0.064 [+0.027,+0.116] | vs M -0.181 [-0.255,-0.108] | vs CM1 -1.811 [-2.298,-1.450] | vs CMV -0.351 [-0.461,-0.263] || best comparator CM1; beats all by>=5%,CI>0: False; datasets where ENSQ < every comparator: 0/6
+S2 tasks passing: 0 => H2 supported (>=3): False
+
+== S3: ramp: V1 vs N (iid noise), V1 vs D, V1 vs M, ENSQ vs V1 (T5, cu=5)
+V1 vs N: -0.069 [-0.164,-0.004]
+V1 vs D: +0.311 [+0.290,+0.334]
+V1 vs M: +0.281 [+0.258,+0.307]
+ENSQ vs V1: -0.067 [-0.090,-0.043]
+S3 => H3 (spectrum needed): False
+
+== S4: per-step reserve T2 (cu5, r.5): F vs V1 vs ENSQ vs CM1/CMV
+V1 vs F: -0.037 [-0.046,-0.028]
+ENSQ vs F: +0.017 [-0.007,+0.039]
+CM1 vs F: -0.886 [-1.109,-0.674]
+CMV vs F: +0.014 [-0.006,+0.032]
+M vs F: -0.067 [-0.144,-0.001]
+
+== per dataset reduction vs F (cu=5), arms V1 / CM1 / CMV / ENSQ, path tasks
+T1 {'beijing': [np.float64(0.34), np.float64(0.68), np.float64(0.48), np.float64(0.26)], 'melbourne': [np.float64(0.36), np.float64(0.69), np.float64(0.25), np.float64(0.23)]}
+T3 {'beijing': [np.float64(0.05), np.float64(0.1), np.float64(0.07), np.float64(0.06)], 'melbourne': [np.float64(0.12), np.float64(0.26), np.float64(0.07), np.float64(0.14)]}
+T4 {'beijing': [np.float64(0.19), np.float64(0.24), np.float64(0.19), np.float64(0.19)], 'melbourne': [np.float64(0.34), np.float64(0.73), np.float64(0.32), np.float64(0.27)]}
+T5 {'beijing': [np.float64(0.37), np.float64(0.32), np.float64(0.24), np.float64(0.33)], 'melbourne': [np.float64(0.32), np.float64(0.08), np.float64(0.02), np.float64(0.27)]}
+T6 {'beijing': [np.float64(0.37), np.float64(0.82), np.float64(0.65), np.float64(0.39)], 'melbourne': [np.float64(0.37), np.float64(0.74), np.float64(0.41), np.float64(0.43)]}
+
+== cu sensitivity (descriptive): ENSQ vs best of F,V1,M,CM1,CMV per task, pooled
+cu 2: {'T1': np.float64(-1.066), 'T3': np.float64(-0.043), 'T4': np.float64(-0.663), 'T5': np.float64(-0.098), 'T6': np.float64(-0.81)}
+cu 10: {'T1': np.float64(-1.533), 'T3': np.float64(-0.137), 'T4': np.float64(-0.98), 'T5': np.float64(-0.043), 'T6': np.float64(-2.502)}

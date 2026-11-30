@@ -1,0 +1,25 @@
+# A3 negative result and V3E marginal check (2026-11-19)
+Dev systems only (10 systems with oracle/qmap rows; 8 clean dev_ambig for V3C), one seed, level 3. v2 and v3 were trained in separate runs and v2 was never seed-replicated, so v2-vs-v3 differences include unquantified seed noise; v3 also differs from v2 in architecture and skip prior, not only in g.
+
+## A3 (context-adaptive prior), as built: no evidence of benefit
+- Observed: v3 vs v2 on kl_rg: 0 wins / 4 losses / 4 ties (clean dev, n=8, median log-ratio -0.12). G1 (>=60% wins) cannot pass.
+- Observed: v3 vs wrong-context control: 3/2/3 (p=1.0), so G2 is inconclusive. Oracle g (computed from the real future) gives median kl_rg 3.22 vs v3 3.30 vs v2 2.63 vs wrong-g 4.55 vs IAAFT 0.875 (10 systems). Perfect spectral band energy does not help this design.
+- Observed: Bouali2 v3 10.4 vs v2 2.57 (oracle g 9.8): failure not attributable to g.
+- Inference (medium): 16 band-energy numbers fed as an input plus a rescaled Wiener skip do not improve long-rollout state-space KL. NOT ruled out: other per-series information, other ways of using spectral information, larger networks, other seeds.
+- Annealed sigma0 (B1): first-chunk NRMSE 0.563 vs Panda 0.512 (ratio 1.10, G3 borderline pass); v2_anneal 0.568; long-term kl_rg of v2_anneal equals v2 to two decimals on every system seen (observed, 7+ systems).
+
+## V3E: what IAAFT has that v2 lacks (quantile-map v2's rollout onto a real amplitude distribution, temporal order kept)
+Medians over 10 dev systems: kl_rg v2 2.634, qmap_ctx 1.717, qmap_oracle 1.640, IAAFT 0.875. dc_abs 6.90 / 6.67 / 6.68 / 5.67. irrev 0.712 / 0.721 / 0.714 / 0.746. sig_mmd 0.489 / 0.433 / 0.434 / 0.072.
+- Observed: qmap improves kl_rg on 10/10 systems; context-based map (512 samples) is as good as the oracle map except Bouali2 and CellCycle. Share of the v2->IAAFT log-gap closed: about 39% (ctx) and 43% (oracle); about 52-56% on a linear scale.
+- Observed: dc_abs, irrev barely move; sig_mmd stays about 6x above IAAFT.
+- Inference (high for 'amplitude distribution is a major component', medium for the share): v2's amplitude distribution is miscalibrated relative to the context. Cause NOT identified: candidates are closed-loop scale drift, conditional-mean shrinkage, pooled-prior std mismatch.
+- Inference (medium): the remainder (sig_mmd, dc_abs) is temporal structure that neither v2 nor a marginal fix reproduces; IAAFT matches the context's spectrum exactly.
+- Observed: irrev is about 0.71-0.75 for v2, qmap and IAAFT alike. IAAFT is time-reversible by construction, so v2 showing no better irreversibility means it is not capturing time asymmetry either. This is the metric where a dynamics-aware corrector should beat IAAFT; it currently does not.
+- Caveats: post-hoc map on the whole rollout, not in the loop; 10 systems; context map has poor tails.
+
+## V3F and V3G (same 10 dev systems, one seed)
+V3F, observed: v2's per-chunk std ratio to real is flat and near zero (median log-ratio within +-0.07 at chunks 0..27, median slope +0.0024/chunk, 0/10 systems with slope < -0.005 or > +0.005). IAAFT is similar. So no closed-loop scale drift and no systematic shrinkage in within-chunk std. Shape differs: median skew diff -0.19 (IAAFT -0.01), excess-kurtosis diff +0.31 (IAAFT -0.09), |mean shift|/std 0.083 (IAAFT 0.020). Bouali2 is a scale outlier (log std ratio 0.76 at chunk 0, 0.56 at chunk 27).
+Inference (medium-high): the amplitude miscalibration is in distribution shape (tails/skew/offset), not scale; my earlier shrinkage and drift hypotheses are not supported. Caveat: within-chunk std only; chunk-to-chunk wandering of means is covered only by the mean-shift number.
+V3G, observed (medians): kl_rg v2 2.634; cal_inloop 1.738; anneal_cal_inloop 1.694; post-hoc qmap_ctx 1.717; IAAFT 0.875. dc_abs 6.904 / 6.665 / 6.714 / 6.668 / 5.672. irrev 0.712 / 0.723 / 0.701 / 0.721 / 0.746. sig_mmd 0.489 / 0.439 / 0.433 / 0.433 / 0.072. cal_inloop beats v2 on kl_rg on 10/10 systems; ratio cal_inloop / qmap_ctx = 1.01. Pre-stated keep rule (kl <= 1.2x post-hoc; >= 8/10 wins; dc, irrev, sig_mmd not >5% worse) is met. First-chunk NRMSE of anneal_cal_inloop 0.568; Panda's 0.512 was measured on an earlier dev subset, so the G3 ratio (about 1.11) is borderline and not same-systems.
+Inference (medium): calibrating the amplitude distribution inside the loop does not harm the dynamics metrics and closes about 40% of the log gap to IAAFT on kl_rg (log 1.10 -> 0.66). The remainder is plausibly the context's spectrum (kl_rg uses delay-embedded state vectors for D=1, so autocorrelation affects the joint distribution; a 1-D marginal fix cannot fix that) and temporal structure (sig_mmd still about 6x IAAFT). Not tested. Component caveat: this reproduces IAAFT's final step in the loop, so it is not a novelty claim.
+Next: V3H (project the calibrated corrector rollout onto IAAFT's constraints starting from the corrector's phases): if irrev/dc/sig_mmd improve beyond IAAFT's own while kl_rg approaches IAAFT's, the corrector's phases carry dynamics; if irrev stays at IAAFT's level, they do not.

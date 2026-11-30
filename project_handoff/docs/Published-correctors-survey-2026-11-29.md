@@ -1,0 +1,9 @@
+# Published correctors: what they target (read 2026-11-29 from arXiv full texts / HTML; code status from the papers' text)
+| method | what is corrected | base models | datasets / horizons | metrics | code |
+|---|---|---|---|---|---|
+| ECHO (arXiv 2610.16433; Zhang et al.) | point forecast of a frozen TSFM; historical-analogue retrieval + online recent-error correction | TimesFM 2.5, Chronos-2, Chronos-Bolt, Moirai 2.0, Sundial | ETT x4, Exchange, Electricity, Solar, Weather, PEMS08; H=64 main, 96-720 rolling | MSE (primary), MAE (appendix) | not mentioned in text |
+| ELF (ICML 2025, arXiv 2502.12920; Lee et al.) | online linear Fourier-domain forecaster blended with FM forecast | several FMs (not named in the fetched part) | "standard datasets" | MSE, RMSSE | not seen |
+| delta-Adapter (ICLR 2026, arXiv 2601.20280; Liang et al.) | trust-region input/output residual adapter + interval calibrators | Sundial-S, TTM-R2, DistPred, iTransformer, PatchTST, TimeMixer ... | ETT x4, Electricity, Exchange, Traffic, Weather; 96-720 | MSE, MAE, PICP | "repository" mentioned, URL not seen |
+| UEC-STD (ICML 2026, arXiv 2605.21088; Nguyen et al.) | autoregressive error accumulation; trend/seasonal MLP corrector on validation errors | TimeMixer, TimesNet, TimeXer, TimeBridge, PatchTST, iTransformer | 7 benchmarks + Monash + Solar/Exchange/ILI; 96-720, lookback 96 | MSE, MAE (MAPE appendix) | github.com/DA2I2-SLM/UEC-STD |
+Common pattern (observation from the papers' own text): all four optimise and report point accuracy (MSE/MAE); typical gains 2-10% MSE, small or mixed on MAE; none reports spectral (PSD) or marginal-distribution realism of long-horizon rollouts; only delta-Adapter reports interval coverage. None uses Panda or a chaotic-system model as the base.
+Caveat: ECHO/ELF/delta-Adapter numbers are as reported by the authors; we have not reproduced them.

@@ -1,0 +1,30 @@
+
+=== electricity (assigned net E, 20 series) ===
+*net E: BASE/Panda 0.713 | PIPE/Panda 0.703 CI[0.634,0.769] | PIPE/SEAS 1.165 | c -0.013 Q 0.726 psd 0.56 marg 0.94 Pinc 0.87 Pac 0.83
+ net W: BASE/Panda 1.290 | PIPE/Panda 1.259 CI[1.167,1.355] | PIPE/SEAS 2.085 | c -0.024 Q 0.440 psd 0.26 marg 0.76 Pinc 0.61 Pac 0.19
+ Panda/SEAS 1.656
+ T1 True  T2 True  T3 True  T4 False  => transfers: True; other-net MAE/assigned 1.810 (>1.05 means assigned better by >5%: True)
+ frontier on this data (descriptive, net E ): b=0.1:c-0.009/Q0.85 b=0.2:c-0.013/Q0.73 b=0.4:c-0.007/Q0.53 b=0.6:c+0.016/Q0.41 b=1.0:c+0.114/Q0.35
+
+=== traffic (assigned net E, 20 series) ===
+*net E: BASE/Panda 0.806 | PIPE/Panda 0.783 CI[0.752,0.816] | PIPE/SEAS 1.122 | c -0.029 Q 0.695 psd 0.56 marg 0.87 Pinc 0.85 Pac 0.79
+ net W: BASE/Panda 1.395 | PIPE/Panda 1.361 CI[1.301,1.421] | PIPE/SEAS 1.950 | c -0.025 Q 0.448 psd 0.28 marg 0.72 Pinc 0.56 Pac 0.18
+ Panda/SEAS 1.432
+ T1 True  T2 True  T3 True  T4 False  => transfers: True; other-net MAE/assigned 1.731 (>1.05 means assigned better by >5%: True)
+ frontier on this data (descriptive, net E ): b=0.1:c-0.018/Q0.83 b=0.2:c-0.029/Q0.69 b=0.4:c-0.031/Q0.49 b=0.6:c-0.011/Q0.35 b=1.0:c+0.091/Q0.22
+
+=== solar (assigned net W, 20 series) ===
+ net E: BASE/Panda 1.533 | PIPE/Panda 1.517 CI[1.459,1.580] | PIPE/SEAS 3.161 | c -0.011 Q 0.717 psd 0.58 marg 0.89 Pinc 0.86 Pac 0.32
+*net W: BASE/Panda 0.681 | PIPE/Panda 0.639 CI[0.621,0.656] | PIPE/SEAS 1.331 | c -0.062 Q 0.549 psd 0.38 marg 0.79 Pinc 0.62 Pac 0.70
+ Panda/SEAS 2.084
+ T1 True  T2 True  T3 True  T4 False  => transfers: True; other-net MAE/assigned 2.251 (>1.05 means assigned better by >5%: True)
+ frontier on this data (descriptive, net W ): b=0.1:c-0.018/Q0.89 b=0.2:c-0.035/Q0.74 b=0.4:c-0.062/Q0.55 b=0.6:c-0.079/Q0.49 b=1.0:c-0.076/Q0.49
+
+=== exchange (assigned net E, 8 series) ===
+*net E: BASE/Panda 1.000 | PIPE/Panda 1.000 CI[0.972,1.031] | PIPE/SEAS 1.001 | c -0.000 Q 0.658 psd 0.43 marg 1.00 Pinc 0.77 Pac 0.31
+ net W: BASE/Panda 1.014 | PIPE/Panda 1.010 CI[0.971,1.046] | PIPE/SEAS 1.010 | c -0.005 Q 0.520 psd 0.27 marg 0.99 Pinc 0.60 Pac 0.87
+ Panda/SEAS 1.000
+ T1 False  T2 True  T3 True  T4 None  => transfers: False; other-net MAE/assigned 1.014 (>1.05 means assigned better by >5%: False)
+ frontier on this data (descriptive, net E ): b=0.1:c-0.000/Q0.79 b=0.2:c-0.000/Q0.66 b=0.4:c-0.000/Q0.51 b=0.6:c-0.000/Q0.45 b=1.0:c-0.000/Q0.47
+
+transfer count: 3 of 4 {'electricity': np.True_, 'traffic': np.True_, 'solar': np.True_, 'exchange': np.False_}
