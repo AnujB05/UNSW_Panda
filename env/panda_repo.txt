@@ -1,0 +1,16 @@
+path: /c/Users/user/panda
+remote: https://github.com/abao1999/panda.git
+HEAD: c229e7c8c49cbe294458c44160248bb17856a715
+--- pip show panda ---
+Name: panda
+Version: 0.1.0
+Summary: Patched Attention for Nonlinear Dynamics
+Home-page: 
+Author: 
+Author-email: 
+License: MIT
+Location: C:\Users\user\panda_env\Lib\site-packages
+Editable project location: C:\Users\user\panda
+Requires: accelerate, dysts, gluonts, huggingface-hub, hydra-core, matplotlib, numpy, orjson, pandas, safetensors, scikit-learn, scipy, statsmodels, torch, tqdm, transformers, wandb
+Required-by: 
+imports from: C:\Users\user\panda\panda\patchtst\pipeline.py

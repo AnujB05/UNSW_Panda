@@ -1,0 +1,3 @@
+transformers pinned to 4.40.2 (panda pyproject)
+peft uninstalled (conflicts with the pinned transformers)
+versions: torch 2.12.0+cpu transformers 4.40.2
